@@ -1,6 +1,6 @@
 # Sound Factory 3D Studio
 
-Build 17, 20 December 2026. The complete static application lives in dist. No build step is required.
+Build 18, 20 December 2026. The complete static application lives in dist. No build step is required.
 
 From this directory run `python -m http.server 8080 --directory dist` and open http://localhost:8080/ in a browser. On Windows use `py` if needed. Allow audio and MIDI access when prompted. Internet access is needed for live instrument updates.
 
@@ -21,3 +21,11 @@ Build 15 remains in Git history at f0ce3fd4ca5110de2ec85c5430390de620576edb.
 ## Build 17
 
 Central Station is the main view. Turning away from the desk smoothly blends to the seated camera. The front Drone Machine is 4.85 m wide with a ceiling gap. Each speaker moves in 5.5 cm and turns towards the seat once on layout migration. Lighting closes via ×, Escape or an outside press. Build 16 remains available at c548572c874930895378a030e8a047db49f8ea84.
+
+
+### Build 18
+- Flush Drone Machine wall without the oversized backing panel.
+- Charcoal console with angled solo/mute bank, DESK AUTOMATION, colour-coded controls, cylindrical legs and backlit track labels.
+- Live instrument interfaces projected onto their equipment faces in close-up; 2D editor retains the same mounted iframe. Drone Machine and microSEQ remain reference-only.
+- Black GA Audio Hi-Fi with an independent MP-16 media player shelf and transport.
+- Existing Build 17 remains the parent commit for rollback.

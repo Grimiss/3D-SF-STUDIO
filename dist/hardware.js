@@ -128,9 +128,7 @@ const hardware=(()=>{
    const u=clamp((arm-.2)/.6,0,1),q=spin(.30,-.18,()=>.566*u*u*(3-2*u),true)(p);
    q[1]+=(p[2]+.18)*Math.min(.13,arm*.65,(1-arm)*.65);return q
   });
-  box(hi,.123,.965,.333,.514,.08,.012,'#101619');
-  face('▶   MEDIA   /   MP3   WAV',.122,.965,.382,.032,.342,'#9be5d2');
-  listenZone(hi,'media',.123,.965,.348,.51,.08)
+
  },
  tick(t){
   if(!player||t-last<40)return;
@@ -166,6 +164,7 @@ const hardware=(()=>{
   if(lights[0].c!==col){for(const o of lights)o.c=col;geometryRevision++}
   update()
  },
+ transport(play){if(play&&!player?.src){api.load();return}if(play){bootAudio();player.play().catch(()=>selectFX('amp'))}else player?.pause()},
  load(){selectFX('amp');el('files16').click()},
  init(){
   panelFX.insertAdjacentHTML('beforeend',`

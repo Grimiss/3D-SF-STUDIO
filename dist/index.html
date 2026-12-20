@@ -77,13 +77,10 @@ function colorKnob(t,x,y,z,r,name,col,axis='y'){knob(t,x,y,z,r,axis,name);let c=
 function screw(t,x,z,y=.13){cyl(t,x,y,z,.008,.004,'#7c7d7a','y');box(t,x,y+.003,z,.009,.002,.001,'#242527')}
 // Compact physical room: the listening position remains fixed at the swivel chair.
 box(I,0,-.08,4.10,6.8,.16,11.9,'#292831');
-// Front wall with a real opening and a recessed instrument face.
+// Continuous front wall behind the flush-mounted instrument.
 const refDroneW=4.85,refDroneH=refDroneW/referenceRatios.drone;
 const bayTop=4.41,trim=.05,refDroneY=bayTop-trim-refDroneH/2;
-const opening=refDroneW+.04,sideWall=(6.8-opening)/2;
-for(const side of [-1,1])box(I,side*(3.4-sideWall/2),2.30,-1.85,sideWall,4.60,.14,'#38383a');
-for(const [lo,hi] of [[0,refDroneY-refDroneH/2-.02],[refDroneY+refDroneH/2+.02,4.60]])
- box(I,0,(lo+hi)/2,-1.85,opening,hi-lo,.14,'#38383a');
+box(I,0,2.30,-1.85,6.8,4.60,.14,'#38383a');
 box(I,-3.36,2.30,4.10,.14,4.60,11.9,'#292a33');
 box(I,3.36,2.30,4.10,.14,4.60,11.9,'#373739');
 box(I,0,2.30,10.05,6.8,4.60,.14,'#292831');
@@ -246,14 +243,10 @@ cyl(I,-2.44,.04,9.21,.25,.08,'#24212a');cyl(I,-2.44,.91,9.21,.027,1.8,'#ab865b')
 cyl(I,-2.44,1.77,9.21,.29,.49,'#ffce99','y',true)
 for(let y of [1.53,2.01])cyl(I,-2.44,y,9.21,.295,.018,'#986b48')
 for(const o of scene.slice(lampStart))o.floorLamp=true;
-const bay=[0,refDroneY,-1.78,0];
-box(bay,0,0,-.116,opening,refDroneH+.04,.07,'#090a0b');
-for(const side of [-1,1]){
- box(bay,side*(refDroneW/2+.025),0,-.036,.05,refDroneH,.105,'#191a1b');
- box(bay,0,side*(refDroneH/2+.025),-.036,refDroneW+.10,.05,.105,'#191a1b');
- for(const edge of [-1,1])bolt(bay,side*(refDroneW/2+.025),edge*(refDroneH/2-.028),.018,.009)
-}
-texturePanel(bay,'drone',0,0,-.075,refDroneW,refDroneH,'front');
+const bay=[0,refDroneY,-1.77,0];
+// Flush-mounted face, with a slim dark bezel and no wall backing.
+box(bay,0,0,.017,refDroneW+.045,refDroneH+.045,.035,'#151618');
+texturePanel(bay,'drone',0,0,.036,refDroneW,refDroneH,'front');
 const wallDrone=scene.at(-1);
 const signMount=[0,3.635,9.98,Math.PI];
 box(signMount,0,0,.115,2.14,.316,.23,'#79482c');
@@ -352,9 +345,16 @@ let g;
 
 // One console: the desk slopes up to the base of a vertical 16:9 panel.
 g=startGear('mix','Integrated console',0,.44,0,2.48,2.1,2.10);wallDrone.gear=g;const consoleT=[0,0,.44,0];
-for(const x of [-1.12,1.12]){box(consoleT,x,.30,.22,.11,.60,.12,'#292a33');box(consoleT,x,.30,-.60,.11,.60,.12,'#292a33');box(consoleT,x,.50,-.13,.14,.13,.86,'#30313a')}
+for(const x of [-1.12,1.12]){
+ for(const z of [.22,-.60]){
+  cyl(consoleT,x,.30,z,.055,.60,'#3b3e40');
+  cyl(consoleT,x,.023,z,.071,.046,'#191a1c');
+  cyl(consoleT,x,.554,z,.066,.046,'#525559');
+ }
+ box(consoleT,x,.50,-.13,.12,.10,.86,'#303236')
+}
 // Keep the internal brace behind the entire inclined control panel.
-box(consoleT,0,.88,-.76,2.44,.46,.30,'#191714');
+box(consoleT,0,.88,-.76,2.44,.46,.30,'#191b1d');
 const oldDroneStart=scene.length;activePanel='drone';const drone=[0,0,-.29,0];const dw=2.48,dh=dw*9/16,dy=1.76+dh/2;
 box(drone,0,dy,0,dw,dh,.17,'#171819');box(drone,0,dy,.092,dw-.045,dh-.045,.02,'#292a29');box(drone,0,dy,.108,dw-.09,dh-.09,.019,'#111313');
 label(drone,'DRONE MACHINE',-.72,dy+.59,.125,.88,.092,'front','#e9e4d3');label(drone,'D8M4  /  4-TRACK TAPE LOOP MACHINE',.40,dy+.59,.125,1.22,.047,'front','#a8aba5');
@@ -362,7 +362,7 @@ const trackColors=['#ed544e','#68c87f','#65a5e8','#e5cd5a'];for(let i=0;i<4;i++)
 box(drone,-.46,y,.141,.76,.17,.011,'#190e11');box(drone,-.46,y,.149,.74,.002,.003,'#594145');wave(drone,-.46,y,.154,.72,.15,col,12+i,'front',i===2?1:0);for(let j=0;j<12;j++){let mark=-.80+j*.060;cyl(drone,mark,y-.079,.159,.010,.006,j===i+2?col:'#3a3031','z',true)}
 colorKnob(drone,-1.04,y-.031,.163,.044,'Level',col,'z');colorKnob(drone,-.92,y-.031,.163,.039,'Pan',col,'z');button3(drone,.08,y,.158,.14,.075,.025,'#353837','Loop','z');controlList.at(-1).onColor=col;label(drone,'LOOP',.08,y,.177,.125,.036,'front','#eee9d9');
 }
-box(drone,.74,dy+.22,.133,.76,.49,.032,'#40433e');box(drone,.74,dy+.22,.155,.71,.44,.022,'#0c100e');box(drone,.74,dy+.22,.17,.58,.30,.016,'#292724');box(drone,.74,dy+.318,.183,.50,.045,.009,'#a5a18e');label(drone,'C01  /  NORMAL',.74,dy+.318,.191,.48,.024,'front','#262720');for(let x of [.58,.90]){cyl(drone,x,dy+.215,.187,.091,.012,'#7c7b70','z');cyl(drone,x,dy+.215,.196,.064,.014,'#242626','z');for(let k=0;k<6;k++){let a=k*Math.PI/3;cyl(drone,x+Math.cos(a)*.045,dy+.215+Math.sin(a)*.045,.207,.012,.006,'#b1b1a7','z')}cyl(drone,x,dy+.215,.208,.022,.008,'#0c1110','z')}
+box(drone,.74,dy+.22,.133,.76,.49,.032,'#40433e');box(drone,.74,dy+.22,.155,.71,.44,.022,'#0c100e');box(drone,.74,dy+.22,.17,.58,.30,.016,'#303235');box(drone,.74,dy+.318,.183,.50,.045,.009,'#a5a18e');label(drone,'C01  /  NORMAL',.74,dy+.318,.191,.48,.024,'front','#262720');for(let x of [.58,.90]){cyl(drone,x,dy+.215,.187,.091,.012,'#7c7b70','z');cyl(drone,x,dy+.215,.196,.064,.014,'#242626','z');for(let k=0;k<6;k++){let a=k*Math.PI/3;cyl(drone,x+Math.cos(a)*.045,dy+.215+Math.sin(a)*.045,.207,.012,.006,'#b1b1a7','z')}cyl(drone,x,dy+.215,.208,.022,.008,'#0c1110','z')}
 box(drone,.74,dy+.01,.141,.72,.067,.013,'#251113');label(drone,'STOPPED   00:00',.74,dy+.01,.152,.66,.041,'front','#e65450');
 activeStrip='Transport';['Rewind','Stop','Play','Record'].forEach((n,i)=>{let x=.459+i*.185;button3(drone,x,dy-.095,.150,.16,.093,.027,'#3b3d3b',n,'z');controlList.at(-1).onColor=n==='Record'?'#d64943':'#e0c061';label(drone,['REW','STOP','PLAY','REC'][i],x,dy-.095,.168,.15,.043,'front','#e9e4d3')});
 box(drone,.74,dy-.31,.133,.73,.265,.012,'#1c201f');label(drone,'TAPE MONITOR',.74,dy-.203,.145,.68,.039,'front','#c7c7b9');for(let j=0;j<20;j++){let x=.42+j*.033;box(drone,x,dy-.33,.146,.019,.045+.08*Math.abs(Math.sin(j*1.2)),.006,j<13?'#4baf79':j<17?'#d6b754':'#392d29',true)}
@@ -375,11 +375,11 @@ const hinge=map(0,1.08,.055,upper);
 const mix=[0,-.168,hinge[2]-.055*.90,0,.305,1,.90];
 const lowerTilt={base:35,pivot:hinge[2]-.44},upperTilt=null;
 // One continuous console: shallow fader bed, inclined knob bed, and rounded sweep into the vertical tape section.
-function consoleSkin(t,z1,z2,y,color){let A=map(-1.24,y,z1,t),B=map(1.24,y,z1,t),C=map(1.24,y,z2,t),D=map(-1.24,y,z2,t);poly([A,B,C,D],color);let lo=[A,B,C,D].map(p=>[p[0],.36,p[2]]);for(let i=0;i<4;i++){let j=(i+1)%4;poly([[A,B,C,D][i],[A,B,C,D][j],lo[j],lo[i]],'#24221e')}}
-activeTilt=lowerTilt;consoleSkin(mix,.055,1.12,1.08,'#191815');activeTilt=upperTilt;consoleSkin(upper,-.49,.055,1.08,'#191815');
+function consoleSkin(t,z1,z2,y,color){let A=map(-1.24,y,z1,t),B=map(1.24,y,z1,t),C=map(1.24,y,z2,t),D=map(-1.24,y,z2,t);poly([A,B,C,D],color);let lo=[A,B,C,D].map(p=>[p[0],.36,p[2]]);for(let i=0;i<4;i++){let j=(i+1)%4;poly([[A,B,C,D][i],[A,B,C,D][j],lo[j],lo[i]],'#26282b')}}
+activeTilt=lowerTilt;consoleSkin(mix,.055,1.12,1.08,'#191b1d');activeTilt=upperTilt;consoleSkin(upper,-.49,.055,1.08,'#191b1d');
 activeTilt=null;
 const deskStart=scene.length;
-const deskBlack='#292724',edgeBlack='#191714';
+const deskBlack='#303235',edgeBlack='#191b1d';
 const joinA=map(0,1.08,-.49,upper),joinB=[0,1.51,-.1225],joinC=[0,1.52,-.1225];
 function curvePoint(u){return [0,(1-u)**2*joinA[1]+2*u*(1-u)*joinB[1]+u*u*joinC[1],(1-u)**2*joinA[2]+2*u*(1-u)*joinB[2]+u*u*joinC[2]]}
 for(let j=0;j<12;j++){
@@ -395,7 +395,7 @@ for(let j=0;j<12;j++){
 const ch=['DRONE','POLY 12','GMC 9000','MICROSEQ','DSM9','FX RTN','HI-FI','MST RTN','LIVE','MASTER'];
 function deskKnob(x,z,name,accent){
  const start=scene.length;
- cyl(upper,x,1.108,z,.052,.009,'#0c0b09');
+ cyl(upper,x,1.108,z,.052,.009,'#0c0d0e');
  for(let i=-5;i<=5;i++){
   const a=i*.46,X=x+.061*Math.sin(a),Z=z-.060*Math.cos(a);
   box(upper,X,1.112,Z,.005,.004,i===0?.016:.007,i===0?'#ffe9bd':'#978e80',true)
@@ -403,19 +403,19 @@ function deskKnob(x,z,name,accent){
  cyl(upper,x,1.119,z,.045,.014,accent);
  const ring=(r,h,i)=>map(x+r*Math.sin(i*Math.PI/12),h,z+r*Math.cos(i*Math.PI/12),upper);
  for(let i=0;i<24;i++){
-  poly([ring(.044,1.126,i),ring(.044,1.126,i+1),ring(.037,1.171,i+1),ring(.037,1.171,i)],i%2?'#191816':'#353432');
-  poly([ring(.037,1.171,i),ring(.037,1.171,i+1),ring(.032,1.179,i+1),ring(.032,1.179,i)],i<12?'#55514b':'#87837b')
+  poly([ring(.044,1.126,i),ring(.044,1.126,i+1),ring(.037,1.171,i+1),ring(.037,1.171,i)],i%2?'#1a1b1d':'#333639');
+  poly([ring(.037,1.171,i),ring(.037,1.171,i+1),ring(.032,1.179,i+1),ring(.032,1.179,i)],i<12?'#53575b':'#83888c')
  }
- poly(Array.from({length:24},(_,i)=>ring(.032,1.179,i)),'#282724');
+ poly(Array.from({length:24},(_,i)=>ring(.032,1.179,i)),accent);
  box(upper,x,1.182,z-.017,.007,.004,.035,'#fff0cc',true);
  registerControl(start,upper,x,1.179,z,'knob',name,.055,'y')
 }
 function deskFader(x,col){
  let start=scene.length;
- box(mix,x,1.133,.648,.125,.043,.088,'#0d0c0b');
+ box(mix,x,1.133,.648,.125,.043,.088,'#0d0f11');
  box(mix,x,1.159,.648,.119,.022,.081,col);
  for(let j of [-1,1])box(mix,x,1.174,.648+j*.03,.119,.012,.017,col);
- box(mix,x,1.173,.648,.116,.005,.009,'#1c1917');
+ box(mix,x,1.173,.648,.116,.005,.009,'#1c1e20');
  registerControl(start,mix,x,1.147,.648,'fader','Level',.08,'y',.5)
 }
 g.leds=[];const bridge=[0,0,-.165,0];
@@ -427,15 +427,15 @@ for(const side of [-1,1]){
 }
 box(bridge,0,2.087,.011,2.5,.024,.11,edgeBlack);
 activeTilt=lowerTilt;
-box(mix,0,.977,1.128,2.49,.207,.04,'#211e1a');
-box(mix,0,.99,1.157,2.47,.148,.018,'#302d28');
-box(mix,0,1.062,1.144,2.49,.013,.024,'#7c7568');
-box(mix,0,1.102,1.157,2.5,.073,.098,'#171613');
-box(mix,0,1.136,1.153,2.48,.012,.076,'#37332e');
+box(mix,0,.977,1.128,2.49,.207,.04,'#202225');
+box(mix,0,.99,1.157,2.47,.148,.018,'#36383b');
+box(mix,0,1.062,1.144,2.49,.013,.024,'#777b80');
+box(mix,0,1.102,1.157,2.5,.073,.098,'#17191b');
+box(mix,0,1.136,1.153,2.48,.012,.076,'#3b3d40');
 for(let s of [-1,1]){
  for(const [t,tilt,z,d] of [[mix,lowerTilt,.582,1.054],[upper,upperTilt,-.217,.545]]){
-  activeTilt=tilt;box(t,s*1.229,1.10,z,.042,.062,d,'#191714');
-  for(let end of [-1,1])cyl(t,s*1.229,1.134,z+end*(d/2-.034),.011,.006,'#898478')
+  activeTilt=tilt;box(t,s*1.229,1.10,z,.042,.062,d,'#191b1d');
+  for(let end of [-1,1])cyl(t,s*1.229,1.134,z+end*(d/2-.034),.011,.006,'#85898e')
  }
 }
 // Retain the saved control IDs of existing strips, even after reordering.
@@ -444,9 +444,9 @@ for(let i=0;i<ch.length;i++){
  const previous=[0,4,6,7,5,null,null,null,8,9][i];
  stableControlIndex=stripBase+6*(previous??0);
  const stripStart=controlList.length;
- const x=(i-4.5)*.242,master=i===9,paint=master?'#3b342d':'#292724',tag=i<4?'#cc7958':i<9?'#71a394':'#e5c27b';
+ const x=(i-4.5)*.242,master=i===9,paint=master?'#3b3e42':'#303235',tag=i<4?'#cc7958':i<9?'#71a394':'#e5c27b';
  activeStrip=ch[i];activeTilt=null;
- box(bridge,x,1.902,.047,.224,.322,.012,'#0e0e0d');
+ box(bridge,x,1.902,.047,.224,.322,.012,'#0e1012');
  const lamps=[];
  for(let side of [-1,1]){
   const X=x+side*.045;
@@ -462,21 +462,23 @@ for(let i=0;i<ch.length;i++){
  const params=master?['Tone']:i>=5&&i<=7?['Pan','Tone', ['Time','Depth','Drive'][i-5]]:['Pan','Tone','FX Send'];
  params.forEach((name,j)=>{
   let z=-.387+j*.169;
-  deskKnob(x-.028,z,name,['#bdb4a0','#779d92','#bd6443'][j]);
+  deskKnob(x-.038,z,name,{'Pan':'#527b99','Tone':'#52795b','FX Send':'#9c4b47','Time':'#8c7960','Depth':'#8c7960','Drive':'#8c7960'}[name]||'#777c81');
   if(name==='FX Send')controlList.at(-1).value=0;
-  label(upper,j===2&&i>=5&&i<=7?['TIME','MIX','DRV'][i-5]:['PAN','TONE','FX'][master?1:j],x+.074,1.116,z,.067,.031,'top','#e1d7c6')
+  label(upper,name.toUpperCase(),x+.066,1.117,z,.103,.035,'top','#e9e9df')
  });
  if(master){label(upper,'SF',x,1.117,-.199,.15,.10,'top','#e2c89b');label(upper,'STEREO',x,1.117,-.078,.18,.042,'top','#d4bc92')}
  activeTilt=lowerTilt;
  box(mix,x,1.092,.58,.234,.02,1.044,paint);
+ const muteT=[mix[0],mix[1]+(.82-.305)*.226+.024,mix[2],mix[3],.82,1,.90];
+ box(muteT,x,1.095,.226,.221,.042,.116,'#202326');
  for(let j=0;j<2;j++){
   const X=x+(j?.051:-.051);
-  box(mix,X,1.11,.226,.098,.016,.085,'#10100f');
-  button3(mix,X,1.132,.226,.081,.027,.067,j?'#82714c':'#864738',j?'Solo':'Mute');
+  box(muteT,X,1.11,.226,.098,.016,.085,'#101214');
+  button3(muteT,X,1.132,.226,.081,.027,.067,j?'#82714c':'#864738',j?'Solo':'Mute');
   controlList.at(-1).onColor=j?'#ffd053':'#ff533d';
-  label(mix,j?'S':'M',X,1.151,.226,.044,.039,'top','#fff3dc')
+  label(muteT,j?'SOLO':'MUTE',X,1.151,.226,.075,.037,'top','#fff3dc')
  }
- box(mix,x,1.111,.648,.025,.009,.639,'#070706');
+ box(mix,x,1.111,.648,.025,.009,.639,'#07090b');
  for(let j=0;j<=16;j++){
   const z=.351+j*.037125;
   box(mix,x-.054,1.108,z,j%4?.022:.046,.004,.004,'#b3aa99',true);
@@ -485,24 +487,27 @@ for(let i=0;i<ch.length;i++){
  deskFader(x,master?'#d3553e':i>=5&&i<=7?'#91b5bb':'#d7cdb8');if(i===7)controlList.at(-1).value=0;
  if(previous===null)for(const c of controlList.slice(stripStart))c.id='return-'+ch[i]+'-'+c.name;
  g.leds.push({master,lamps,mute:controlList.at(-3),solo:controlList.at(-2),level:controlList.at(-1)});
- label(mix,ch[i],x,1.119,1.045,.217,.071,'top','#ffefcf')
+ box(mix,x,1.112,1.045,.225,.012,.082,'#121416');
+ label(mix,ch[i],x,1.122,1.045,.215,.067,'top','#ffe3ae',true)
 }
 
 const autoStart=scene.length,autoControlsStart=controlList.length;
 activeTilt=null;activeStrip='Studio automation';extraControlMode=true;
 const autoT=[0,-.02,-.153,0];
 
-label(autoT,'STUDIO AUTOMATION',-.735,1.683,.036,.89,.067,'front','#e9d8e5');
-for(const [x,n,on] of [[-.19,'Record','#e45157'],[.11,'Play','#86d5ac']]){
- button3(autoT,x,1.63,.045,.23,.087,.025,'#1d2027',n,'z');controlList.at(-1).onColor=on;
- label(autoT,n.toUpperCase(),x,1.63,.061,.215,.041,'front','#eae5dd');
+box(autoT,0,1.644,.048,1.91,.198,.046,'#222427');
+ label(autoT,'DESK AUTOMATION',-.665,1.683,.077,.53,.051,'front','#f0eadc');
+for(const [x,n,on] of [[-.22,'Record','#b74647'],[.04,'Play','#66a384']]){
+ box(autoT,x,1.63,.080,.213,.096,.014,'#101214');
+ button3(autoT,x,1.63,.104,.183,.076,.031,n==='Record'?'#503032':'#2f453d',n,'z');controlList.at(-1).onColor=on;
+ label(autoT,(n==='Record'?'● REC':'▶ PLAY'),x,1.63,.123,.169,.035,'front','#f6f0dc',true);
 }
-for(const [x,n] of [[.49,'Speed'],[.89,'Soften']]){
- knob(autoT,x,1.615,.062,.052,'z',n);
- label(autoT,n.toUpperCase(),x,1.703,.037,.31,.033,'front','#e7dce5');
+for(const [x,n] of [[.42,'Speed'],[.72,'Soften']]){
+ knob(autoT,x,1.615,.094,.048,'z',n);
+ label(autoT,n.toUpperCase(),x,1.703,.077,.24,.033,'front','#e7dce5');
 }
 scene.slice(deskStart).forEach(o=>o.consolePart=true);
-extraControlMode=false;finishGear(g);
+extraControlMode=false;finishGear(g);g.lowSpill=true;
 // speakers
 const wooferParts=[];
 function radial(t,x,y,z,r,depth,col,n=36){
@@ -849,17 +854,17 @@ function listenZone(t,id,x,y,z,w,h,top=false){
  listeningZones.push({id,g,points})
 }
 const hi=[-1.54,0,9.36,Math.PI];
-g=startGear('hifi','Hi-Fi',hi[0],hi[2],hi[3],.93,.74,1.14);
+g=startGear('hifi','Hi-Fi',hi[0],hi[2],hi[3],.93,.74,1.32);
 const face=(txt,x,y,w,h=.024,z=.338,color='#deded6')=>label(hi,txt,x,y,z,w,h,'front',color);
 function dial(x,y,r){
  radial(hi,x,y,.33,r,.04,'#111214',20);bezel(hi,x,y,r,.37,r*.87,.378,'#8e8d86',20);radial(hi,x,y,.378,r*.87,.003,'#28292a',20);
  hardware.knob(x,y,r)
 }
 for(let s of [-1,1]){
- box(hi,s*.445,.46,0,.043,.88,.69,'#553a2a');
+ box(hi,s*.445,.635,0,.043,1.23,.69,'#191a1c');
  for(let z of [-.25,.25])cyl(hi,s*.39,.04,z,.044,.08,'#151616')
 }
-for(let y of [.09,.407,.686,.887])box(hi,0,y,0,.933,.035,.705,'#684632')
+for(let y of [.09,.407,.686,.887,1.067])box(hi,0,y,0,.933,.035,.705,'#202124')
 for(let [y,h,txt] of [[.249,.257,'STEREO CASSETTE DECK'],[.546,.214,'INTEGRATED AMPLIFIER'],[.785,.14,'FM STEREO TUNER']]){
  box(hi,0,y,0,.83,h,.64,'#111214');box(hi,0,y,.322,.824,h-.009,.021,'#202124');
  face('GA AUDIO',-.30,y+h/2-.026,.166,.029);face(txt,.256,y+h/2-.024,.253,.017);
@@ -884,14 +889,22 @@ box(hi,-.045,.766,.339,.51,.069,.009,'#061412');
 for(let i=0;i<41;i++)box(hi,-.28+i*.009,.764,.345,.002,i%5?.016:.033,.003,'#78b7a9',true);
 hardware.tuner();dial(.322,.768,.044);
 listenZone(hi,4,0,.785,.354,.887,.19);
-box(hi,0,.967,0,.852,.114,.649,'#292929');face('GA AUDIO',-.29,.964,.17,.029);
+// The MP3/WAV player is a separate component on the shelf below the deck.
+box(hi,0,.978,0,.83,.139,.64,'#111214');box(hi,0,.978,.322,.824,.13,.021,'#202124');
+face('GA AUDIO',-.30,1.018,.166,.024);face('MP-16',.31,1.018,.133,.023);
+box(hi,-.093,.965,.339,.47,.064,.014,'#081614');face('MP3 / WAV',-.093,.965,.40,.029,.35,'#9be5d2');
+for(let i=0;i<3;i++){box(hi,.19+i*.076,.965,.344,.061,.046,.024,'#343639');face(['▶','Ⅱ','OPEN'][i],.19+i*.076,.965,.052,.019,.359)}
+for(let i=0;i<3;i++)listenZone(hi,['mediaPlay','mediaPause','media'][i],.19+i*.076,.965,.37,.072,.062);
+listenZone(hi,'media',-.093,.965,.37,.47,.074);
+hi[1]=.18;
+box(hi,0,.967,0,.852,.114,.649,'#222426');face('GA AUDIO',-.29,.964,.17,.029);
 for(let [r,y,col] of [[.285,1.034,'#a4a39c'],[.278,1.048,'#1b1b1b'],[.267,1.061,'#090a0d'],[.088,1.073,'#be4c2b'],[.009,1.085,'#dcdfdb']])cyl(hi,-.099,y,0,r,.014,col);
 cyl(hi,.30,1.064,-.18,.063,.08,'#616162');
 hardware.record();
 
 
 box(hi,-.387,1.033,.274,.048,.018,.042,'#d76f42',true);
-listenZone(hi,1,0,1.075,0,.90,.70,true);listenZone(hi,1,0,.964,.331,.87,.13);
+listenZone(hi,1,0,1.075,0,.90,.70,true);listenZone(hi,1,0,.964,.331,.87,.13);hi[1]=0;
 finishGear(g);
 g=startGear('coffee','Coffee table',-.82,7.97,0,1.35,.68,.48);let coffee=[-.82,0,7.97,0];table(coffee,1.35,.68,.45);
 scene.slice(g.start,g.start+6).forEach(o=>o.c='#81563b')
@@ -1008,7 +1021,7 @@ gl_FragColor=vec4(c,1.);}}`;
  const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vert));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
  const a={p:gl.getAttribLocation(prog,'p'),c:gl.getAttribLocation(prog,'c'),uv:gl.getAttribLocation(prog,'uv')},u={};for(const n of ['festive','upL','upR','lamp','spotsRGB','led','eye','yaw','pitch','scale','lettering','image'])u[n]=gl.getUniformLocation(prog,n);
  const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);for(const n of Object.keys(a))gl.enableVertexAttribArray(a[n]);gl.vertexAttribPointer(a.p,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(a.c,3,gl.FLOAT,false,32,12);gl.vertexAttribPointer(a.uv,2,gl.FLOAT,false,32,24);
- const items=scene.filter(o=>!o.hidden&&!o.txt),labels=scene.filter(o=>!o.hidden&&o.txt).map(o=>{const el=document.createElement('canvas');el.width=o.image?1:512;el.height=o.image?1:o.art?640:90;const x=el.getContext('2d');x.font='700 63px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillStyle=o.c;if(o.art)printArt(x,o);else if(o.industrial)industrialTexture(x,512,90,o.txt);else if(o.neon&&typeof Path2D!=='undefined')neonTexture(x,512,90);else x.fillText(o.txt,256,45,502);const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,el);const [A,B,C]=o.p,D=B.map((v,i)=>v+C[i]-A[i]);return {o,tx,lastText:o.txt,el,x,uploaded:false,data:new Float32Array([[A,0,0],[B,1,0],[C,0,1],[C,0,1],[B,1,0],[D,1,1]].flatMap(([v,u,w])=>[...v,1,1,1,u,w]))}});
+ const items=scene.filter(o=>!o.hidden&&!o.txt),labels=scene.filter(o=>!o.hidden&&o.txt).map(o=>{const el=document.createElement('canvas');el.width=o.image?1:512;el.height=o.image?1:o.art?640:90;const x=el.getContext('2d');x.font='700 63px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillStyle=o.c;if(o.art)printArt(x,o);else if(o.industrial)industrialTexture(x,512,90,o.txt);else if(o.neon&&typeof Path2D!=='undefined')neonTexture(x,512,90);else {if(o.glow){x.shadowColor=o.c;x.shadowBlur=12;x.font='850 63px system-ui'}x.fillText(o.txt,256,45,502);x.shadowBlur=0}const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,el);const [A,B,C]=o.p,D=B.map((v,i)=>v+C[i]-A[i]);return {o,tx,lastText:o.txt,el,x,uploaded:false,data:new Float32Array([[A,0,0],[B,1,0],[C,0,1],[C,0,1],[B,1,0],[D,1,1]].flatMap(([v,u,w])=>[...v,1,1,1,u,w]))}});
  const timber=new Set(['#79482c','#684a39','#8a6547','#60412e','#996844','#81563b','#705a58','#625051']);
  let key='',verts=null;
  function rgb(s){return (s.startsWith('#')?color(s):s.match(/\d+/g).map(Number)).map(x=>x/255)}
@@ -1100,7 +1113,7 @@ function turnReels(t){
  }
  geometryRevision++;dirty=true
 }
-function loop(t){syncMainView();hardware.tick(t);turnReels(t);tickMeters(t);const dt=Math.min(250,t-(loop.frame||t-16));loop.frame=t;const ease=1-Math.exp(-dt/145);let move=Math.abs(yaw-targetYaw)+Math.abs(pitch-targetPitch)+Math.abs(fov-targetFov)+camera.reduce((sum,v,i)=>sum+Math.abs(v-targetCamera[i]),0);if(move>.0003){yaw+=(targetYaw-yaw)*ease;pitch+=(targetPitch-pitch)*ease;fov+=(targetFov-fov)*ease;for(let i=0;i<3;i++)camera[i]+=(targetCamera[i]-camera[i])*ease;dirty=true}if(sweep&&(!loop.last||t-loop.last>110)){loop.last=t;lightColors=[0,1,2].map((j)=>{let h=t*.006+j*100;return '#'+[0,1,2].map(i=>Math.round(115+100*Math.sin(h*Math.PI/180+i*2.094)).toString(16).padStart(2,'0')).join('')}).concat(lightColors.slice(3));dirty=true}if(dirty){render();dirty=false}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function loop(t){syncMainView();hardware.tick(t);turnReels(t);tickMeters(t);const dt=Math.min(250,t-(loop.frame||t-16));loop.frame=t;const ease=1-Math.exp(-dt/145);let move=Math.abs(yaw-targetYaw)+Math.abs(pitch-targetPitch)+Math.abs(fov-targetFov)+camera.reduce((sum,v,i)=>sum+Math.abs(v-targetCamera[i]),0);if(move>.0003){yaw+=(targetYaw-yaw)*ease;pitch+=(targetPitch-pitch)*ease;fov+=(targetFov-fov)*ease;for(let i=0;i<3;i++)camera[i]+=(targetCamera[i]-camera[i])*ease;dirty=true}if(sweep&&(!loop.last||t-loop.last>110)){loop.last=t;lightColors=[0,1,2].map((j)=>{let h=t*.006+j*100;return '#'+[0,1,2].map(i=>Math.round(115+100*Math.sin(h*Math.PI/180+i*2.094)).toString(16).padStart(2,'0')).join('')}).concat(lightColors.slice(3));dirty=true}if(dirty){render();dirty=false}if(typeof immersive!=='undefined')immersive.update();requestAnimationFrame(loop)}requestAnimationFrame(loop);
 function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
 // The main view moves smoothly towards the seated camera as the user turns.
 let mainOrbit=false,orbitZoom=0,orbitPitch=0;
@@ -1131,14 +1144,14 @@ function updateInstrumentNav(){
  if(currentView==='sofa'){for(const [id,title] of [['hifi','Hi-Fi rack'],['coffee',look===6?'Coffee table':'Walkman'],...(look===6?[['bells','Sleigh bells']]:[]),['sofa','Lounge view']]){let b=document.createElement('button');b.textContent=title;b.onclick=()=>id==='sofa'?go(views.findIndex(v=>v[1]==='sofa')):id==='bells'?winter.open():listenClose(id);instNav.append(b)}return}
  const ins=[['synth','Poly 12'],['sampler','Sampler'],['mix','Mixer'],['drone','Drone Machine'],['microseq','microSEQ'],['drums','DSM9'],['hifi','Hi-Fi']];
  for(const [id,title] of ins){let b=document.createElement('button');b.textContent=title;b.classList.toggle('active',currentPanel===id);b.onclick=()=>id==="hifi"?listenClose(id):focusPanel(id,gear.find(g=>g.id===(id==='drone'?'mix':id)));instNav.append(b)}
- if(currentPanel){let b=document.createElement('button');b.className='panelButton';b.textContent=referenceRatios[currentPanel]?'Full panel':'Full controls';b.onclick=()=>openPanel(currentPanel);instNav.append(b);let back=document.createElement('button');back.textContent='Back to station';back.onclick=()=>go(views.findIndex(v=>v[1]===groupOf(currentPanel)));instNav.append(back)}
+ if(currentPanel){let b=document.createElement('button');b.className='panelButton';b.textContent='2D';b.onclick=()=>openPanel(currentPanel);instNav.append(b);let back=document.createElement('button');back.textContent='Back to station';back.onclick=()=>go(views.findIndex(v=>v[1]===groupOf(currentPanel)));instNav.append(back)}
 }
-function go(i){let v=views[i];if(!v)return;let id=v[1];currentPanel=null;
+function go(i){if(typeof immersive!=='undefined')immersive.exit(true);let v=views[i];if(!v)return;let id=v[1];currentPanel=null;
  if(id==='left'||id==='right'||id==='central'){focusStation(id);return}
  let item=gear.find(g=>g.id===id);setCamera(seat);let angle=Math.atan2(item.x-seat[0],seat[2]-item.z);if(id==='sofa')angle=Math.atan2(-.15-seat[0],seat[2]-9.91);targetYaw=angle+2*Math.PI*Math.round((yaw-angle)/(2*Math.PI));targetPitch=v[2];targetFov=v[3];document.querySelector('#view').textContent=v[0];activeNav(id)
 }
 go(views.findIndex(v=>v[1]==="central"));camera.splice(0,3,...targetCamera);yaw=targetYaw;pitch=targetPitch;fov=targetFov;
-function free(){if(mainOrbit){syncMainView();return}document.querySelector('#view').textContent='Free view';currentPanel=null;activeNav('')}
+function free(){if(typeof immersive!=='undefined'&&immersive.active)immersive.exit(true);if(mainOrbit){syncMainView();return}document.querySelector('#view').textContent='Free view';currentPanel=null;activeNav('')}
 cv.addEventListener('pointerdown',e=>{if(editMode&&startEditDrag(e))return;if(!editMode&&startPerformance(e))return;cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=true;prev=[e.clientX,e.clientY];if(pts.size===2){let a=[...pts.values()];pinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
 cv.addEventListener('pointermove',e=>{if(perfDrag&&perfDrag.pointer===e.pointerId){movePerformance(e);return}if(editDrag&&editDrag.pointer===e.pointerId){updateEditDrag(e);return}if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){let a=[...pts.values()],n=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinch)zoom((pinch-n)*.12);pinch=n;return}if(!prev)return;targetYaw=targetYaw-(e.clientX-prev[0])*.005;tiltView((e.clientY-prev[1])*.004);prev=[e.clientX,e.clientY];free()});
 function end(e){if(perfDrag&&perfDrag.pointer===e.pointerId){endPerformance(e);return}if(editDrag&&editDrag.pointer===e.pointerId){editDrag=null;saveLayout();updateEditUI();return}pts.delete(e.pointerId);prev=pts.size?[...pts.values()][0]:null;pinch=0;drag=!!pts.size}cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('wheel',e=>{e.preventDefault();if(!editMode||!planMode)zoom(e.deltaY*.035)},{passive:false});
@@ -1221,12 +1234,12 @@ function referenceHit(x,y){let best=null,depth=Infinity;
 }
 // Frame both instruments, rather than centring on only one. Use the actual
 // edited geometry and available viewport to avoid cropping either face.
-function frameEquipment(points,a,p,fovFit){
+function frameEquipment(points,a,p,fovFit,close=false){
  const R=[Math.cos(a),0,Math.sin(a)],U=[-Math.sin(a)*Math.sin(p),Math.cos(p),Math.cos(a)*Math.sin(p)],F=[Math.sin(a)*Math.cos(p),Math.sin(p),-Math.cos(a)*Math.cos(p)];
  const dot=(v,b)=>v.reduce((sum,n,i)=>sum+n*b[i],0),axes=[R,U,F];
  const bounds=axes.map(b=>{let lo=Infinity,hi=-Infinity;for(const v of points){let q=dot(v,b);lo=Math.min(lo,q);hi=Math.max(hi,q)}return [lo,hi]});
  const mid=bounds.map(([lo,hi])=>(lo+hi)/2),ff=Math.min(W,H*1.68)/(2*Math.tan(fovFit*Math.PI/360));
- const ratioX=W*.43/ff,ratioY=H*.37/ff;
+ const ratioX=W*(close?.465:.43)/ff,ratioY=H*(close?.44:.37)/ff;
  let distance=.4;for(const v of points){const x=dot(v,R)-mid[0],y=dot(v,U)-mid[1],z=dot(v,F)-mid[2];distance=Math.max(distance,Math.abs(x)/ratioX-z,Math.abs(y)/ratioY-z,.18-z)}
  const pos=R.map((_,i)=>R[i]*mid[0]+U[i]*mid[1]+F[i]*(mid[2]-distance));
  setCamera(pos);targetYaw=a+2*Math.PI*Math.round((yaw-a)/(2*Math.PI));targetPitch=p;targetFov=fovFit;
@@ -1243,16 +1256,17 @@ function focusStation(id){
  currentPanel=null;document.querySelector('#view').textContent=id==='left'?'SF Poly 12 / Sampler':id==='right'?'microSEQ / DSM9':'Drone Machine / Mixer';
  document.querySelector('#modeLabel').textContent='STATION VIEW';activeNav(id)
 }
-function focusPanel(id,g){if(id==="fx")return openLab();if(id==="synth")return openPoly();if(id==="drums")return openDrums();if(id==="sampler")return openSampler();if(!g)return;
+function focusPanel(id,g){if(!g)return;
+ if(typeof immersive!=='undefined')immersive.exit(true);
  const side=['synth','microseq','drums','sampler'].includes(id);
  if(side||id==='mix'||id==='drone'){
   const items=side?g.items.filter(o=>!o.hidden&&!o.stand):g.items.filter(o=>!o.hidden&&(id==='drone'?o.p.every(p=>p[1]>2.09+g.heightOffset):o.p.every(p=>p[1]>.53+g.heightOffset&&p[1]<2.09+g.heightOffset)));
-  const points=id==='drone'?wallDrone.p:items.flatMap(o=>o.p);
-  frameEquipment(points,id==='drone'?0:-g.a,side?(g.tiltDeg-90)*Math.PI/180:id==='mix'?-.40:0,50)
+  const points=id==='drone'?wallDrone.p:side?g.items.filter(o=>o.image===id).flatMap(o=>o.p):items.flatMap(o=>o.p);
+  frameEquipment(points,id==='drone'?0:-g.a,side?(g.tiltDeg-90)*Math.PI/180:id==='mix'?-.40:0,50,true)
  }else{
-  const points=g.items.filter(o=>o.p.every(p=>p[1]>.30)).flatMap(o=>o.p);frameEquipment(points,-g.a,-.08,55)
+  const points=id==='fx'?labTexture.p:g.items.filter(o=>!o.hidden&&o.p.every(p=>p[1]>.30)).flatMap(o=>o.p);frameEquipment(points,-g.a,id==='fx'?0:-.08,id==='fx'?30:50,true)
  }
- currentPanel=id;document.querySelector('#modeLabel').textContent='INSTRUMENT VIEW';document.querySelector('#view').textContent=panelTitles[id]||g.name;activeNav(groupOf(id))
+ currentPanel=id;document.querySelector('#modeLabel').textContent='INSTRUMENT VIEW';document.querySelector('#view').textContent=panelTitles[id]||g.name;activeNav(groupOf(id));if(typeof immersive!=='undefined')immersive.enter(id)
 }
 function startPerformance(e){
  if(!panelOverlay.hidden)return true;
@@ -1260,9 +1274,9 @@ function startPerformance(e){
  if(pts.size)return false;
  const [x,y]=pointerXY(e);
  const zone=listenHit(x,y);
- if(zone){if(zone.id===6)winter.open();else if(zone.id==='clock')hardware.openClock(x,zone);else if(zone.id==='media')hardware.load();else selectFX(zone.id===modeFX&&[1,2,3].includes(zone.id)?0:zone.id);perfDrag={kind:'listening',pointer:e.pointerId,zone,y:e.clientY,value:+hardware.control(zone.id)?.value};cv.setPointerCapture(e.pointerId);return true}
+ if(zone){if(zone.id===6)winter.open();else if(zone.id==='clock')hardware.openClock(x,zone);else if(zone.id==='media')hardware.load();else if(zone.id==='mediaPlay'||zone.id==='mediaPause')hardware.transport(zone.id==='mediaPlay');else selectFX(zone.id===modeFX&&[1,2,3].includes(zone.id)?0:zone.id);perfDrag={kind:'listening',pointer:e.pointerId,zone,y:e.clientY,value:+hardware.control(zone.id)?.value};cv.setPointerCapture(e.pointerId);return true}
  if(!e.ctrlKey&&!e.metaKey){let ep=view(exitAnchor);if(ep[2]>.1&&Math.hypot(...project(ep).map((v,i)=>v-[x,y][i]))<18){showExit();return true}for(const m of macroSlots){if(referenceRatios[m.panel])continue;let p=m.scribble.p.map(view);if(p.every(v=>v[2]>.1)){let q=p.map(project),d=q[1].map((v,i)=>v+q[2][i]-q[0][i]);if(insideQuad(x,y,[q[0],q[1],d,q[2]])){openAssign(m);return true}}}let pad=hitScope(x,y);if(pad){perfDrag={kind:'scope',pointer:e.pointerId,pad,x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);scopeAt(pad,x,y);return true}}
- const c=controlHit(x,y),hit=referenceHit(x,y)||unitHit(x,y),id=c?.panel||hit?.panel,g=c?.gear||hit?.g;
+ const ref=referenceHit(x,y),c=ref?null:controlHit(x,y),hit=ref||unitHit(x,y),id=c?.panel||hit?.panel,g=c?.gear||hit?.g;
  if(e.ctrlKey||e.metaKey){if(id)openPanel(id);return !!id}
  if(!id)return false;
  // Control gestures take precedence over camera; a casing touch can still swivel after movement.
@@ -1271,11 +1285,11 @@ function startPerformance(e){
  return true
 }
 function movePerformance(e){let d=perfDrag;if(d.kind==='listening'){hardware.drag(d,e);return}if(d.kind==='scope'){scopeAt(d.pad,...pointerXY(e));return}let dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>6){d.moved=true;clearTimeout(d.timer)}if(!d.moved)return;
- if(d.kind==='casing'){let px=d.previousX??d.x,py=d.previousY??d.y;targetYaw-=(e.clientX-px)*.005;targetPitch=clamp(targetPitch+(e.clientY-py)*.004,-.85,.56);d.previousX=e.clientX;d.previousY=e.clientY;free();return}
+ if(d.kind==='casing'){let px=d.previousX??d.x,py=d.previousY??d.y;targetYaw-=(e.clientX-px)*.005;tiltView((e.clientY-py)*.004);d.previousX=e.clientX;d.previousY=e.clientY;free();return}
  if(d.c.type!=='button')setControl(d.c,d.initial+(d.c.type==='fader'?-dy/110:(dx-dy)/180))
 }
 function endPerformance(e){const d=perfDrag;clearTimeout(d.timer);perfDrag=null;if(d.kind==='listening')return;if(d.kind==='scope'){saveControls();return}if(d.moved)saveControls();if(e.type==='pointercancel')return;if(!d.moved){let now=Date.now();if(!d.c){focusPanel(d.id,d.g);lastTap=null;return}lastTap={id:d.id,time:now,x:e.clientX,y:e.clientY};if(d.c?.type==='button')activateButton(d.c);else if(d.c)showControl(d.c)}}
-function openPanel(id){if(id==="fx")return openLab();if(id==="synth")return openPoly();if(id==="drums")return openDrums();if(id==="sampler")return openSampler();openPanelId=id;panelOverlay.hidden=false;document.querySelector('#panelName').textContent=panelTitles[id];let parent=document.querySelector('#panelControls');parent.replaceChildren();if(referenceRatios[id]){let section=document.createElement('section');section.className='referencePanel';let im=document.createElement('img');im.src='instruments/'+id+'.webp';im.alt=panelTitles[id]+' original control panel';let note=document.createElement('p');note.textContent='Visual reference only — the full instrument engine has not yet been integrated.';section.append(im,note);parent.append(section);return}if(id==='fx')buildScopeEditors(parent);if(id==='drums')buildDrumEditor(parent);if(id==='synth'||id==='microseq')buildSynthEditor(parent,id);let groups=new Map();for(const c of controlList.filter(c=>c.panel===id&&c.drumStep===undefined&&c.patternIndex===undefined)){if(!groups.has(c.strip))groups.set(c.strip,[]);groups.get(c.strip).push(c)}
+function openPanel(id){if(typeof immersive!=='undefined'&&immersive.active){if(immersive.active===id){immersive.full(id);return}immersive.exit(true)}if(id==="fx")return openLab();if(id==="synth")return openPoly();if(id==="drums")return openDrums();if(id==="sampler")return openSampler();openPanelId=id;panelOverlay.hidden=false;document.querySelector('#panelName').textContent=panelTitles[id];let parent=document.querySelector('#panelControls');parent.replaceChildren();if(referenceRatios[id]){let section=document.createElement('section');section.className='referencePanel';let im=document.createElement('img');im.src='instruments/'+id+'.webp';im.alt=panelTitles[id]+' original control panel';let note=document.createElement('p');note.textContent='Visual reference only — the full instrument engine has not yet been integrated.';section.append(im,note);parent.append(section);return}if(id==='fx')buildScopeEditors(parent);if(id==='drums')buildDrumEditor(parent);if(id==='synth'||id==='microseq')buildSynthEditor(parent,id);let groups=new Map();for(const c of controlList.filter(c=>c.panel===id&&c.drumStep===undefined&&c.patternIndex===undefined)){if(!groups.has(c.strip))groups.set(c.strip,[]);groups.get(c.strip).push(c)}
  for(let [name,cs] of groups){let strip=document.createElement('section');strip.className='panelStrip';let h=document.createElement('h3');h.textContent=name;strip.append(h);for(const c of cs){let row=document.createElement('label');row.className='panelParam';row.textContent=c.name;if(c.slot!==undefined){let a=document.createElement('button');a.textContent='Assign macro '+(c.slot+1);a.onclick=()=>openAssign(c);row.append(a)}if(c.type==='button'){let b=document.createElement('button');b.textContent=controlValue(c);b.classList.toggle('on',!!c.value);b.onclick=()=>{activateButton(c);b.textContent=controlValue(c);b.classList.toggle('on',!!c.value)};row.append(b)}else{let r=document.createElement('input'),o=document.createElement('output');r.type='range';r.min=0;r.max=100;r.value=Math.round(c.value*100);r.setAttribute('aria-label',name+' '+c.name);o.textContent=controlValue(c);r.oninput=()=>{setControl(c,r.value/100);o.textContent=controlValue(c)};row.append(r,o)}strip.append(row)}parent.append(strip)}
 }
 function closePanel(){panelOverlay.hidden=true;openPanelId=null;dirty=true}
@@ -1420,4 +1434,4 @@ let wasMoving=false;function scopeTick(t){studioTick(t);if(t-scopeLast>45){scope
 <button id="sampleStop" disabled>Stop all</button>
 <button onclick="closeSampler();openPoly()">Poly 12</button><button onclick="closeSampler();openDrums()">DS-9</button>
 </nav><iframe id="sampleFrame" title="GMC-9000 sampler" allow="autoplay; midi; microphone"></iframe></section>
-<script src="live.js"></script><script>hardware.init()</script><script src="studio-fx.js"></script><script src="edge-menus.js"></script><script type="module" src="sync.js"></script></body></html>
+<script src="live.js"></script><script>hardware.init()</script><script src="studio-fx.js"></script><script src="immersive.js"></script><script src="edge-menus.js"></script><script type="module" src="sync.js"></script></body></html>
