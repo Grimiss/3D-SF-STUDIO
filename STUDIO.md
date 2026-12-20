@@ -1,6 +1,6 @@
 # Sound Factory 3D Studio
 
-Build 18, 20 December 2026. The complete static application lives in dist. No build step is required.
+Build 19, 20 December 2026. The complete static application lives in dist. No build step is required.
 
 From this directory run `python -m http.server 8080 --directory dist` and open http://localhost:8080/ in a browser. On Windows use `py` if needed. Allow audio and MIDI access when prompted. Internet access is needed for live instrument updates.
 
@@ -29,3 +29,10 @@ Central Station is the main view. Turning away from the desk smoothly blends to 
 - Live instrument interfaces projected onto their equipment faces in close-up; 2D editor retains the same mounted iframe. Drone Machine and microSEQ remain reference-only.
 - Black GA Audio Hi-Fi with an independent MP-16 media player shelf and transport.
 - Existing Build 17 remains the parent commit for rollback.
+
+
+### Build 19
+- Wider charcoal desk, engraved side legends, backlit channel names, steeper M/S controls and centered rounded automation module.
+- Damped scroll zoom, rear camera repositioning and legacy lounge overlap correction.
+- MIDI Follow Focus, Lock Focus, fixed channel routing and learn profiles for integrated engines and desk. Clock unchanged; note-off routing follows initial note destination. Configure Omni receive for multichannel fixed routing. Drone Machine and microSEQ remain visual references.
+- Build 18 retained as parent for rollback. Browser preview verified mixer controls and routing menus; simulated MIDI tests passed; physical hardware not tested.

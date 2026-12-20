@@ -1678,4 +1678,6 @@ setInterval(refreshCharacter, 100);
 window.addEventListener("keydown", (e)=>{
     if (e.key === "Escape" && !document.querySelector("dialog[open]")) parent.sfAudio.leaveSampler();
 });
+gmcHost.studioPad=async(id,value,key,time)=>{await ready();select(id);if(midiEditor.timeline.armed)await midiEditor.perform(id,value,key,midiEditor.audioTime(time));else await engine.trigger(id,true,value);render();};
+gmcHost.studioRelease=(key,time)=>midiEditor?.release(key,midiEditor.audioTime(time));
 parent.sfAudio.samplerLoaded(gmcHost);

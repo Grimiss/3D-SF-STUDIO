@@ -121,6 +121,7 @@ function switchLab(state){
  labActive=active;
 }
 function openLab(){
+ window.midiFocus?.select("fx");
  bootAudio();labFull=true;clearTimeout(captureTimer);captureSerial++;positionLab();labFrame.focus();
 }
 function closeLab(){

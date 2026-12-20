@@ -1289,6 +1289,7 @@ function midiMessage(port, event) {
   if(!event.data?.length)return;
   if(event.data[0]<0xF0&&midiChannel!==0&&((event.data[0]&15)+1)!==midiChannel)return;
   parent.sfAudio.received(event.data);
+  if(parent.midiFocus?.route(event.data,port.id,event.timeStamp))return;
   const [code, n, v = 0] = event.data,
     ch = code & 15,
     type = code & 240,

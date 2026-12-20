@@ -210,7 +210,7 @@ function initClock(api,digits){
  <label>Christmas bells<input id="bells" type="checkbox"></label>
  <label>MIDI out<select id="dest"><option value="">Off</option></select></label>
  </fieldset>
- <small id="state">Connect MIDI to list external clock devices.</small>
+ <small id="state">Connect MIDI to list external clock devices.</small><p id="midiFocusClock" style="color:#f3be9c;font:13px monospace;margin:8px 0">MIDI TARGET · POLY 12</p>
  <footer><button id="link">Connect MIDI</button><button id="setup">MIDI settings</button><button id="run">Start</button></footer>`;
  document.body.append(dialog);
  const q=s=>dialog.querySelector(s), bpm=q('#tempo'),src=q('#source'),dest=q('#dest'),ds=q('#ds'),arp=q('#poly'),bells=q('#bells'),run=q('#run'),state=q('#state');

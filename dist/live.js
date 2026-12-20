@@ -69,6 +69,7 @@ function wakePoly(){
 }
 function openPoly(){
  if(editMode)return;
+ window.midiFocus?.select('synth');
  shell.classList.add('open');shell.removeAttribute('inert');frame.contentWindow.focus();wakePoly()
 }
 function closePoly(){
@@ -101,7 +102,7 @@ function drawMidi(){
  device.value=id;channel.value=String(ch);
  const connected=ports.some(p=>id==='all'||id===p.id);
  links.forEach(b=>b.classList.toggle('connected',connected));
- info.textContent=!navigator.requestMIDIAccess?'Web MIDI is unavailable here. Open this site directly in Chrome or Edge.':connected?'Connected to SF Poly 12 in every studio view.':allowed?'No matching input. Check your USB connection or choose another controller.':'Select Connect MIDI and allow access to your controller.';
+ info.textContent=!navigator.requestMIDIAccess?'Web MIDI is unavailable here. Open this site directly in Chrome or Edge.':connected?'Connected · '+(window.midiFocus?.status()||'SF Poly 12'):allowed?'No matching input. Check your USB connection or choose another controller.':'Select Connect MIDI and allow access to your controller.';
 }
 for(let i=0;i<=16;i++)channel.add(new Option(i?'Channel '+i:'Omni · All channels',String(i)));
 for(const b of links)b.onclick=()=>{drawMidi();midiBox.showModal();wakePoly()};
@@ -163,6 +164,7 @@ const drumRoom=document.querySelector('#drumRoom'), drumFrame=document.querySele
 let drumApi=null;
 function openDrums(){
  if(editMode)return;
+ window.midiFocus?.select('drums');
  drumRoom.classList.add('open');drumRoom.inert=false;
  drumFrame.contentWindow.focus();bootAudio()
 }
@@ -189,6 +191,7 @@ const sampleRoom=document.getElementById('sampleRoom'),sampleFrame=document.getE
 let sampleApi=null,sampleSource=null;
 function openSampler(){
  if(editMode)return;
+ window.midiFocus?.select('sampler');
  bootAudio();sampleRoom.classList.add('open');sampleRoom.inert=false;
  sampleFrame.contentWindow.focus();
 }
