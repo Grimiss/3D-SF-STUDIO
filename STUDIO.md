@@ -1,6 +1,6 @@
 # Sound Factory 3D Studio
 
-Build 19, 20 December 2026. The complete static application lives in dist. No build step is required.
+Build 20, 20 December 2026. The complete static application lives in dist. No build step is required.
 
 From this directory run `python -m http.server 8080 --directory dist` and open http://localhost:8080/ in a browser. On Windows use `py` if needed. Allow audio and MIDI access when prompted. Internet access is needed for live instrument updates.
 
@@ -36,3 +36,8 @@ Central Station is the main view. Turning away from the desk smoothly blends to 
 - Damped scroll zoom, rear camera repositioning and legacy lounge overlap correction.
 - MIDI Follow Focus, Lock Focus, fixed channel routing and learn profiles for integrated engines and desk. Clock unchanged; note-off routing follows initial note destination. Configure Omni receive for multichannel fixed routing. Drone Machine and microSEQ remain visual references.
 - Build 18 retained as parent for rollback. Browser preview verified mixer controls and routing menus; simulated MIDI tests passed; physical hardware not tested.
+
+### Build 20
+- Widen room shell by 0.8 m; move acoustic treatment, wall instruments, lighting and Christmas decorations with the walls. Reposition monitors and racks for unobstructed central sightlines; preserve previous room layout in separate local storage.
+- Extrude the user’s GA reel silhouette into real coplanar aluminium flange geometry with concentric hub and tape packs; preserve independent reel rotation and Canvas fallback.
+- Validate central and mastering views, reel play/stop and syntax before deployment. Build 19 remains the parent commit.

@@ -41,13 +41,13 @@ const winter={
  room(){
   const start=scene.length;
   for(const s of [-1,1]){
-   for(const z of [.76,5.65,7,9])this.snow([s*3.23,2.52,z,-s*Math.PI/2],.80,.55);
-   for(const z of [-1.52,9.73])this.snow([s*3.02,1.88,z,-s*(z<0?1:3)*Math.PI/4],.49,1.78)
+   for(const z of [.76,5.65,7,9])this.snow([s*3.63,2.52,z,-s*Math.PI/2],.80,.55);
+   for(const z of [-1.52,9.73])this.snow([s*3.42,1.88,z,-s*(z<0?1:3)*Math.PI/4],.49,1.78)
   }
   for(const x of [-1.65,doorCenter])this.snow([x,3.02,9.91,Math.PI],1.10,.455);
   for(const x of [-1.2,0,1.2])this.snow([x,0,2.6,0],1.12,4.2,2.05);
   // Drooping cable runs stay in front of the side rails and clear the instruments.
-  for(const [a,b,n] of [[[3.09,-1.47],[3.09,9.66],5],[[3.09,9.66],[-3.09,9.66],3],[[-3.09,9.66],[-3.09,-1.47],5]]){
+  for(const [a,b,n] of [[[3.49,-1.47],[3.49,9.66],5],[[3.49,9.66],[-3.49,9.66],3],[[-3.49,9.66],[-3.49,-1.47],5]]){
    let last;
    for(let j=0;j<=n*10;j++){
     const u=j/(n*10),v=(j%10)/10;
