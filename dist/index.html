@@ -35,11 +35,11 @@
 #sleigh output,#bellClose{float:right}#bellClose{padding:5px 11px}
 #sleigh select,#sleigh input,#bellPlay{width:100%;margin-top:7px;accent-color:#e6bc76}
 #bellPlay{background:#833c38;border-color:#bb7561;color:#fff4db;font-weight:bold}
-</style><link rel="stylesheet" href="edge-menus.css"></head><body><header><div><div class="brand">THE SOUND <b>FACTORY</b></div><div class="sub">VIRTUAL STUDIO · AUDIO INTEGRATION V3</div></div><div class="headerActions"><select id="looks" aria-label="Studio scene"></select><button id="inputLive">Live in</button><button class="midiLink" title="MIDI input for SF Poly 12">MIDI</button><button id="editBtn">Edit studio</button><button id="lightBtn">◉ Lighting</button></div></header><main class="stage"><canvas id="scene" aria-label="Interactive three dimensional music studio. Drag to turn around."></canvas><div class="hud"><span id="modeLabel">SEATED VIEW</span><strong id="view">Studio</strong></div><div class="zoom"><button class="small" id="minus" aria-label="Zoom out">−</button><button class="small" id="plus" aria-label="Zoom in">+</button><button class="small" id="reset">Home</button></div><div class="lights" id="lights" hidden><h3>Studio lighting</h3><label id="fairyRow" hidden>Fairy lights <select id="fairyMode"><option value="amber">Warm amber</option><option value="four">4 colour</option></select></label><div id="lightControls"></div><label class="switch">Gentle colour sweep<input id="sweep" type="checkbox"></label><button id="lightReset" class="small">Restore lighting</button></div><section id="listen" hidden><button id="closeFX" aria-label="Close hi-fi">×</button><b>HI-FI</b>　Master output<div id="sources"></div><label id="fmRow" hidden><output id="frequency">98.6 MHz</output><input type="range" min="88" max="108" step=".1" value="98.6" id="fmDial" aria-label="Simulated FM tuning"></label><label>Amplifier<input id="ampLevel" type="range" min="0" max="100" value="100"></label><button id="testFX">Sound check</button> <button onclick="listenClose('hifi')">Rack</button> <button onclick="listenClose('coffee')">Walkman</button></section><div class="hint" id="hint">Select Poly 12 to play · Left station for the 3D keyboard</div><div class="panel2d" id="panel2d" hidden><div class="panelTop"><div><div class="sub">FULL-SCREEN INSTRUMENT VIEW</div><h2 id="panelName"></h2></div><button id="closePanel">Return to studio</button></div><div id="panelControls" class="panelControls"></div></div><div class="controlReadout" id="controlReadout" hidden></div><div class="dialogShade" id="assignDlg" hidden><div class="dialogCard"><h2 id="assignTitle">Assign macro</h2><select id="assignSelect" aria-label="Parameter"></select><div class="dialogActions"><button id="assignOK">Assign</button><button id="assignCancel">Cancel</button></div></div></div><div class="dialogShade" id="exitDlg" hidden><div class="dialogCard"><h2 id="exitTitle">Leave the studio?</h2><p id="exitText">Save your current layout and control assignments before leaving.</p><div class="dialogActions"><button id="saveExit">Save and exit</button><button id="cancelExit">Stay in studio</button></div></div></div><section id="sleigh" aria-label="Sleigh bells" hidden><button id="bellClose" aria-label="Close sleigh bells">×</button><small>GA AUDIO · HI-FI 07</small><h3>SLEIGH BELLS</h3>
+</style><link rel="stylesheet" href="edge-menus.css"></head><body><header><div><div class="brand">THE SOUND <b>FACTORY</b></div><div class="sub">VIRTUAL STUDIO · AUDIO INTEGRATION V3</div></div><div class="headerActions"><select id="looks" aria-label="Studio scene"></select><button id="inputLive">Live in</button><button class="midiLink" title="MIDI input for SF Poly 12">MIDI</button><button id="editBtn">Edit studio</button><button id="lightBtn">◉ Lighting</button></div></header><main class="stage"><canvas id="scene" aria-label="Interactive three dimensional music studio. Drag to turn around."></canvas><div class="hud"><span id="modeLabel">SEATED VIEW</span><strong id="view">Studio</strong></div><div class="zoom"><button class="small" id="minus" aria-label="Zoom out">−</button><button class="small" id="plus" aria-label="Zoom in">+</button><button class="small" id="reset">Home</button></div><div class="lights" id="lights" hidden><h3>Studio lighting</h3><label id="fairyRow" hidden>Fairy lights <select id="fairyMode"><option value="amber">Warm amber</option><option value="four">4 colour</option></select></label><div id="lightControls"></div><label class="switch">Gentle colour sweep<input id="sweep" type="checkbox"></label><button id="lightReset" class="small">Restore lighting</button></div><section id="listen" hidden><button id="closeFX" aria-label="Close hi-fi">×</button><b>GA AUDIO</b>　Master output<div id="sources"></div><label id="fmRow" hidden><output id="frequency">98.6 MHz</output><input type="range" min="88" max="108" step=".1" value="98.6" id="fmDial" aria-label="Simulated FM tuning"></label><label>Amplifier<input id="ampLevel" type="range" min="0" max="100" value="100"></label><button id="testFX">Sound check</button> <button onclick="listenClose('hifi')">Rack</button> <button onclick="listenClose('coffee')">Walkman</button></section><div class="hint" id="hint">Select Poly 12 to play · Left station for the 3D keyboard</div><div class="panel2d" id="panel2d" hidden><div class="panelTop"><div><div class="sub">FULL-SCREEN INSTRUMENT VIEW</div><h2 id="panelName"></h2></div><button id="closePanel">Return to studio</button></div><div id="panelControls" class="panelControls"></div></div><div class="controlReadout" id="controlReadout" hidden></div><div class="dialogShade" id="assignDlg" hidden><div class="dialogCard"><h2 id="assignTitle">Assign macro</h2><select id="assignSelect" aria-label="Parameter"></select><div class="dialogActions"><button id="assignOK">Assign</button><button id="assignCancel">Cancel</button></div></div></div><div class="dialogShade" id="exitDlg" hidden><div class="dialogCard"><h2 id="exitTitle">Leave the studio?</h2><p id="exitText">Save your current layout and control assignments before leaving.</p><div class="dialogActions"><button id="saveExit">Save and exit</button><button id="cancelExit">Stay in studio</button></div></div></div><section id="sleigh" aria-label="Sleigh bells" hidden><button id="bellClose" aria-label="Close sleigh bells">×</button><small>GA AUDIO · HI-FI 07</small><h3>SLEIGH BELLS</h3>
 <label>Rhythm<select id="bellPattern"><option value="0">01 · Sleigh ride</option><option value="1">02 · Snowfall</option><option value="2">03 · Triplet swing</option><option value="3">04 · Fireside</option><option value="4">05 · Reindeer gallop</option></select></label>
 <label>Volume<output id="bellVolText">35%</output><input type="range" min="0" max="100" value="35" id="bellVolume"></label>
 <label>Speed<output id="bellSpeedText">96 BPM</output><input type="range" min="40" max="190" value="96" id="bellSpeed"></label><button id="bellPlay">Play</button></section></main><footer class="footer"><div class="editBar" id="editBar" hidden><div class="editActions"><button id="planBtn" class="active">Floor plan</button><button id="threeBtn">3D arrange</button><select id="gearSelect" aria-label="Select equipment"></select><button id="rotL" title="Rotate 15 degrees anticlockwise">↶ 15°</button><button id="rotR" title="Rotate 15 degrees clockwise">15° ↷</button><button id="undoBtn">Undo</button><button id="resetLayout">Reset layout</button><button id="exportLayout">Export layout</button><button id="doneBtn">Done</button></div><div class="ergonomics" id="ergonomics"><label id="tierField" hidden>Synth tier <select id="tierSelect"><option value="bottom">Lower · Poly 12</option><option value="top">Upper · microSEQ</option></select></label><label>Height <input type="range" id="heightSlider" min="-30" max="35" value="0"><output id="heightValue">0 cm</output></label><label>Tilt <input type="range" id="tiltSlider" min="15" max="65" value="35"><output id="tiltValue">35°</output></label></div><div class="editStatus" id="editStatus" aria-live="polite">Drag a piece of equipment to move it. Layout saves on this device.</div></div><div class="nav" id="nav"></div><div class="nav instrumentNav" id="instrumentNav"></div><div class="row"><label class="shelfAdjust" id="shelfAdjust" for="shelfAngle">Shelf angle <input id="shelfAngle" aria-label="All four instrument shelf angles" type="range" min="15" max="80" step="1" value="70"><output id="shelfAngleValue" for="shelfAngle">70°</output></label><button class="small" id="fxOpen">Hi-Fi · Clean</button><button class="small" id="meterMode">Meters · Live</button><span><span id="audioPeak" style="font:11px monospace;color:#8ce4bb">OUT −∞ dB</span><button class="small" id="polyReset">Panic</button></span><span>·</span><span>Keyboard: ← → to turn</span></div></footer>
-<script src="winter.js?v=15"></script><script>
+<script src="hardware.js"></script><script src="winter.js?v=15"></script><script>
 const cv=document.querySelector('#scene'),ctx=cv.getContext('2d');let W,H,dpr=1,yaw=0,pitch=.015,fov=90,targetYaw=0,targetPitch=.015,targetFov=90,drag=false,prev,pts=new Map(),pinch=0;const seat=[0,1.64,3.45],camera=seat.slice(),targetCamera=seat.slice(),scene=[];let lightColors=['#7943bf','#285dc5','#ce4f7c','#ff9457','#ffc276','#ffce99','#ffe3bd','#ffcb94','#ffbd75'], intensity=[.63,.65,.52,.85,.85,.95,.8,.82,.65], sweep=false;
 const controlList=[];let stableControlIndex=0,extraControlMode=false;let activePanel=null,activeStrip='Main',activeTilt=null,activeSupportTier=null;const panelTitles={mix:'Studio Mixer',drone:'DM-1649 Drone Machine',synth:'SF Poly 12',microseq:'microSEQ',fx:'Effects Lab',master:'Mastering Suite',drums:'DSM9 Drum Machine',sampler:'GMC-9000 Sampler'};
 const palette={black:'#181a21',panel:'#242731',dark:'#101218',edge:'#42434e',silver:'#a0a0a5',wood:'#49313a',pink:'#ff73c0',blue:'#6ccaff',amber:'#e5ad61',green:'#74e1bc'};
@@ -78,7 +78,7 @@ function screw(t,x,z,y=.13){cyl(t,x,y,z,.008,.004,'#7c7d7a','y');box(t,x,y+.003,
 // Compact physical room: the listening position remains fixed at the swivel chair.
 box(I,0,-.08,4.10,6.8,.16,11.9,'#292831');
 // Front wall with a real opening and a recessed instrument face.
-const refDroneW=5.42,refDroneH=refDroneW/referenceRatios.drone;
+const refDroneW=4.34,refDroneH=refDroneW/referenceRatios.drone;
 const bayTop=4.54,trim=.05,refDroneY=bayTop-trim-refDroneH/2;
 const opening=refDroneW+.04,sideWall=(6.8-opening)/2;
 for(const side of [-1,1])box(I,side*(3.4-sideWall/2),2.30,-1.85,sideWall,4.60,.14,'#38383a');
@@ -304,7 +304,7 @@ function worldGear(g,p,tilt,supportTier){let a=g.a-g.originA,c=Math.cos(a),si=Ma
   return [g.x+localX*Math.cos(g.a)+z*Math.sin(g.a),p[1]+u*.28*(Math.sin(base)-Math.sin(angle))+g.heightOffset,g.z-localX*Math.sin(g.a)+z*Math.cos(g.a)]
  }
  if(tilt)dy=-(localZ-tilt.pivot)*(Math.tan((tilt.tier==='top'?g.topTiltDeg:tilt.section==='upper'?g.tiltDeg+15:g.tiltDeg)*Math.PI/180)-Math.tan(tilt.base*Math.PI/180));
- let offset=g.heightOffset;let y=p[1]+dy+(offset||0)*(tilt||p[1]>.6?Math.min(1,p[1]/.65):p[1]/.65);
+ let offset=g.heightOffset-(g.id==='mix' ? .125 : 0);let y=p[1]+dy+(offset||0)*(tilt||p[1]>.6?Math.min(1,p[1]/.65):p[1]/.65);
  return [g.x+dx*c+dz*si,y,g.z-dx*si+dz*c]}
 function adjustPoint(p,c){if(!c)return p;let a=c.t[3]||0,delta=c.value-c.initial,dx=p[0]-c.anchor[0],dz=p[2]-c.anchor[2],lx=dx*Math.cos(a)-dz*Math.sin(a),lz=dx*Math.sin(a)+dz*Math.cos(a),ly=p[1]-c.anchor[1]+lz*(c.t[4]||0);
  if(c.t[7]==='rotary'){
@@ -537,14 +537,14 @@ function speaker(t){
  label(t,'SF-10',.17,.493,.214,.083,.024,'front','#d5d3c9')
 }
 function speakerStand(x,z,a,id,name){
- g=startGear(id,name,x,z,a,.56,.52,2.0);const t=[x,0,z,a];
- box(t,0,.035,0,.52,.07,.50,'#24242e');box(t,0,.66,0,.09,1.26,.09,'#44434c');
- box(t,0,1.245,0,.111,.09,.111,'#1a1b1c');box(t,0,1.245,0,.112,.012,.112,'#888886');
- box(t,0,1.27,0,.47,.06,.36,'#35353f');box(t,0,1.312,0,.40,.026,.32,"#151515");speaker([x,1.42,z,a]);finishGear(g)
+ g=startGear(id,name,x,z,a,.56,.52,1.85);const t=[x,0,z,a];
+ box(t,0,.035,0,.52,.07,.50,'#24242e');box(t,0,.585,0,.09,1.11,.09,'#44434c');
+ box(t,0,1.095,0,.111,.09,.111,'#1a1b1c');box(t,0,1.095,0,.112,.012,.112,'#888886');
+ box(t,0,1.12,0,.47,.06,.36,'#35353f');box(t,0,1.162,0,.40,.026,.32,"#151515");speaker([x,1.27,z,a]);finishGear(g)
 }
 speakerStand(-1.57,-.40,.25,'speakerL','Left monitor');speakerStand(1.57,-.40,-.25,'speakerR','Right monitor');
 // effects, keyboards on left, tilted toward seated camera
-g=startGear("fx","Effects Lab",-1.93,1.15,.27,1.12,.70,2.03);activePanel="fx";let fx=[-1.93,0,1.15,.27];// One deep graphite enclosure, sculpted cheek rails and rubber feet.
+g=startGear("fx","Effects Lab",-1.93,1.15,.27,1.12,.70,2.32);activePanel="fx";let fx=[-1.93,0,1.15,.27];// One deep graphite enclosure, sculpted cheek rails and rubber feet.
 box(fx,0,1.025,0,1.10,1.99,.64,'#26272b');
 for(const side of [-1,1]){
  box(fx,side*.54,1.03,0,.044,2.01,.68,'#383940');
@@ -557,7 +557,9 @@ const labTexture=scene.at(-1);
 Object.assign(labTexture,{image:'fx',layer:4,pic:document.createElement('canvas'),revision:0});
 labTexture.pic.width=800;labTexture.pic.height=1760;
 stableControlIndex+=32; // Reserve retired knob IDs for saved layouts and automation.
-const xyPads=[],scopeTargets=[];
+const xyPads=[],scopeTargets=[],listeningZones=[];
+hardware.clock(fx);
+listenZone(fx,'clock',0,2.175,.32,.94,.29);
 finishGear(g);
 const synthParams=["Cutoff","Resonance","Attack","Decay","Sustain","Release","LFO Rate","PWM","Tone","Level","Chorus","Delay","Osc Mix","Sub Level","Detune","LFO Depth"];const synthState={synth:{},microseq:{}};const macroSlots=[];function synth(t,title,w=1.75){activeStrip='Panel';let micro=activePanel==='microseq',accent=micro?'#74daca':'#42a8e3',dark=micro?'#071e1b':'#071e2b',cream='#eee7d2';
 box(t,0,.068,0,w,.136,.66,'#191a1b');box(t,0,.139,0,w-.035,.018,.642,micro?'#242c29':'#2b2c2d');
@@ -834,7 +836,7 @@ for(let j of [-1,1]){
  cushion(sofa,j*.54,.827,.07,.402,.427,.25,'#414144',.59,.32,-j*.21)
  for(let z of [-.32,.32])box(sofa,j*.83,.046,z,.1,.092,.1,'#392b23')}
 finishGear(g);
-const listeningZones=[];
+
 function listenZone(t,id,x,y,z,w,h,top=false){
  const points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>map(x+i*w/2,y+(top?0:j*h/2),z+(top?j*h/2:0),t));
  listeningZones.push({id,g,points})
@@ -844,7 +846,7 @@ g=startGear('hifi','Hi-Fi',hi[0],hi[2],hi[3],.93,.74,1.14);
 const face=(txt,x,y,w,h=.024,z=.338,color='#deded6')=>label(hi,txt,x,y,z,w,h,'front',color);
 function dial(x,y,r){
  radial(hi,x,y,.33,r,.04,'#111214',20);bezel(hi,x,y,r,.37,r*.87,.378,'#8e8d86',20);radial(hi,x,y,.378,r*.87,.003,'#28292a',20);
- box(hi,x-.005,y+r*.59,.384,.004,r*.45,.002,'#f8f3da',true)
+ hardware.knob(x,y,r)
 }
 for(let s of [-1,1]){
  box(hi,s*.445,.46,0,.043,.88,.69,'#553a2a');
@@ -861,26 +863,26 @@ for(let s of [-1,1]){
  box(hi,x,.255,.34,.291,.133,.018,'#0c0d0e');
  box(hi,x,.255,.352,.223,.097,.009,'#4e4840');
  box(hi,x,.257,.36,.19,.05,.009,'#201e1b');
- for(let d of [-1,1])radial(hi,x+d*.061,.256,.366,.017,.005,'#cfbda2',16)
+ hardware.cassette(x,s<0?2:3)
  for(let i=0;i<6;i++)box(hi,x-.112+i*.045,.158,.345,.039,.032,.025,i===1?'#998976':'#49494b')
  face(s<0?'A':'B',x-.127,.3,.021,.022,.354);
  listenZone(hi,s<0?2:3,x,.25,.367,.45,.304)
 }
 for(let i=0;i<9;i++)for(let s of [-1,1])box(hi,.016*s,.18+i*.016,.34,.022,.009,.006,i<6?'#dda651':'#703933',true)
 dial(.29,.531,.067);
-for(let x of [-.31,-.207,-.104])dial(x,.523,.036)
+for(let x of [-.31,-.207])dial(x,.523,.036);face('BASS',-.31,.466,.073,.018);face('TREBLE',-.207,.466,.084,.018);face('VOLUME',.29,.448,.10,.018);face('SOURCE',.09,.594,.132,.02)
 for(let i=0;i<5;i++){box(hi,.014+i*.038,.491,.347,.032,.027,.02,'#565755');box(hi,.013+i*.038,.557,.339,.022,.006,.003,i===0?'#dea963':'#554d40',true)}
 listenZone(hi,'amp',0,.55,.37,.878,.25);
 box(hi,-.045,.766,.339,.51,.069,.009,'#061412');
 for(let i=0;i<41;i++)box(hi,-.28+i*.009,.764,.345,.002,i%5?.016:.033,.003,'#78b7a9',true);
-face('98.6',.145,.765,.092,.039,.35,'#83fae1');dial(.322,.768,.044);
+hardware.tuner();dial(.322,.768,.044);
 listenZone(hi,4,0,.785,.354,.887,.19);
 box(hi,0,.967,0,.852,.114,.649,'#292929');face('GA AUDIO',-.29,.964,.17,.029);
 for(let [r,y,col] of [[.285,1.034,'#a4a39c'],[.278,1.048,'#1b1b1b'],[.267,1.061,'#090a0d'],[.088,1.073,'#be4c2b'],[.009,1.085,'#dcdfdb']])cyl(hi,-.099,y,0,r,.014,col);
 cyl(hi,.30,1.064,-.18,.063,.08,'#616162');
-strut(hi,[.30,1.115,-.18],[.26,1.115,.15],.011,'#c7c7c5');
-strut(hi,[.26,1.115,.15],[.155,1.105,.20],.011,'#c7c7c5');
-box(hi,.143,1.09,.205,.065,.037,.03,'#292928');
+hardware.record();
+
+
 box(hi,-.387,1.033,.274,.048,.018,.042,'#d76f42',true);
 listenZone(hi,1,0,1.075,0,.90,.70,true);listenZone(hi,1,0,.964,.331,.87,.13);
 finishGear(g);
@@ -985,7 +987,7 @@ if(y<.003){
  float seam=step(.018,uv.x)*step(.002,uv.y);
  c=vec3(.32,.23,.19)*(.65+.25*hash(vec2(board,floor(z*.48+hash(vec2(board,1.)))))+.09*sin(wp.x*407.+sin(z*3.+board)*4.))*(.55+.45*seam);
  vec2 rug=abs(wp.xz-vec2(-.39,8.45));
- float edge=max(rug.x-1.63,rug.y-1.07);
+ float edge=max(rug.x-2.14,rug.y-1.07);
  if(edge<0.)c=vec3(.21,.16,.21)+vec3(.14,.08,.04)*step(.72,cos(edge*150.))*(1.-step(.14,-edge));
  c*=1.-.7*pool(rug*vec2(1.3,2.4))-.65*pool(vec2(rug.x*.71,(z-9.38)*2.));
  c*=.53+.47*smoothstep(0.,.65,min(3.29-x,min(z+1.78,9.98-z)));
@@ -1006,8 +1008,9 @@ gl_FragColor=vec4(c,1.);}}`;
  function draw(){
   if(canvas.width!==cv.width||canvas.height!==cv.height){canvas.width=cv.width;canvas.height=cv.height}
   gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.07,.07,.095,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.useProgram(prog);['upL','upR','lamp','spotsRGB','led'].forEach((n,j)=>gl.uniform3fv(u[n],color(lightColors[j+3]).map(v=>v*intensity[j+3]/255)));gl.uniform1f(u.festive,look===6?1:0);gl.uniform3fv(u.eye,camera);gl.uniform1f(u.yaw,yaw);gl.uniform1f(u.pitch,pitch);gl.uniform2f(u.scale,2*focal/W,2*focal/H);
-  let k=lightColors.join()+intensity.join()+':'+geometryRevision;if(k!==key||!verts){key=k;let list=[];for(const o of items){if(!winter.visible(o))continue;if(o.meter)o.offset=list.length;let c=rgb(shade(o));for(let i=1;i<o.p.length-1;i++){for(const p of [o.p[0],o.p[i],o.p[i+1]])list.push(...p,...c,o.fabric?1:0,timber.has(o.c)?1:0)}}verts=new Float32Array(list)}
+  let k=lightColors.join()+intensity.join()+':'+geometryRevision;if(k!==key||!verts){key=k;let list=[];for(const o of items){if(!winter.visible(o))continue;if(o.meter||o.motion)o.offset=list.length;let c=rgb(shade(o));for(let i=1;i<o.p.length-1;i++){for(const p of [o.p[0],o.p[i],o.p[i+1]])list.push(...p,...c,o.fabric?1:0,timber.has(o.c)?1:0)}}verts=new Float32Array(list)}
   for(const row of meterRows)for(const lamp of row.lamps){const col=color(lamp.c);for(let n=0;n<6;n++)for(let j=0;j<3;j++)verts[lamp.offset+8*n+3+j]=col[j]/255}
+  hardware.vertices(verts);
   gl.uniform1i(u.lettering,0);gl.bufferData(gl.ARRAY_BUFFER,verts,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,verts.length/8);
   gl.uniform1i(u.lettering,1);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1i(u.image,0);
   for(const l of labels){let pts=l.o.p.map(view);if(!faceVisible(pts))continue;gl.bindTexture(gl.TEXTURE_2D,l.tx);if(l.o.image&&(!l.uploaded||l.revision!==l.o.revision)){if(!(l.o.pic instanceof HTMLCanvasElement)&&(!l.o.pic?.complete||!l.o.pic.naturalWidth))continue;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,l.o.pic);l.uploaded=true;l.revision=l.o.revision}if(l.o.art&&l.look!==look){l.look=look;printArt(l.x,l.o);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,l.el)}if(l.o.industrial&&l.signKey!==lightColors[8]+intensity[8]){l.signKey=lightColors[8]+intensity[8];industrialTexture(l.x,512,90);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,l.el)}if(l.lastText!==l.o.txt){l.x.clearRect(0,0,512,90);l.x.fillText(l.o.txt,256,45,502);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,l.el);l.lastText=l.o.txt}const [A,B,C]=l.o.p,D=B.map((v,i)=>v+C[i]-A[i]);const data=new Float32Array([[A,0,0],[B,1,0],[C,0,1],[C,0,1],[B,1,0],[D,1,1]].flatMap(([v,u,w])=>[...v,1,1,1,u,w?(l.o.to??1):(l.o.from??0)]));gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,6)}
@@ -1090,7 +1093,7 @@ function turnReels(t){
  }
  geometryRevision++;dirty=true
 }
-function loop(t){turnReels(t);tickMeters(t);const dt=Math.min(250,t-(loop.frame||t-16));loop.frame=t;const ease=1-Math.exp(-dt/145);let move=Math.abs(yaw-targetYaw)+Math.abs(pitch-targetPitch)+Math.abs(fov-targetFov)+camera.reduce((sum,v,i)=>sum+Math.abs(v-targetCamera[i]),0);if(move>.0003){yaw+=(targetYaw-yaw)*ease;pitch+=(targetPitch-pitch)*ease;fov+=(targetFov-fov)*ease;for(let i=0;i<3;i++)camera[i]+=(targetCamera[i]-camera[i])*ease;dirty=true}if(sweep&&(!loop.last||t-loop.last>110)){loop.last=t;lightColors=[0,1,2].map((j)=>{let h=t*.006+j*100;return '#'+[0,1,2].map(i=>Math.round(115+100*Math.sin(h*Math.PI/180+i*2.094)).toString(16).padStart(2,'0')).join('')}).concat(lightColors.slice(3));dirty=true}if(dirty){render();dirty=false}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function loop(t){hardware.tick(t);turnReels(t);tickMeters(t);const dt=Math.min(250,t-(loop.frame||t-16));loop.frame=t;const ease=1-Math.exp(-dt/145);let move=Math.abs(yaw-targetYaw)+Math.abs(pitch-targetPitch)+Math.abs(fov-targetFov)+camera.reduce((sum,v,i)=>sum+Math.abs(v-targetCamera[i]),0);if(move>.0003){yaw+=(targetYaw-yaw)*ease;pitch+=(targetPitch-pitch)*ease;fov+=(targetFov-fov)*ease;for(let i=0;i<3;i++)camera[i]+=(targetCamera[i]-camera[i])*ease;dirty=true}if(sweep&&(!loop.last||t-loop.last>110)){loop.last=t;lightColors=[0,1,2].map((j)=>{let h=t*.006+j*100;return '#'+[0,1,2].map(i=>Math.round(115+100*Math.sin(h*Math.PI/180+i*2.094)).toString(16).padStart(2,'0')).join('')}).concat(lightColors.slice(3));dirty=true}if(dirty){render();dirty=false}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
 function zoom(v){targetFov=clamp(targetFov+v,38,108)}
 const views=[['Left station','left'],['Effects Lab','fx',-.214,74],['Studio','home'],['Central station','central'],['Mastering','master',-.154,81],['Right station','right'],['Lounge','sofa',.042,92]];
@@ -1231,7 +1234,7 @@ function startPerformance(e){
  if(pts.size)return false;
  const [x,y]=pointerXY(e);
  const zone=listenHit(x,y);
- if(zone){if(zone.id===6)winter.open();else selectFX(zone.id);perfDrag={kind:'listening',pointer:e.pointerId,zone};cv.setPointerCapture(e.pointerId);return true}
+ if(zone){if(zone.id===6)winter.open();else if(zone.id==='clock')hardware.openClock(x,zone);else if(zone.id==='media')hardware.load();else selectFX(zone.id===modeFX&&[1,2,3].includes(zone.id)?0:zone.id);perfDrag={kind:'listening',pointer:e.pointerId,zone,y:e.clientY,value:+hardware.control(zone.id)?.value};cv.setPointerCapture(e.pointerId);return true}
  if(!e.ctrlKey&&!e.metaKey){let ep=view(exitAnchor);if(ep[2]>.1&&Math.hypot(...project(ep).map((v,i)=>v-[x,y][i]))<18){showExit();return true}for(const m of macroSlots){if(referenceRatios[m.panel])continue;let p=m.scribble.p.map(view);if(p.every(v=>v[2]>.1)){let q=p.map(project),d=q[1].map((v,i)=>v+q[2][i]-q[0][i]);if(insideQuad(x,y,[q[0],q[1],d,q[2]])){openAssign(m);return true}}}let pad=hitScope(x,y);if(pad){perfDrag={kind:'scope',pointer:e.pointerId,pad,x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);scopeAt(pad,x,y);return true}}
  const c=controlHit(x,y),hit=referenceHit(x,y)||unitHit(x,y),id=c?.panel||hit?.panel,g=c?.gear||hit?.g;
  if(e.ctrlKey||e.metaKey){if(id)openPanel(id);return !!id}
@@ -1241,7 +1244,7 @@ function startPerformance(e){
  if(e.pointerType==='touch'&&!c)perfDrag.timer=setTimeout(()=>{if(perfDrag&&!perfDrag.moved){const id=perfDrag.id;perfDrag=null;openPanel(id)}},600);
  return true
 }
-function movePerformance(e){let d=perfDrag;if(d.kind==='listening'){if(d.zone.id===4)sweepRadio(d.zone,pointerXY(e)[0]);return}if(d.kind==='scope'){scopeAt(d.pad,...pointerXY(e));return}let dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>6){d.moved=true;clearTimeout(d.timer)}if(!d.moved)return;
+function movePerformance(e){let d=perfDrag;if(d.kind==='listening'){hardware.drag(d,e);return}if(d.kind==='scope'){scopeAt(d.pad,...pointerXY(e));return}let dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>6){d.moved=true;clearTimeout(d.timer)}if(!d.moved)return;
  if(d.kind==='casing'){let px=d.previousX??d.x,py=d.previousY??d.y;targetYaw-=(e.clientX-px)*.005;targetPitch=clamp(targetPitch+(e.clientY-py)*.004,-.85,.56);d.previousX=e.clientX;d.previousY=e.clientY;free();return}
  if(d.c.type!=='button')setControl(d.c,d.initial+(d.c.type==='fader'?-dy/110:(dx-dy)/180))
 }
@@ -1286,18 +1289,20 @@ function refreshFX(){
  let freq=+tuneFM.value,away=Math.min(1,...[89.4,94.2,98.6,103.1,106.7].map(x=>Math.abs(freq-x)*1.6)),radio=modeFX===4;
  const set=(p,v)=>p.setTargetAtTime(v,audio.currentTime,.022);
  set(f.out.gain,+document.getElementById('ampLevel').value/100);
- set(f.wetFX.gain,modeFX?1/drive:0);
+ set(f.wetFX.gain,modeFX?1/drive:0);hardware.adjust();
  set(f.hp.frequency,bass);set(f.lo.frequency,high);set(f.flutter.gain,wow);set(f.wow.frequency,speed);
  set(f.dip.gain,dip);set(f.drop.gain,1-dip);
- set(f.drive.gain,drive*(radio?1-.94*away:1));set(f.noise.gain,hiss+(radio?.068*away:0));set(f.pops.gain,modeFX===1?.085:0);
+ set(f.drive.gain,drive*(radio?1-.94*away:1));set(f.noise.gain,(modeFX===1&&!hardware.down?0:hiss)+(radio?.068*away:0));set(f.pops.gain,modeFX===1&&hardware.down?.085:0);
  set(f.tone.frequency,370+away*1450);set(f.whine.gain,radio?.007*Math.sin(away*Math.PI):0);
  document.getElementById('frequency').textContent=freq.toFixed(1)+' MHz'
 }
-function selectFX(i){document.getElementById('sleigh').hidden=true;
+function selectFX(i){
+ if(['ampLevel','bass16','treble16','tune16'].includes(i)){if(i==='tune16')modeFX=4;i='amp'}
+ hardware.cue(i);document.getElementById('sleigh').hidden=true;
  bootAudio();panelFX.hidden=false;if(i!=='amp')modeFX=i;
  fxOpen.textContent='Hi-Fi · '+modes[modeFX];
  document.querySelectorAll('[data-fx]').forEach(el=>{el.classList.toggle('active',+el.dataset.fx===modeFX);el.setAttribute('aria-pressed',+el.dataset.fx===modeFX)});
- document.getElementById('fmRow').hidden=modeFX!==4;refreshFX()
+ document.getElementById('fmRow').hidden=modeFX!==4;refreshFX();updateStrip()
 }
 for(let i=0;i<modes.length;i++){let b=document.createElement('button');b.textContent=modes[i];b.dataset.fx=i;b.onclick=()=>selectFX(i);document.getElementById('sources').append(b)}
 fxOpen.onclick=()=>{if(!panelFX.hidden){panelFX.hidden=true;return}panelFX.hidden=false;document.getElementById('lights').hidden=true};
@@ -1389,4 +1394,4 @@ let wasMoving=false;function scopeTick(t){studioTick(t);if(t-scopeLast>45){scope
 <button id="sampleStop" disabled>Stop all</button>
 <button onclick="closeSampler();openPoly()">Poly 12</button><button onclick="closeSampler();openDrums()">DS-9</button>
 </nav><iframe id="sampleFrame" title="GMC-9000 sampler" allow="autoplay; midi; microphone"></iframe></section>
-<script src="live.js"></script><script src="studio-fx.js"></script><script src="edge-menus.js"></script><script type="module" src="sync.js"></script></body></html>
+<script src="live.js"></script><script>hardware.init()</script><script src="studio-fx.js"></script><script src="edge-menus.js"></script><script type="module" src="sync.js"></script></body></html>

@@ -6,7 +6,7 @@ export const patches={
     ],
     [
       "  // System real-time clock is channel-less: filter it by device, not channel.\n  if(receiveArpMidiClock(event))return;\n  if(!event.data?.length)return;\n  if(event.data[0]<0xF0&&midiChannel!==0&&((event.data[0]&15)+1)!==midiChannel)return;\n  const [code, n, v = 0] = event.data,\n",
-      "  // System real-time clock is channel-less: filter it by device, not channel.\n  if(receiveArpMidiClock(event)){parent.sfAudio.drumClock?.(event.data[0],event.timeStamp);return;}\n  if(!event.data?.length)return;\n  if(event.data[0]<0xF0&&midiChannel!==0&&((event.data[0]&15)+1)!==midiChannel)return;\n  parent.sfAudio.received(event.data);\n  const [code, n, v = 0] = event.data,\n"
+      "  // System real-time clock is channel-less: filter it by device, not channel.\n  if(parent.sfAudio.mcPoly?.()&&[248,250,251,252].includes(event.data?.[0]))return;if(receiveArpMidiClock(event)){parent.sfAudio.drumClock?.(event.data[0],event.timeStamp);return;}\n  if(!event.data?.length)return;\n  if(event.data[0]<0xF0&&midiChannel!==0&&((event.data[0]&15)+1)!==midiChannel)return;\n  parent.sfAudio.received(event.data);\n  const [code, n, v = 0] = event.data,\n"
     ],
     [
       "// gesture and is never started implicitly.\nlet midiConnecting=false;\nasync function connectMIDI(automatic=false){\n  if(midiConnecting)return;\n  if(midiAccess){\n",
@@ -30,7 +30,7 @@ export const patches={
     ],
     [
       "\n",
-      "\n\nparent.sfAudio.loaded({connectMIDI,inputs:()=>({ports:availableMidiInputs(),id:midiControllerId,ch:midiChannel,allowed:!!midiAccess,error:inputError}),\nselectInput(id,ch){panic();midiControllerId=id;midiChannel=ch;saveMidiSettings()},ready,noteOn,noteOff,panic,releaseInputs,get:k=>toUnit(k,params[k]),set:(k,u)=>setParam(k,fromUnit(k,u))});\nwindow.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))parent.sfAudio.back()});\n"
+      "\n\nparent.sfAudio.loaded({studioPulse:receiveArpMidiClock,studioClock:on=>{if(on){window.oldClock=music.arp.clock;setArp({clock:'midi'})}else setArp({clock:window.oldClock||'internal'})},connectMIDI,inputs:()=>({ports:availableMidiInputs(),id:midiControllerId,ch:midiChannel,allowed:!!midiAccess,error:inputError}),\nselectInput(id,ch){panic();midiControllerId=id;midiChannel=ch;saveMidiSettings()},ready,noteOn,noteOff,panic,releaseInputs,get:k=>toUnit(k,params[k]),set:(k,u)=>setParam(k,fromUnit(k,u))});\nwindow.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))parent.sfAudio.back()});\n"
     ]
   ],
   "src/audio/client.js": [

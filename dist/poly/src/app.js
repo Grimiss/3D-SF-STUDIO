@@ -1285,7 +1285,7 @@ let midiSerial = 0;
 function midiMessage(port, event) {
   if(midiControllerId!=="all"&&port.id!==midiControllerId)return;
   // System real-time clock is channel-less: filter it by device, not channel.
-  if(receiveArpMidiClock(event)){parent.sfAudio.drumClock?.(event.data[0],event.timeStamp);return;}
+  if(parent.sfAudio.mcPoly?.()&&[248,250,251,252].includes(event.data?.[0]))return;if(receiveArpMidiClock(event)){parent.sfAudio.drumClock?.(event.data[0],event.timeStamp);return;}
   if(!event.data?.length)return;
   if(event.data[0]<0xF0&&midiChannel!==0&&((event.data[0]&15)+1)!==midiChannel)return;
   parent.sfAudio.received(event.data);
@@ -1762,6 +1762,6 @@ window.sfpoly = {
 };
 
 
-parent.sfAudio.loaded({connectMIDI,inputs:()=>({ports:availableMidiInputs(),id:midiControllerId,ch:midiChannel,allowed:!!midiAccess,error:inputError}),
+parent.sfAudio.loaded({studioPulse:receiveArpMidiClock,studioClock:on=>{if(on){window.oldClock=music.arp.clock;setArp({clock:'midi'})}else setArp({clock:window.oldClock||'internal'})},connectMIDI,inputs:()=>({ports:availableMidiInputs(),id:midiControllerId,ch:midiChannel,allowed:!!midiAccess,error:inputError}),
 selectInput(id,ch){panic();midiControllerId=id;midiChannel=ch;saveMidiSettings()},ready,noteOn,noteOff,panic,releaseInputs,get:k=>toUnit(k,params[k]),set:(k,u)=>setParam(k,fromUnit(k,u))});
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))parent.sfAudio.back()});

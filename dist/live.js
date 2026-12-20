@@ -23,7 +23,7 @@ function wireDesk(a,out){
  const wetTrim=a.createGain();chainFX.wetFX.connect(wetTrim);
  strip(6,wetTrim,out);strips[6].wetTrim=wetTrim;
  strip(5,wet,masterBus);
- out.connect(dry).connect(studioEQ);
+ out=hardware.amp(a,out);out.connect(dry).connect(studioEQ);
  out.connect(pre).connect(shape).connect(eq).connect(output);strip(7,output,studioEQ);
  updateStrip()
 }
@@ -74,7 +74,7 @@ function openPoly(){
 function closePoly(){
  liveSynth?.releaseInputs();shell.classList.remove('open');shell.setAttribute('inert','');frame.blur();dirty=true
 }
-window.sfAudio={context:bootAudio,route:connectPoly,back:closePoly,loaded(api){
+window.sfAudio={mcPoly:()=>hardware.ownsPoly,context:bootAudio,route:connectPoly,back:closePoly,loaded(api){
  liveSynth=api;statusLine.textContent='SF Poly 12 · Ready';if(shell.classList.contains('open'))wakePoly()
 }};
 
@@ -176,7 +176,7 @@ Object.assign(window.sfAudio,{
  drumState(state){
    drumStatus.textContent='DS-9 · Ch 5 · '+({start:'Playing',pause:'Paused',stop:'Stopped',end:'Ended',ready:'Ready'}[state]||state);
  },
- drumClock(code,time){drumApi?.midi(code,time)}
+ drumClock(code,time){if(!hardware.ownsDrums)drumApi?.midi(code,time)}
 });
 drumSync.onclick=()=>{
  const enabled=drumSync.getAttribute('aria-pressed')!=='true';
