@@ -1,0 +1,20 @@
+/* Six functional SPECTRA-12 LFO shapes, one evenly spaced row.
+   Existing 0=sine, 1=triangle, 2=square preserved for all presets. */
+#instrument .section[data-section="LFO"] #lfo-0,
+#instrument .section[data-section="LFO"] #lfo-1,
+#instrument .section[data-section="LFO"] #lfo-2,
+#instrument .section[data-section="LFO"] #lfo-3,
+#instrument .section[data-section="LFO"] #lfo-4,
+#instrument .section[data-section="LFO"] #lfo-5{
+ top:47px!important;width:30px!important;height:26px!important;
+ box-sizing:border-box!important;
+}
+#instrument .section[data-section="LFO"] #lfo-0{left:73px!important}
+#instrument .section[data-section="LFO"] #lfo-1{left:109px!important}
+#instrument .section[data-section="LFO"] #lfo-2{left:145px!important}
+#instrument .section[data-section="LFO"] #lfo-3{left:181px!important}
+#instrument .section[data-section="LFO"] #lfo-4{left:217px!important}
+#instrument .section[data-section="LFO"] #lfo-5{left:253px!important}
+#instrument .section[data-section="LFO"] .lfo-extra-wave .sf-wave-icon{
+ width:25px!important;height:18px!important;pointer-events:none!important;
+}

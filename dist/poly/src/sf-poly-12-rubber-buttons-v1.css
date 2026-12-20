@@ -1,0 +1,76 @@
+/* SF Poly 12 — rubberised hardware pushbutton standard.
+   Deliberately does not change button geometry or the approved 118-element
+   layout. SYNC / HOLD in the arpeggiator are the material reference. */
+#instrument #panel .section button.hardware,
+#instrument #panel button.filter-choice,
+#instrument .wheel-panel button.key-option,
+#instrument #brand button.preset-header-nav,
+#instrument #brand button.preset-header-save{
+ box-sizing:border-box!important;
+ padding:0!important;
+ border-radius:3px!important;
+ border:1px solid #485153!important;
+ border-top-color:#929898!important;
+ background:linear-gradient(180deg,#424749 0%,#2f3436 26%,#222729 48%,#101417 100%)!important;
+ box-shadow:inset 0 1px #e4e6df33,0 2px 3px #000b!important;
+ color:#d5d9d4!important;
+ font-family:Arial,sans-serif!important;
+ font-size:10px!important;
+ font-weight:700!important;
+ letter-spacing:0!important;
+ text-align:center!important;
+ text-shadow:none!important;
+}
+#instrument .section[data-section="ARPEGGIATOR"] button.hardware{
+ border-radius:3px!important;
+ background:linear-gradient(180deg,#424749 0%,#2f3436 26%,#222729 48%,#101417 100%)!important;
+ border:1px solid #485153!important;border-top-color:#929898!important;
+ box-shadow:inset 0 1px #e4e6df33,0 2px 3px #000b!important;
+ font-family:Arial,sans-serif!important;font-size:10px!important;font-weight:700!important;
+ color:#d5d9d4!important;
+}
+#instrument #panel .section button.hardware:is(.on,.selected,.active,[aria-pressed="true"]),
+#instrument #panel button.filter-choice:is(.on,.selected,.active),
+#instrument .wheel-panel button.key-option:is(.on,.selected,.active){
+ background:linear-gradient(180deg,#319cde 0%,#146293 65%,#0a344f 100%)!important;
+ color:#f5fbff!important;border-color:#4b98c4!important;
+ box-shadow:inset 0 1px #aee4ff,0 0 6px #238bcb77!important;
+}
+#instrument .section[data-section="ARPEGGIATOR"] button.hardware:is(.on,.selected,.active){
+ background:linear-gradient(180deg,#319cde 0%,#146293 65%,#0a344f 100%)!important;
+ color:#f5fbff!important;border-color:#4b98c4!important;
+ box-shadow:inset 0 1px #aee4ff,0 0 6px #238bcb77!important;
+}
+/* The current preset name is a glass display, not a rubber button. */
+#instrument #brand button.preset-launch{
+ font-family:var(--sf-screen-font,"Oxanium",Arial,sans-serif)!important;
+ font-weight:500!important;
+}
+/* Keep rocker label and SVG icons centred inside their existing dimensions. */
+#instrument #panel .section button.hardware svg{vertical-align:middle}
+
+/* Match the high-specificity legacy arpeggiator and effects switch selectors.
+   This wins over their old hard-plastic gradients without changing dimensions. */
+#instrument #panel .section[data-section="ARPEGGIATOR"] button.hardware,
+#instrument #panel .section[data-section="DELAY"] button.hardware,
+#instrument #panel .section[data-section="REVERB"] button.hardware,
+#instrument #panel .section[data-section="CHORUS"] button.hardware,
+#instrument #panel .section[data-section="PHASE"] button.hardware{
+ background:linear-gradient(180deg,#424749 0%,#2f3436 26%,#222729 48%,#101417 100%)!important;
+ border:1px solid #485153!important;
+ border-top-color:#929898!important;
+ border-radius:3px!important;
+ color:#d5d9d4!important;
+ font-family:Arial,sans-serif!important;font-size:10px!important;font-weight:700!important;
+ box-shadow:inset 0 1px #e4e6df33,0 2px 3px #000b!important;
+ text-shadow:none!important;
+}
+#instrument #panel .section[data-section="ARPEGGIATOR"] button.hardware:is(.on,.selected,.active),
+#instrument #panel .section[data-section="DELAY"] button.hardware:is(.on,.selected,.active),
+#instrument #panel .section[data-section="REVERB"] button.hardware:is(.on,.selected,.active),
+#instrument #panel .section[data-section="CHORUS"] button.hardware:is(.on,.selected,.active),
+#instrument #panel .section[data-section="PHASE"] button.hardware:is(.on,.selected,.active){
+ background:linear-gradient(180deg,#319cde 0%,#146293 65%,#0a344f 100%)!important;
+ color:#f5fbff!important;border-color:#4b98c4!important;
+ box-shadow:inset 0 1px #aee4ff,0 0 6px #238bcb77!important;
+}

@@ -1,0 +1,156 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;background:#111213}body{display:flow-root}#md6 .knobs output{font:10px monospace;color:#ddd}#md6 .ga-step-grid{grid-template-columns:repeat(16,minmax(0,1fr))}</style><div id="md6">
+<div class="rack"><b>FX LAB / 01</b><span>DELAY</span><button id="power" class="active">ON</button></div>
+<div class="body">
+<header><div class="branding"><small>GRIMISS AMBIENT / SOUND FACTORY</small><h1>MULTI-DELAY</h1><small>SIX-LINE ECHO PROCESSOR</small></div><div class="stripes"><i></i><i></i><i></i><i></i><i></i></div></header>
+<div class="recess">
+<div class="bezel"><div class="screen" id="screen"><canvas id="scope"></canvas><div class="screentext">ECHO FIELD <span>6 LINE / XY</span></div><div class="screenfoot">PROCEDURAL DISPLAY <span id="xy"></span></div></div></div>
+<div class="gesture">
+<div class="legend">GESTURE CONTROL <small>XY MOTION SYSTEM</small></div>
+<div class="axis"><b>X</b><div id="ax"></div></div>
+<div class="axis"><b>Y</b><div id="ay"></div></div>
+<div class="actions"><div class="socket"><button id="inf" class="active">INFINITE</button></div><div class="socket"><button id="freeze">FREEZE</button></div><div class="socket"><button id="reset">RESET</button></div></div>
+<div class="faders"><label for="soften">SOFTEN</label><div class="slot"><input id="soften" type="range" min="0" max="100" step=".1"></div><label for="speed">SPEED</label><div class="slot"><input id="speed" type="range" min="0" max="100" step=".1"></div></div>
+</div></div>
+<div class="face">
+<div class="groups"><b>DELAY</b><b>STEREO</b><b>OUTPUT</b></div>
+<div id="knobs" class="knobs"></div>
+<div class="base"><b>SOUND FACTORY</b><span>DM-1649 SERIES</span><strong>SF <em>///</em></strong></div>
+</div></div>
+<footer>LIVE FX RACK CONTROL <span>V14 / P2</span></footer>
+</div>
+<style>
+#md6{font:13px Arial,Helvetica,sans-serif;color:#d9d7cd;background:#111213;padding:10px;border-radius:12px;max-width:760px;margin:auto;user-select:none;-webkit-user-select:none}
+#md6 *{box-sizing:border-box}
+#md6 .rack{display:flex;align-items:center;gap:12px;padding:4px 5px 12px;color:#dac16d;letter-spacing:1px}
+#md6 .rack span{margin-left:auto;font-size:11px;color:#de8077;font-weight:bold}
+#md6 button{position:relative;font:800 12px Arial,sans-serif;letter-spacing:.3px;border:1px solid #969798;border-bottom-color:#515152;border-right-color:#6e6e6f;border-radius:5px;color:#252525;background:radial-gradient(ellipse at 38% 15%,#c2c2bf66,transparent 70%),linear-gradient(170deg,#a4a5a3,#929390 43%,#777977 100%);box-shadow:inset 0 1px 2px #ffffff55,inset 0 -3px 4px #40414240,0 3px 4px #000b;text-shadow:0 1px 0 #ffffff20;cursor:pointer;min-height:37px;touch-action:manipulation}
+#md6 button.active{background:radial-gradient(ellipse at 48% 42%,#ffd1bd 0%,#f8a295 24%,#d87b76 47%,#a77473 75%,#89817f 100%);color:#4b2827;border-color:#bca2a0;border-bottom-color:#685354;box-shadow:inset 0 1px 2px #ffe2d55e,inset 0 -3px 7px #71525255,0 2px 3px #000c,0 0 9px #fa706329;text-shadow:0 0 3px #fbd3ba44}
+#md6 button:active{transform:translateY(2px);box-shadow:inset 0 2px 5px #0005,0 1px 1px #000a}
+#md6 #power{width:72px;min-height:32px}
+#md6 .body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),linear-gradient(145deg,#454647,#343536 35%,#292a2b 90%);border:1px solid #606162;border-radius:17px;padding:16px;box-shadow:inset 1px 2px 1px #ffffff26,inset -2px -4px 6px #0008,0 9px 16px #0009}
+#md6 header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 4px 20px}
+#md6 .branding{opacity:.83}
+#md6 header small{font-size:9px;letter-spacing:1.2px;font-weight:700;color:#c8c3b6}
+#md6 h1{font-size:clamp(23px,6vw,37px);font-weight:900;font-style:italic;letter-spacing:-.7px;margin:4px 0;color:#d3d0c0;text-shadow:0 .4px .3px #a5a29280}
+#md6 .branding h1,#md6 .face .groups b,#md6 .dial label,#md6 .branding small{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.13'/%3E%3C/svg%3E");background-clip:text;-webkit-background-clip:text}
+#md6 .stripes{width:17%;min-width:36px;display:grid;gap:4px;transform:skewX(-16deg);opacity:.83}
+#md6 .stripes i{height:5px;border-radius:1px;background:#ae6051}
+#md6 .stripes i:nth-child(2){background:#c78d57}
+#md6 .stripes i:nth-child(3){background:#c4aa6e}
+#md6 .stripes i:nth-child(4){background:#819b83}
+#md6 .stripes i:nth-child(5){background:#728fa2}
+#md6 .recess{border-radius:13px;padding:13px;background:linear-gradient(155deg,#272829 0%,#343536 22%,#303132 78%,#373839);border:1px solid #292a2b;border-top-color:#171819;border-left-color:#202122;border-bottom-color:#626364;box-shadow:inset 0 7px 10px -5px #000e,inset 5px 0 9px -5px #000b,inset -3px -4px 7px -5px #ffffff29,0 1px 0 #ffffff17}
+#md6 .bezel{padding:7px;border-radius:7px;background:linear-gradient(145deg,#121314,#454647);box-shadow:0 1px 0 #ffffff10,inset 0 2px 3px #0007}
+#md6 .screen{height:clamp(175px,35vw,250px);background:#100809;position:relative;overflow:hidden;border:1px solid #080506;border-radius:5px;touch-action:none}
+#md6 canvas{width:100%;height:100%;display:block}
+#md6 .screen:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:5px;box-shadow:inset 0 0 27px 5px #0009;background:linear-gradient(145deg,#ffc5bd08,transparent 55%),repeating-linear-gradient(0deg,#00000010 0px,#00000010 1px,transparent 1px,transparent 4px)}
+#md6 .screentext,#md6 .screenfoot{position:absolute;left:10px;right:10px;display:flex;justify-content:space-between;color:#ffa295;text-shadow:0 0 2px #ff8575,0 0 6px #ff433f,0 0 12px #fb3028b0;font:10px monospace;pointer-events:none;letter-spacing:.5px}
+#md6 .screentext{top:9px}
+#md6 .screenfoot{bottom:8px;font-size:8px}
+#md6 .gesture{padding:13px 3px 4px}
+#md6 .legend{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:1px;color:#d8d5ca;padding-bottom:9px;border-bottom:1px solid #58595a;margin-bottom:12px}
+#md6 .legend small{font-size:8px;color:#a6a6a3;letter-spacing:.4px}
+#md6 .axis{display:grid;grid-template-columns:20px 1fr;gap:7px;align-items:center;margin:10px 0}
+#md6 .axis b{font-size:16px;color:#d8d5ca}
+#md6 .axis>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#md6 .socket{min-width:0;background:#101112;padding:3px;border-radius:8px;box-shadow:inset 0 2px 4px #000,0 1px 0 #ffffff32}
+#md6 .axis .socket{border-radius:999px}
+#md6 .axis button{border-radius:999px;min-height:31px;font-size:clamp(8px,2.4vw,12px);padding:3px 0;width:100%;letter-spacing:0}
+#md6 .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;border-top:1px solid #545556;margin-top:14px;padding-top:12px}
+#md6 .actions button{width:100%;font-size:clamp(10px,2.7vw,13px)}
+#md6 .faders{display:grid;grid-template-columns:65px 1fr;gap:15px 12px;align-items:center;padding-top:19px;padding-bottom:7px}
+#md6 .faders label{font-size:12px;font-weight:800;letter-spacing:.6px}
+#md6 .slot{height:41px;display:flex;align-items:center;padding:0 3px;position:relative}
+#md6 .slot:before{content:'';position:absolute;left:20px;right:20px;top:50%;height:8px;border-radius:2px;transform:translateY(-50%);background:linear-gradient(#050506,#101112);box-shadow:inset 0 3px 4px #000,0 1px 0 #777879,0 -1px 0 #151617}
+#md6 .slot:after{content:'';position:absolute;left:21px;right:21px;bottom:0;height:4px;background:repeating-linear-gradient(90deg,#c3c0b4 0px,#c3c0b4 1px,transparent 1px,transparent 10%);opacity:.6;pointer-events:none}
+#md6 input[type=range]{width:100%;height:40px;margin:0;background:transparent;appearance:none;-webkit-appearance:none;position:relative;z-index:2;touch-action:none}
+#md6 input[type=range]::-webkit-slider-runnable-track{height:8px;background:transparent}
+#md6 input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:36px;height:36px;margin-top:-14px;border-radius:5px;background:linear-gradient(90deg,transparent 46%,#d5d4cb 46%,#d5d4cb 54%,transparent 54%),repeating-linear-gradient(0deg,#242424 0px,#242424 3px,#515151 4px,#333 5px);border:1px solid #141414;box-shadow:0 4px 5px #000b,inset 0 1px 1px #ffffff55,inset -2px -2px 3px #0007}
+#md6 input[type=range]::-moz-range-track{height:8px;background:transparent}
+#md6 input[type=range]::-moz-range-thumb{width:36px;height:36px;border-radius:5px;background:linear-gradient(90deg,#333 46%,#ddd 46%,#ddd 54%,#333 54%);border:1px solid #111;box-shadow:0 3px 4px #000a}
+#md6 .face{padding:23px 4px 0}
+#md6 .groups{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+#md6 .groups b{text-align:center;font-size:12px;letter-spacing:1.5px;padding:0 0 7px;border-bottom:3px solid;opacity:.82}
+#md6 .groups b:nth-child(1){color:#9fc0d6}
+#md6 .groups b:nth-child(2){color:#d5a06c}
+#md6 .groups b:nth-child(3){color:#df9386}
+#md6 .knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-top:19px}
+#md6 .dial{display:flex;align-items:center;flex-direction:column;gap:12px;min-width:0}
+#md6 .dial label{font-size:clamp(10px,2.8vw,14px);font-weight:800;letter-spacing:.3px;color:#cccabe;opacity:.9}
+#md6 .knob{position:relative;width:min(17vw,108px);max-width:100%;aspect-ratio:1;border-radius:50%;touch-action:none;cursor:ns-resize}
+#md6 .tick{position:absolute;left:50%;height:100%;width:1px;transform-origin:center}
+#md6 .tick:before{content:'';display:block;width:1px;height:7px;background:#c3bfae;opacity:.8}
+#md6 .cap{position:absolute;inset:13%;border-radius:50%;transform:rotate(var(--angle));background:repeating-conic-gradient(#171717 0deg 3deg,#353535 3deg 6deg);border:1px solid #121212;box-shadow:0 6px 8px #000a,0 0 0 2px #222}
+#md6 .cap:before{content:'';position:absolute;inset:10%;border-radius:50%;background:repeating-radial-gradient(circle,#ffffff0b 0px,#ffffff0b 1px,#0000000c 2px,#0000000c 3px),conic-gradient(#c0c2be,#707371,#d2d3cf,#858985,#c0c2be);box-shadow:inset 0 0 0 1px #e1e2dd80,0 0 0 1px #161616}
+#md6 .cap:after{content:'';position:absolute;left:calc(50% - 2px);top:3%;width:4px;height:35%;border-radius:1px;background:#111212;box-shadow:1px 0 0 #ffffff2a}
+#md6 .base{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin-top:23px;padding:14px 0 3px;border-top:1px solid #ffffff19;color:#a7a69d;font-size:clamp(6px,1.9vw,9px);letter-spacing:1px}
+#md6 .base b,#md6 .base span{white-space:nowrap}#md6 .base span{justify-self:center;font-weight:700}#md6 .base strong{justify-self:end;white-space:nowrap}
+#md6 .base strong{font-size:18px;font-style:italic;letter-spacing:0;opacity:.8}
+#md6 .base em{color:#b97362}
+#md6 footer{display:flex;justify-content:space-between;color:#858585;padding:16px 3px 4px;font:8px monospace;letter-spacing:.7px}
+#md6 .off .screen{opacity:.3}
+</style>
+<style>.ga-gesture-panel.ga-gesture-panel{--ga-phosphor:#64f5b1;color:#e3e3da;background:repeating-linear-gradient(0deg,#ffffff06 0 1px,#0000 1px 3px),linear-gradient(160deg,#36393b,#242628 53%,#303234);border:1px solid #131516;border-radius:6px;box-shadow:inset 0 1px 0 #ffffff32,inset 0 -2px 6px #0006,0 1px 2px #0007;padding:8px;margin:12px 0 0;font:700 11px/1.1 Arial,sans-serif}
+:is(#md6,#del4,#mk4,#mh,#spring1,#globe1,#sfnew,#sfv2,#sf5) .ga-gesture-panel.ga-gesture-panel>header{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:2px 1px 8px;color:#deded4;margin:0;font:900 10px/1.1 Arial,sans-serif;letter-spacing:1px}
+.ga-gesture-panel .ga-transport{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding-bottom:7px}
+.ga-gesture-panel.ga-gesture-panel .ga-transport button{width:auto;min-width:0;min-height:40px;padding:3px 1px;color:#e0e2db;border:1px solid #0d0e0e;border-radius:4px;background:linear-gradient(#3e4143,#212324);box-shadow:inset 0 1px 0 #ffffff38,0 2px 2px #0008;font:900 clamp(8px,2.4vw,11px)/1 Arial,sans-serif;letter-spacing:.2px}
+:is(#md6,#del4,#mk4,#mh,#spring1,#globe1,#sfnew,#sfv2,#sf5) .ga-gesture-panel .ga-transport button{display:grid;align-content:center;justify-items:center;gap:4px;position:relative;min-height:44px;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+.ga-gesture-panel .ga-key-label{max-width:100%;text-align:center;line-height:1.04}
+:is(#md6,#del4,#mk4,#mh,#spring1,#globe1,#sfnew,#sfv2,#sf5) .ga-gesture-panel .ga-transport button.ga-latched{transform:translateY(2px);color:#242625!important;border-color:var(--ga-active-accent);background:radial-gradient(ellipse at 42% 42%,#fff5ed 0%,var(--ga-active-accent) 38%,#848581 100%)!important;box-shadow:inset 0 2px 6px #000b,0 0 7px var(--ga-active-accent)!important;text-shadow:0 0 5px var(--ga-active-accent)}
+:is(#md6,#del4,#mk4,#mh,#spring1,#globe1,#sfnew,#sfv2,#sf5) .ga-gesture-panel .ga-transport button:active{transform:translateY(2px);box-shadow:inset 0 2px 6px #000c,0 0 6px var(--ga-phosphor);filter:brightness(1.3)}
+.ga-gesture-panel .ga-step-grid{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:0}
+.ga-gesture-panel.ga-gesture-panel .ga-step-grid button{display:grid;justify-items:center;align-content:center;gap:4px;position:relative;width:auto;height:44px;min-width:0;min-height:44px;margin:0;padding:0;border:0;border-radius:3px;background:none;color:#b9bbb2;font:700 9px/1 monospace;box-shadow:none;cursor:pointer;touch-action:manipulation}
+.ga-gesture-panel.ga-gesture-panel .ga-step-grid i{box-sizing:border-box;display:block;width:17px;height:17px;border-radius:50%;border:2px solid #151718;background:radial-gradient(circle at 34% 26%,#646966 0%,#333734 29%,#1e211f 62%,#111312 100%);box-shadow:inset 0 1px 3px #000c,0 1px 0 #a6aba681}
+.ga-gesture-panel.ga-gesture-panel button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+
+
+:is(#md6,#del4,#mk4,#mh,#spring1,#globe1,#sfnew,#sfv2,#sf5) .ga-transport button.ga-clear-flash{transform:translateY(2px);opacity:1;color:#ffd3c6!important;border-color:#ff735f}
+
+@media (max-width: 470px){.ga-gesture-panel .ga-transport{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:6px;}}
+</style>
+<style>
+/* Shared recorder face: black sockets surround the illuminated native keys. */
+.ga-gesture-panel .ga-transport{gap:6px;padding:3px 3px 9px}
+.ga-gesture-panel .ga-transport button{outline:2px solid #101112;outline-offset:1px}
+.ga-gesture-panel .ga-step-grid{grid-template-columns:repeat(16,minmax(0,1fr));gap:2px}
+.ga-gesture-panel.ga-gesture-panel .ga-step-grid button{background:linear-gradient(#3c3e3f,#252728);border:1px solid #101112;box-shadow:inset 0 1px #ffffff20;min-height:36px;height:36px;font-size:8px}
+.ga-gesture-panel.ga-gesture-panel .ga-step-grid i{width:min(13px,100%);height:auto;aspect-ratio:1}
+@media(max-width:550px){#md6{padding:4px}#md6 .body{padding:7px}#md6 .recess{padding:6px}#md6 .gesture{padding-inline:0}#md6 .ga-gesture-panel{padding:4px}#md6 .ga-step-grid{gap:1px}#md6 .ga-step-grid button{font-size:7px}#md6 .base{letter-spacing:0}#md6 .axis button{font-size:9px;letter-spacing:0}#md6 .legend{font-size:10px;letter-spacing:0}}
+/* Compact rack dimensions: keep the complete instrument face visible at normal desktop height. */
+@media (min-width:0px){
+ #md6{padding:4px}#md6 .rack{padding:2px 3px 6px}#md6 #power{min-height:26px}
+ #md6 .body{padding:7px}#md6 .body>header{padding:2px 3px 8px}#md6 h1{margin:2px 0;font-size:clamp(19px,5.5vw,28px)}
+ #md6 .recess{padding:6px}#md6 .bezel{padding:5px}#md6 .screen{height:clamp(145px,36vw,190px)}
+ #md6 .gesture{padding:7px 0 0}#md6 .legend{padding-bottom:4px;margin-bottom:4px}
+ #md6 .axis{margin:4px 0;gap:4px}#md6 .axis button{min-height:25px}#md6 .socket{padding:2px}
+ #md6 .actions{margin-top:5px;padding-top:5px;gap:4px}#md6 .actions button{min-height:30px;font-size:10px}
+ #md6 .ga-gesture-panel{margin-top:6px;padding:4px}#md6 .ga-gesture-panel>header{padding:1px 1px 4px}
+ #md6 .ga-transport{gap:5px;padding:2px 2px 5px;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #md6 .ga-gesture-panel .ga-transport button{min-height:32px;font-size:8px;letter-spacing:0;padding:2px 0}
+ #md6 .ga-step-grid{gap:2px}#md6 .ga-gesture-panel .ga-step-grid button{height:30px;min-height:30px;outline:1px solid #101112;outline-offset:0;gap:2px}
+ #md6 .faders{padding-top:6px;padding-bottom:2px;gap:4px 5px;grid-template-columns:55px 1fr}#md6 .faders label{font-size:10px}
+ #md6 .slot,#md6 input[type=range]{height:28px}#md6 input[type=range]::-webkit-slider-thumb{height:24px;width:28px;margin-top:-8px}#md6 input[type=range]::-moz-range-thumb{height:24px;width:28px}
+ #md6 .face{padding:8px 3px 0}#md6 .groups{gap:5px}#md6 .groups b{font-size:9px;padding-bottom:3px;border-bottom-width:2px}
+ #md6 .knobs{padding-top:8px}#md6 .dial{gap:4px}#md6 .dial label{font-size:10px}#md6 .knob{width:min(15vw,68px)}
+ #md6 .base{margin-top:6px;padding:5px 0 0;font-size:8px;gap:2px}#md6 .base strong{font-size:12px}#md6 footer{padding:5px 2px 2px;font-size:7px}
+}
+@media(max-width:350px){#md6 .ga-transport{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:5px}#md6 .ga-step-grid{gap:1px}#md6 .base{font-size:6px}#md6 .legend small{font-size:7px}}
+/* FX P3: compact face fills the entire available rack slot. */
+html,body{overflow:hidden;width:100%;height:100%}
+#md6{box-sizing:border-box;max-width:none;width:100%;margin:0;transform-origin:top left}
+#md6 .screen{height:clamp(100px,calc(100vh - 440px),190px)}
+#md6 .body>header{padding-bottom:5px}
+#md6 .rack{padding-bottom:4px}
+#md6 .ga-gesture-panel .ga-transport{grid-template-columns:repeat(6,minmax(0,1fr))}
+#md6 .knob{width:min(14vw,62px)}
+</style><script src="fx-multidelay-v14.js"></script><script>
+(()=>{const panel=document.getElementById('md6');
+function fit(){const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;if(!w||!h)return;
+ panel.style.transform='none';panel.style.width=w+'px';
+ let scale=Math.min(1,(h-2)/panel.offsetHeight);
+ for(let i=0;i<4;i++){panel.style.width=(w/scale)+'px';const next=Math.min(1,(h-2)/panel.offsetHeight);if(next>=scale)break;scale=next;}
+ panel.style.width=(w/scale)+'px';panel.style.transform=`scale(${scale})`;
+}
+window.addEventListener('resize',fit);fit();document.fonts?.ready.then(fit);
+})();
+</script>

@@ -1,0 +1,148 @@
+/* SF Poly 12 · finishing details based on final user screenshot and JSON.
+   Do not change the underlying approved 118-position panel layout. */
+
+/* HPF BOOST: 52x26 rather than 36x26; explicit final positioning comes
+   from the approved-layout script, so an inline !important edit is honoured. */
+#instrument .section[data-section="HPF"] #bassBoost{
+ font:700 10px/24px Arial,sans-serif!important;
+ letter-spacing:0!important;
+ padding:0 3px!important;
+ box-sizing:border-box!important;
+ white-space:nowrap!important;
+}
+
+/* FILTER: equal 51px model switches, 26px high, repeatable 17px row
+   and 5px column spacing. Keep the whole bank inside its narrow bay. */
+#instrument .section[data-section="FILTER"] .filter-button-board{
+ position:absolute!important;
+ left:169px!important;right:auto!important;top:50px!important;
+ width:107px!important;height:165px!important;
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-rows:repeat(4,26px)!important;
+ column-gap:5px!important;row-gap:17px!important;
+ align-content:start!important;
+ box-sizing:border-box!important;
+}
+#instrument .section[data-section="FILTER"] .filter-choice{
+ box-sizing:border-box!important;
+ width:100%!important;height:26px!important;min-height:26px!important;
+ min-width:0!important;
+ padding:0 2px!important;
+ font:700 9.5px/24px Arial,sans-serif!important;
+ letter-spacing:-.12px!important;
+ text-align:center!important;
+ overflow:hidden!important;
+ white-space:nowrap!important;
+}
+
+/* MONO / UNISON / POLY: same rubberised switches as ARP SYNC and HOLD.
+   Give UNISON a little more room without unnecessarily widening MONO/POLY. */
+#instrument .section.sf-combined-voices .track6-modes{
+ display:flex!important;
+ gap:4px!important;
+ align-items:stretch!important;
+}
+#instrument .section.sf-combined-voices .track6-modes button{
+ box-sizing:border-box!important;
+ flex:1 1 0!important;min-width:0!important;
+ height:24px!important;min-height:24px!important;
+ padding:0 1px!important;
+ border-radius:3px!important;
+ border:1px solid #485153!important;
+ border-top-color:#929898!important;
+ background:linear-gradient(180deg,#424749 0%,#2f3436 26%,#222729 48%,#101417 100%)!important;
+ color:#d5d9d4!important;
+ font:700 9px/22px Arial,sans-serif!important;
+ letter-spacing:0!important;
+ text-shadow:none!important;
+ box-shadow:inset 0 1px #e4e6df33,0 2px 3px #000b!important;
+}
+#instrument .section.sf-combined-voices .track6-modes button:nth-child(2){
+ flex:1.28 1 0!important;
+}
+#instrument .section.sf-combined-voices .track6-modes button.selected{
+ background:linear-gradient(180deg,#319cde 0%,#146293 65%,#0a344f 100%)!important;
+ color:#f5fbff!important;border-color:#4b98c4!important;
+ box-shadow:inset 0 1px #aee4ff,0 0 6px #238bcb77!important;
+}
+
+/* Preset browser: same 36px top/bottom edges for screen, nav keys and SAVE.
+   Nav buttons become compact 36px squares, arrows gain contrast and size.
+   Dimensions are locked in the original 118-element source data. */
+#instrument #brand .preset-launch{
+ box-sizing:border-box!important;
+ font-size:16px!important;
+ line-height:26px!important;
+}
+#instrument #brand .preset-header-nav{
+ box-sizing:border-box!important;
+ padding:0!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ line-height:1!important;
+ text-align:center!important;
+ letter-spacing:0!important;
+ border-radius:3px!important;
+}
+#instrument #brand .preset-header-nav .sf-preset-triangle{
+ display:block!important;
+ width:23px!important;
+ height:23px!important;
+ fill:currentColor!important;
+ overflow:visible!important;
+ flex:none!important;
+ pointer-events:none!important;
+}
+#instrument #brand .preset-header-save{
+ box-sizing:border-box!important;
+ padding:0 6px!important;
+ font:700 10px/34px Arial,sans-serif!important;
+ white-space:nowrap!important;
+ border-radius:3px!important;
+}
+
+/* Chorus pilot lights: copy the actual VOICES/CIRCUIT hardware lens
+   including its raised grey mounting ring. Do not recolour voice LEDs. */
+#instrument .section[data-section="CHORUS"] .sf-chorus-lamp{
+ box-sizing:border-box!important;
+ width:11px!important;height:11px!important;
+ position:absolute!important;
+ opacity:1!important;filter:none!important;
+ display:block!important;
+ border-radius:50%!important;
+ background:radial-gradient(circle at 38% 36%,#2c0808 0%,#160404 62%,#060707 85%)!important;
+ border:1.6px solid #050608!important;
+ outline:1px solid #73716a!important;
+ outline-offset:0!important;
+ box-shadow:inset 0 2px 3px #000d,0 1px 1px #cec3a23a!important;
+}
+#instrument .section[data-section="CHORUS"] .sf-chorus-lamp.lit{
+ background:radial-gradient(circle at 34% 26%,#fff5dc 0%,#ffb18d 18%,#ff2920 48%,#880500 83%)!important;
+ border-color:#4b0705!important;
+ box-shadow:inset 0 1px 2px #ffd9c6,0 0 5px #fe3024ba,0 0 9px #d20c063f!important;
+}
+
+/* Uniform screen-printed nameplates throughout every top and bottom bay.
+   In particular AUTOMATION and ARPEGGIATOR must share EXACT typography. */
+#instrument #panel > .section > h2{
+ font:800 13px/18px "Orbitron",Arial,sans-serif!important;
+ font-stretch:normal!important;
+ font-style:normal!important;
+ font-kerning:normal!important;
+ font-variation-settings:normal!important;
+ font-feature-settings:normal!important;
+ letter-spacing:.35px!important;
+ text-transform:uppercase!important;
+ text-align:center!important;
+ white-space:nowrap!important;
+ transform:none!important;
+ scale:none!important;
+ width:auto!important;
+ left:-1px!important;
+ right:-1px!important;
+ box-sizing:border-box!important;
+ padding-left:4px!important;
+ padding-right:4px!important;
+}

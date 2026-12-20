@@ -1,0 +1,93 @@
+/* SF POLY 12 — clean, non-overlapping header · 1 Dec 2026.
+   The 118-control synthesizer layout stays unchanged.
+   Coordinates below use the original 1853px instrument header. */
+#instrument #brand{position:absolute!important;}
+
+/* Use the original GRIMISS AMBIENT logo artwork in the left position.
+   There must NOT be a second decorative three-bar mark in front of it. */
+#instrument #brand #patches .brand-mark,
+#instrument #brand #patches .brand-mark i{
+ display:none!important;visibility:hidden!important;
+}
+#instrument #brand #patches::before{
+ content:none!important;display:none!important;
+}
+#instrument #brand #patches .grimiss-brand-art{
+ position:absolute!important;
+ left:0!important;top:3px!important;
+ width:257px!important;height:72px!important;
+ display:block!important;object-fit:contain!important;
+ object-position:left center!important;
+ transform:none!important;
+ z-index:3!important;pointer-events:none!important;
+}
+/* The SVG/wordmark is already included in the supplied logo artwork. */
+#instrument #brand #patches .grimiss{display:none!important;}
+
+/* Exactly two equal sets of three blue bars, symmetrically placed around
+   SF POLY 12. Neither set can overlap the artwork, title or preset display. */
+#instrument #brand::before{
+ content:""!important;display:block!important;
+ position:absolute!important;left:332px!important;top:18px!important;
+ width:278px!important;height:27px!important;
+ border:0!important;pointer-events:none!important;z-index:1!important;
+ background:
+ linear-gradient(180deg,#75c5ed,#258fd3 58%,#1b649d) 0 0/100% 5px no-repeat,
+ linear-gradient(180deg,#75c5ed,#258fd3 58%,#1b649d) 0 11px/100% 5px no-repeat,
+ linear-gradient(180deg,#75c5ed,#258fd3 58%,#1b649d) 0 22px/100% 5px no-repeat!important;
+ filter:drop-shadow(0 1px 1px #0e222f)!important;
+}
+#instrument #brand .stripes{
+ position:absolute!important;left:1010px!important;right:auto!important;
+ top:18px!important;width:278px!important;height:27px!important;
+ min-width:0!important;margin:0!important;gap:6px!important;
+ display:grid!important;grid-template-rows:repeat(3,5px)!important;
+ pointer-events:none!important;z-index:1!important;
+}
+#instrument #brand .stripes i,
+#instrument #brand .stripes i:nth-child(2){
+ width:100%!important;height:5px!important;border:0!important;
+ border-radius:999px!important;
+ background:linear-gradient(180deg,#75c5ed,#258fd3 58%,#1b649d)!important;
+ box-shadow:inset 0 1px #b5e5fb6a,0 1px #0e222fa6!important;
+}
+
+/* Title centre = x810; patch button begins at x40 relative to fascia. */
+#instrument #brand #patches strong{
+ position:absolute!important;left:590px!important;top:0!important;
+ width:360px!important;height:47px!important;margin:0!important;
+ font:italic 900 49px/47px "Arial Narrow",Arial,sans-serif!important;
+ letter-spacing:0!important;white-space:nowrap!important;
+ text-align:center!important;transform:none!important;scale:none!important;
+ color:#f5e8d2!important;z-index:2!important;
+}
+#instrument #brand .subtitle{
+ position:absolute!important;left:630px!important;top:44px!important;
+ width:360px!important;height:17px!important;margin:0!important;padding:0!important;
+ font:400 14px/17px "Oxanium","Arial Narrow",Arial,sans-serif!important;
+ letter-spacing:3.2px!important;text-align:center!important;
+ white-space:nowrap!important;color:#e4e6df!important;
+ text-shadow:0 1px 1px #172127aa!important;
+}
+
+/* Preset arrow and SAVE buttons match the INNER 26px display opening.
+   Keep the existing preset screen/its dimensions completely intact. */
+#instrument #brand .preset-header-nav,
+#instrument #brand .preset-header-save{
+ position:absolute!important;top:17px!important;height:26px!important;
+ min-height:26px!important;max-height:26px!important;
+ box-sizing:border-box!important;
+}
+#instrument #brand .preset-header-nav{
+ width:26px!important;min-width:26px!important;
+}
+#instrument #brand .preset-header-nav.preset-previous{left:1639px!important;}
+#instrument #brand .preset-header-nav.preset-next{left:1672px!important;}
+#instrument #brand .preset-header-save{
+ left:1710px!important;width:108px!important;
+ font:700 10px/24px Arial,sans-serif!important;
+ padding:0 4px!important;white-space:nowrap!important;
+}
+#instrument #brand .preset-header-nav .sf-preset-triangle{
+ width:18px!important;height:18px!important;
+}

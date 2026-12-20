@@ -1,0 +1,71 @@
+/* SPECTRA-12 header alignment pass — 1 December 2026.
+   Purely visual; retained fascia finish and all patch controls. */
+
+/* Retire the slanted logo pseudo-element; the mark is now three real bars. */
+#instrument #brand #patches::before{
+ content:none!important;display:none!important;
+}
+#instrument #brand #patches .brand-mark{
+ position:absolute!important;
+ left:4px!important;top:26px!important;
+ width:62px!important;height:25px!important;
+ display:grid!important;
+ grid-template-rows:repeat(3,5px)!important;
+ row-gap:5px!important;
+ pointer-events:none!important;
+}
+#instrument #brand #patches .brand-mark i{
+ display:block!important;
+ width:100%!important;height:5px!important;
+ border:0!important;border-radius:999px!important;
+ background:linear-gradient(180deg,#65b9e8 0%,#258fd3 40%,#1b649d 100%)!important;
+ box-shadow:inset 0 1px #b5e5fb6a,0 1px #0e222fa6!important;
+}
+#instrument #brand #patches .brand-mark i:nth-child(2){
+ background:linear-gradient(180deg,#75c5ed 0%,#369ed8 48%,#226eab 100%)!important;
+}
+
+/* GRIMISS and AMBIENT occupy exactly the same 186px text width,
+   set in the loaded Orbitron 800 typeface via SVG textLength. */
+#instrument #brand #patches .grimiss{
+ position:absolute!important;
+ left:82px!important;top:15px!important;
+ width:186px!important;height:48px!important;
+ display:block!important;
+ margin:0!important;
+ line-height:normal!important;
+}
+#instrument #brand #patches .grimiss-wordmark{
+ width:186px!important;height:48px!important;
+ display:block!important;overflow:visible!important;
+}
+#instrument #brand #patches .grimiss-wordmark text{
+ font-family:"Orbitron",Arial,sans-serif!important;
+ font-weight:800!important;
+ font-size:17px!important;
+ letter-spacing:.35px!important;
+ fill:#eee7d9!important;
+ stroke:none!important;
+ paint-order:normal!important;
+}
+
+/* All header labels share y=39px centre in the 78px fascia. */
+#instrument #brand #patches strong{
+ top:15px!important;
+ line-height:48px!important;
+}
+#instrument #brand .subtitle{
+ top:28px!important;
+ line-height:22px!important;
+}
+#instrument #brand .stripes{
+ top:26px!important;
+ display:grid!important;
+ grid-template-rows:repeat(3,5px)!important;
+ row-gap:5px!important;
+}
+#instrument #brand .stripes i,
+#instrument #brand .stripes i:nth-child(2){
+ border-radius:999px!important;
+}
+/* Existing recessed preset control stays positioned independently. */

@@ -1,0 +1,13 @@
+.edgeMenus body>header,.edgeMenus body>footer{
+ position:fixed;left:0;right:0;z-index:7;transition:transform .21s ease-out;
+ background:#131318fa;box-shadow:none;max-height:85dvh;overflow:auto;
+}
+.edgeMenus body>header{top:0;transform:translateY(-101%)}
+.edgeMenus body>footer{bottom:0;transform:translateY(101%)}
+.edgeMenus body>header.revealed,.edgeMenus body>footer.revealed{
+ transform:none;box-shadow:0 0 24px #0009
+}
+.edgeMenus .stage{height:100%;touch-action:none}
+.edgeMenus .hint{display:none}
+.edgeMenus body:has(>header.revealed) .lights{top:85px;max-height:calc(100% - 92px)}
+@media(prefers-reduced-motion:reduce){.edgeMenus body>header,.edgeMenus body>footer{transition:none}}

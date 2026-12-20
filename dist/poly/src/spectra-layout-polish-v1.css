@@ -1,0 +1,112 @@
+/* SPECTRA-12 visual refinement & original Grimiss reel logo, Dec 2026.
+   Sound engine, timing and controls unchanged. */
+
+/* The brand is silk-screened onto the instrument itself, not a separate
+   black rounded rectangle floating on top of the case. */
+#instrument #brand{
+ background:none!important;
+ background-color:transparent!important;
+ background-image:none!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+}
+#instrument #brand #patches .grimiss{
+ display:none!important;
+}
+#instrument #brand #patches .grimiss-brand-art{
+ display:block!important;
+ position:absolute!important;
+ left:0!important;
+ top:10px!important;
+ width:302px!important;
+ height:58px!important;
+ object-fit:contain!important;
+ object-position:left center!important;
+ pointer-events:none!important;
+ user-select:none!important;
+ -webkit-user-drag:none;
+}
+/* The original supply includes the reel AND wordmark; never stretch text. */
+#instrument #brand #patches strong{left:350px!important}
+
+/* Taller automation timeline stays centred in the available left bay, while
+   SPEED / MORPH move towards the right edge. Dynamic --sf-grow-half is
+   supplied by the existing responsive layout system. */
+#instrument .section[data-section="AUTOMATION"] .sf-auto-mini{
+ left:8px!important;
+ width:calc(180px + var(--sf-grow-half,0px))!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-auto-speed-pot,
+#instrument .section[data-section="AUTOMATION"] .sf-auto-morph-pot{
+ left:calc(206px + var(--sf-grow-half,0px))!important;
+}
+/* More legible LFO destination names, percentages and inversion state.
+   Eight rows still fit in the 145px CRT at the chosen pitch. */
+#instrument .section[data-section="LFO"] .sf-lfo-screen-head{
+ font-size:9px!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-line{
+ font-size:10px!important;
+ height:14px!important;
+ min-height:14px!important;
+ line-height:14px!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-pct,
+#instrument .section[data-section="LFO"] .sf-lfo-screen-inv,
+#instrument .section[data-section="LFO"] .sf-lfo-screen-name{
+ font-size:10px!important;
+}
+/* Keep the right walnut cheek exactly as before; crop and shift the left
+   plank's grain so the two ends are not identical prints. */
+#instrument .sf-wood-cheek-left{
+ background-size:100% 100%,145% 115%!important;
+ background-position:center center,63% 7%!important;
+}
+
+/* Three horizontal character sliders fit above the mono/unison/poly row. */
+#instrument .section.sf-combined-voices .track6-controls{
+ top:0!important;
+ gap:3px!important;
+}
+#instrument .section.sf-combined-voices .track6-knob{
+ gap:1px!important;
+ height:34px!important;
+}
+#instrument .section.sf-combined-voices .track6-knob .analog-caption{
+ font:700 9px/11px Arial,sans-serif!important;
+}
+#instrument .section.sf-combined-voices .track6-knob .analog-rail{
+ height:20px!important;
+}
+
+/* HEADER: restore the three small horizontal blue bars left of the supplied
+   reel logo. The brand letters share SPECTRA-12's warm cream colour. */
+#instrument #brand #patches .brand-mark{
+ display:grid!important;
+ position:absolute!important;
+ left:4px!important;top:26px!important;
+ width:62px!important;height:25px!important;
+ grid-template-rows:repeat(3,5px)!important;
+ row-gap:5px!important;
+ pointer-events:auto!important;
+ z-index:2!important;
+}
+#instrument #brand #patches .brand-mark i{
+ display:block!important;width:100%!important;height:5px!important;
+ border-radius:999px!important;
+ background:linear-gradient(180deg,#65b9e8 0%,#258fd3 40%,#1b649d 100%)!important;
+ box-shadow:inset 0 1px #b5e5fb6a,0 1px #0e222fa6!important;
+}
+#instrument #brand #patches .brand-mark i:nth-child(2){
+ background:linear-gradient(180deg,#75c5ed 0%,#369ed8 48%,#226eab 100%)!important;
+}
+#instrument #brand #patches .grimiss-brand-art{
+ left:72px!important;
+ top:3px!important;
+ width:257px!important;
+ height:72px!important;
+}
+/* Right-side motif must be a real selectable surface in the editor;
+   normal instrument clicking it is still passive. */
+#instrument #brand .stripes{pointer-events:auto!important}

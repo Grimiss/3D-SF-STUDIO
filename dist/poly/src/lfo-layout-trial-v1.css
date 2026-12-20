@@ -1,0 +1,210 @@
+/* SF-POLY — single-LFO / master relocation trial.
+   Appended last to override prior fixed-width hardware overrides.
+   Outer 1774×887 casing, audio parameters and keyboard remain unchanged. */
+
+/* The upper modules move right by 90px, LFO uses the reclaimed master bay. */
+#instrument .section[data-section="LFO"] .fader[data-param="lfoRate"]{
+ left:12px!important;top:63px!important;height:155px!important;
+}
+#instrument .section[data-section="LFO"] .fader[data-param="lfoDelay"]{
+ left:193px!important;top:63px!important;height:155px!important;
+}
+#instrument .section[data-section="LFO"] .hardware.wave{
+ top:42px!important;width:30px!important;height:26px!important;
+}
+#instrument .section[data-section="LFO"] #lfo-0{left:74px!important}
+#instrument .section[data-section="LFO"] #lfo-1{left:109px!important}
+#instrument .section[data-section="LFO"] #lfo-2{left:144px!important}
+/* Recessed cyan-blue digital routing readout. */
+#instrument .section[data-section="LFO"] .sf-lfo-display{
+ position:absolute!important;
+ left:65px!important;top:86px!important;
+ width:114px!important;height:100px!important;
+ display:flex!important;flex-direction:column!important;
+ justify-content:center!important;align-items:center!important;
+ gap:8px!important;box-sizing:border-box!important;
+ border:4px solid #6c787b!important;border-radius:5px!important;
+ background:linear-gradient(180deg,#071d2b,#020b11 82%)!important;
+ box-shadow:inset 0 2px 8px #000,inset 0 0 8px #124565,0 1px 2px #a4b7bd7a!important;
+ cursor:pointer!important;z-index:11!important;padding:4px!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-head{
+ color:#648ea4!important;font:700 8px Arial,sans-serif!important;letter-spacing:.3px!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-value{
+ color:#7ee0ff!important;text-shadow:0 0 6px #29a7ee9b!important;
+ font:800 12px/16px "Arial Narrow",Arial,sans-serif!important;
+ text-align:center!important;white-space:normal!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-foot{
+ color:#76bce0!important;font:700 8px Arial,sans-serif!important;
+ letter-spacing:.3px!important;text-align:center!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-display:hover,
+#instrument .section[data-section="LFO"] .sf-lfo-display:focus-visible{
+ border-color:#a1d6e8!important;outline:1px solid #4d9cca!important;
+}
+/* Standalone popup owned by instrument rather than clipped within section. */
+#instrument .sf-lfo-popup{
+ position:absolute!important;left:142px!important;top:169px!important;
+ width:354px!important;box-sizing:border-box!important;
+ padding:13px 15px 15px!important;
+ z-index:900!important;
+ background:linear-gradient(160deg,#22282a 0%,#101719 90%)!important;
+ color:#f0e5d4!important;
+ border:3px solid #858d89!important;border-radius:7px!important;
+ box-shadow:0 8px 26px #000e,inset 0 1px #ffffff38!important;
+}
+#instrument .sf-lfo-popup[hidden]{display:none!important}
+#instrument .sf-lfo-popup-head{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:8px!important;margin-bottom:4px!important;
+}
+#instrument .sf-lfo-popup-head strong{
+ font:800 13px Orbitron,Arial,sans-serif!important;letter-spacing:.3px!important;
+}
+#instrument .sf-lfo-popup-close{
+ width:29px!important;height:27px!important;border-radius:4px!important;
+ color:#f3e7d4!important;background:#222d33!important;
+ border:1px solid #76868a!important;cursor:pointer!important;
+ font:bold 20px/23px Arial,sans-serif!important;
+}
+#instrument .sf-lfo-popup-sub{
+ color:#85b2c7!important;font:700 9px Arial,sans-serif!important;
+ letter-spacing:.6px!important;padding-bottom:9px!important;
+ border-bottom:1px solid #46565a!important;margin-bottom:7px!important;
+}
+#instrument .sf-lfo-route{
+ display:grid!important;
+ grid-template-columns:87px minmax(0,1fr) 35px 36px!important;
+ align-items:center!important;column-gap:7px!important;
+ height:35px!important;border-bottom:1px solid #354046!important;
+}
+#instrument .sf-lfo-route-name{
+ font:700 10px Arial,sans-serif!important;white-space:nowrap!important;color:#e5dfd4!important;
+}
+#instrument .sf-lfo-route-slider{
+ width:100%!important;height:22px!important;margin:0!important;
+ accent-color:#59b8ec!important;touch-action:pan-y!important;
+}
+#instrument .sf-lfo-route-amount{
+ color:#90dfff!important;text-align:right!important;
+ font:700 11px monospace!important;
+}
+#instrument .sf-lfo-route-invert{
+ width:35px!important;height:23px!important;
+ padding:0!important;cursor:pointer!important;
+ color:#b9c9ce!important;background:#263137!important;
+ border:1px solid #6f7a7b!important;border-radius:3px!important;
+ font:700 10px/21px Arial,sans-serif!important;
+}
+#instrument .sf-lfo-route-invert.on{
+ color:white!important;background:linear-gradient(#3da4dc,#115a92)!important;
+ border-color:#82c3eb!important;box-shadow:0 0 5px #259fdd94!important;
+}
+
+/* Voices bay narrowed from 423px to 350px, keeping all 12 LEDs and
+   five proper fader caps. Circuit faders now occupy the right-hand 180px. */
+#instrument .section.sf-combined-voices .voice-leds{
+ left:9px!important;right:9px!important;width:auto!important;
+ top:41px!important;gap:2px!important;
+}
+#instrument .section.sf-combined-voices .sf-combined-voice-box{
+ left:8px!important;top:72px!important;width:143px!important;height:155px!important;
+}
+#instrument .section.sf-combined-voices .track6-controls{
+ left:1px!important;right:6px!important;top:0!important;
+}
+#instrument .section.sf-combined-voices .sf-combined-circuit-box{
+ left:160px!important;top:72px!important;width:179px!important;height:155px!important;
+}
+#instrument .section.sf-combined-voices .sf-circuit-slide-wrap,
+#instrument .section.sf-combined-voices .sf-circuit-slide-wrap .analog-rail{
+ width:130px!important;
+}
+#instrument .section.sf-combined-voices .sf-circuit-lane .engine-toggle{
+ left:143px!important;
+}
+#instrument .section.sf-combined-voices .track6-modes{
+ top:126px!important;left:1px!important;right:6px!important;
+}
+#instrument .section.sf-combined-voices #characterToggle{
+ top:126px!important;left:calc(50% - 34px)!important;
+}
+
+/* Four identical narrow FX bays; top MIX, paired lower controls and bottom ON.
+   Shift all knobs/switches slightly inward and upwards. */
+#instrument .section.sf-fx-unified .sf-rotary.sf-fx-mix-knob,
+#instrument .section.sf-phase-panel.sf-fx-unified .sf-rotary.sf-phase-pot.sf-fx-mix-knob{
+ left:37px!important;top:39px!important;width:54px!important;height:78px!important;
+}
+#instrument .section.sf-fx-unified .sf-rotary.sf-fx-top-knob,
+#instrument .section.sf-phase-panel.sf-fx-unified .sf-rotary.sf-phase-pot.sf-fx-top-knob{
+ top:123px!important;width:48px!important;height:73px!important;
+}
+#instrument .section.sf-fx-unified[data-section="DELAY"] .sf-fx-top-knob:first-of-type,
+#instrument .section.sf-fx-unified[data-section="REVERB"] .sf-fx-top-knob:first-of-type{
+ left:5px!important;
+}
+#instrument .section.sf-fx-unified[data-section="DELAY"] .sf-fx-top-knob:nth-of-type(2),
+#instrument .section.sf-fx-unified[data-section="REVERB"] .sf-fx-top-knob:nth-of-type(2){
+ left:75px!important;
+}
+#instrument .section.sf-phase-panel.sf-fx-unified .sf-rotary[data-param="phaseSpeed"]{left:5px!important}
+#instrument .section.sf-phase-panel.sf-fx-unified .sf-rotary[data-param="phaseDepth"]{left:75px!important}
+#instrument .section.sf-fx-unified #fx-delayOn,
+#instrument .section.sf-fx-unified #fx-reverbOn,
+#instrument .section.sf-fx-unified #chorus0,
+#instrument .section.sf-fx-unified #fx-phaseOn,
+#instrument .section.sf-phase-panel.sf-fx-unified .sf-phase-on{
+ left:39.5px!important;top:198px!important;width:49px!important;height:24px!important;
+}
+#instrument .section.sf-fx-unified[data-section="CHORUS"] #chorus1,
+#instrument .section.sf-fx-unified[data-section="CHORUS"] #chorus2{
+ top:157px!important;width:45px!important;height:24px!important;
+}
+#instrument .section.sf-fx-unified[data-section="CHORUS"] #chorus1{left:6px!important}
+#instrument .section.sf-fx-unified[data-section="CHORUS"] #chorus2{left:77px!important}
+#instrument .section.sf-fx-unified[data-section="CHORUS"] .sf-chorus-lamp{
+ top:142px!important;
+}
+#instrument .section.sf-fx-unified[data-section="CHORUS"] .sf-chorus-lamp[data-chorus="1"]{left:24px!important}
+#instrument .section.sf-fx-unified[data-section="CHORUS"] .sf-chorus-lamp[data-chorus="2"]{left:94px!important}
+
+/* MASTER in its new 169px lower-right bay: two tactile knobs without overlaps. */
+#instrument .section.sf-master-lower .sf-rotary.master-volume{
+ position:absolute!important;left:8px!important;top:81px!important;
+ width:83px!important;height:92px!important;
+}
+#instrument .section.sf-master-lower .sf-rotary.master-tune{
+ position:absolute!important;left:103px!important;top:94px!important;
+ width:56px!important;height:82px!important;
+}
+#instrument .section.sf-master-lower .master-volume .sf-knob-face{
+ width:62px!important;height:62px!important;top:24px!important;
+}
+#instrument .section.sf-master-lower .master-tune .sf-knob-face{
+ width:43px!important;height:43px!important;top:26px!important;
+}
+
+/* Front-panel wheel area without SEQ16 buttons. Raise and widen the
+   octave readout and elongate PITCH/MOD wheels for tactile balance. */
+#instrument .wheel-panel .octave-value{
+ position:absolute!important;left:63px!important;top:36px!important;
+ width:44px!important;height:37px!important;
+ line-height:33px!important;
+}
+#instrument .wheel-panel .wheel{
+ top:85px!important;height:112px!important;
+}
+#instrument .wheel-panel .wheel-title{
+ font-size:12px!important;
+}
+#instrument .wheel-panel .key-control-panel{
+ bottom:0!important;
+}
+/* Every hardware nameplate is centred, including generated knockout titles. */
+#instrument #panel .section>h2{
+ text-align:center!important;
+ padding-left:3px!important;padding-right:3px!important;
+}

@@ -1,0 +1,178 @@
+/* SPECTRA-12 · locked v8 fascia / matching recessed display system
+   Displays share casing, blue monochrome luminescence and lettering.
+   Real dimensions come from spectra-final-layout-v1.js, not CSS scaling. */
+#instrument{
+ --sf-screen-ink:#8dd9fa;
+ --sf-screen-muted:#64a7ca;
+ --sf-screen-track:#163c51;
+ --sf-screen-font:"Share Tech Mono","Lucida Console",Consolas,monospace;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-display,
+#instrument .section.arp-monitor-revision .arp-monitor,
+#instrument .section[data-section="AUTOMATION"] .sf-auto-mini{
+ position:absolute!important;
+ box-sizing:border-box!important;
+ border:5px solid #576267!important;
+ border-top-color:#26333b!important;
+ border-left-color:#36444a!important;
+ border-right-color:#87938e!important;
+ border-bottom-color:#90958c!important;
+ border-radius:5px!important;
+ background:linear-gradient(170deg,#021019 0%,#041b29 52%,#010b12 100%)!important;
+ box-shadow:inset 2px 3px 8px #000e,inset 0 0 20px #061926,
+  0 1px 0 #b5c3c077,0 2px 4px #000a!important;
+ overflow:hidden!important;
+ color:var(--sf-screen-ink)!important;
+ font-family:var(--sf-screen-font)!important;
+ text-shadow:0 0 5px #55b4ea80!important;
+}
+/* Diagonal inset corners give the glass a visible stepped-down edge. */
+#instrument .section[data-section="LFO"] .sf-lfo-display::before,
+#instrument .section.arp-monitor-revision .arp-monitor::before,
+#instrument .section[data-section="AUTOMATION"] .sf-auto-mini::before{
+ content:""!important;position:absolute!important;z-index:18!important;
+ inset:2px!important;pointer-events:none!important;
+ border:1px solid #1a3b4e!important;border-radius:1px!important;
+ background:
+  linear-gradient(135deg,#a4b9b84d 0 1px,transparent 1px 100%) left top/8px 8px no-repeat,
+  linear-gradient(315deg,#a4b9b84d 0 1px,transparent 1px 100%) right top/8px 8px no-repeat,
+  linear-gradient(225deg,#5b79804d 0 1px,transparent 1px 100%) right bottom/8px 8px no-repeat,
+  linear-gradient(45deg,#5b79804d 0 1px,transparent 1px 100%) left bottom/8px 8px no-repeat!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-display *,
+#instrument .section.arp-monitor-revision .arp-monitor *,
+#instrument .section[data-section="AUTOMATION"] .sf-auto-mini *{
+ font-family:var(--sf-screen-font)!important;
+}
+/* LFO: active routes separated by the same engraved track rules as automation. */
+#instrument .section[data-section="LFO"] .sf-lfo-display{
+ display:block!important;
+ padding:5px 7px!important;
+ text-align:left!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-head{
+ display:block!important;
+ margin:0 80px 3px 0!important;
+ height:12px!important;
+ color:var(--sf-screen-muted)!important;
+ font:400 10px/12px var(--sf-screen-font)!important;
+ letter-spacing:.2px!important;
+ text-shadow:0 0 5px #3aafd375!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-wave-readout{
+ position:absolute!important;right:7px!important;top:3px!important;
+ display:flex!important;align-items:center!important;gap:3px!important;
+ height:18px!important;
+ font:400 9px/16px var(--sf-screen-font)!important;
+ color:var(--sf-screen-ink)!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-wave-readout svg{
+ width:27px!important;height:16px!important;fill:none!important;
+ stroke:#8dd9fa!important;stroke-width:2!important;
+ filter:drop-shadow(0 0 3px #389ddd99)!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-list{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ width:100%!important;gap:0!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-line{
+ height:12px!important;min-height:12px!important;line-height:11px!important;
+ padding-top:1px!important;box-sizing:border-box!important;
+ border-top:1px solid #1d4155!important;
+ display:grid!important;grid-template-columns:minmax(0,1fr) 40px 22px!important;
+ gap:3px!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-name,
+#instrument .section[data-section="LFO"] .sf-lfo-screen-pct,
+#instrument .section[data-section="LFO"] .sf-lfo-screen-inv{
+ font:400 10px/11px var(--sf-screen-font)!important;
+ color:var(--sf-screen-ink)!important;
+ text-shadow:0 0 5px #2b9bd894!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-inv{color:#7ac8e9!important}
+#instrument .section[data-section="LFO"] .sf-lfo-none{
+ font:400 10px/16px var(--sf-screen-font)!important;
+ color:var(--sf-screen-muted)!important;
+}
+/* ARP: same inset glass and phosphor-blue step indicators. */
+#instrument .section.arp-monitor-revision .arp-monitor{
+ padding:0!important;
+}
+#instrument .section.arp-monitor-revision .arp-monitor-bpm{
+ color:var(--sf-screen-ink)!important;
+ font:400 15px/18px var(--sf-screen-font)!important;
+ text-shadow:0 0 6px #47b8ebaa!important;
+}
+#instrument .section.arp-monitor-revision .arp-monitor-clock,
+#instrument .section.arp-monitor-revision .arp-monitor-mode{
+ color:var(--sf-screen-muted)!important;
+ font:400 10px/12px var(--sf-screen-font)!important;
+ text-shadow:0 0 4px #3ea1d593!important;
+}
+#instrument .section.arp-monitor-revision .arp-step-slot{
+ background-color:#0a2b3c!important;border-color:#1a455b!important;
+}
+#instrument .section.arp-monitor-revision .arp-step-bar{
+ background:linear-gradient(180deg,#9fe6ff,#3faddd)!important;
+ box-shadow:0 0 5px #49b4f7b3!important;
+}
+/* Automation: eight full-height track lines, consistent lettering and
+   central live mode/status below the lanes. */
+#instrument .section[data-section="AUTOMATION"] .sf-auto-mini{
+ padding:4px 5px 3px!important;
+ display:flex!important;
+ flex-direction:column!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-mini-head{
+ flex:none!important;height:13px!important;line-height:12px!important;
+ font:400 10px/12px var(--sf-screen-font)!important;
+ color:var(--sf-screen-muted)!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-mini-head span{
+ font:400 10px/12px var(--sf-screen-font)!important;
+ color:var(--sf-screen-ink)!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-mini-row{
+ flex:1 1 0!important;min-height:0!important;height:auto!important;
+ display:flex!important;align-items:center!important;
+ border-top:1px solid #1d4155!important;
+ overflow:hidden!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-mini-name{
+ flex:0 0 62px!important;width:62px!important;
+ font:400 9px/12px var(--sf-screen-font)!important;
+ color:var(--sf-screen-ink)!important;
+ text-shadow:0 0 4px #328db886!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-mini-track{
+ flex:1 1 auto!important;height:7px!important;
+ background-color:#061d29!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-mini-line{
+ background:#50bce9!important;box-shadow:0 0 4px #4fc4f077!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-mini-playhead{
+ background:#a1e5ff!important;box-shadow:0 0 5px #55bbf0!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-mini-status{
+ flex:none!important;align-self:stretch!important;
+ text-align:center!important;height:15px!important;
+ border-top:1px solid #1c4155!important;
+ font:400 10px/14px var(--sf-screen-font)!important;
+ letter-spacing:.4px!important;
+ color:var(--sf-screen-ink)!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-mini-status[data-state="REC"]{
+ color:#ffb5a3!important;text-shadow:0 0 6px #ef685a!important;
+}
+/* Tighten keyboard left control cluster without touching wheel travel. */
+#instrument .wheel-panel .octave-value{
+ top:27px!important;
+}
+#instrument .wheel-panel .wheel-title{
+ font-size:11px!important;
+}
+#instrument .wheel-panel .wheel-title:not(:first-child){
+ transform:translateY(-7px)!important;
+}
+/* Octave button positions and legend have already been moved up in JS. */

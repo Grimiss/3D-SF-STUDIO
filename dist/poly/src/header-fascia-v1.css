@@ -1,0 +1,81 @@
+/* SF-POLY · fresh-1980s metal header trial · 1 Dec 2026.
+   The chassis, preset controls and all synth panels remain unchanged. */
+
+/* Satin blue-charcoal fascia instead of the black web-banner treatment.
+   A restrained highlight conveys a single continuous metal top plate. */
+#instrument #brand{
+ background-image:
+  repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 5px),
+  linear-gradient(180deg,#394348 0%,#323c40 22%,#2c363b 54%,#263138 100%)!important;
+ background-color:#303a3e!important;
+ background-blend-mode:soft-light,normal!important;
+ border-top:1px solid #aeb8b7!important;
+ box-shadow:inset 0 1px #e0e5df35,inset 0 -2px #151e2480,0 2px 3px #04070980!important;
+ border-radius:7px 7px 0 0!important;
+ color:#f1e8d8!important;
+}
+/* Three discrete diagonal blue bars, without their old continuous underline. */
+#instrument #patches::before{
+ border:0!important;
+ width:59px!important;
+ height:45px!important;
+ top:18px!important;
+ left:4px!important;
+ transform:skewX(-19deg)!important;
+ background:linear-gradient(90deg,
+   #4eb4f0 0 24%,transparent 24% 35%,
+   #39a4e7 35% 59%,transparent 59% 70%,
+   #258cd0 70% 94%,transparent 94%)!important;
+ filter:drop-shadow(0 1px 1px #10191c9c)!important;
+}
+/* Screen-print identification rather than high-gloss UI lettering. */
+#instrument #patches .grimiss{
+ color:#eee7d9!important;
+ text-shadow:0 1px 1px #17212777!important;
+}
+#instrument #patches strong{
+ color:#fbf0df!important;
+ text-shadow:0 1px 1px #172127bb!important;
+}
+/* Orbitron is deliberately used ONLY for the secondary synth description. */
+#instrument #brand .subtitle{
+ font-family:"Orbitron","Arial Narrow",Arial,sans-serif!important;
+ font-size:14px!important;
+ font-weight:800!important;
+ line-height:22px!important;
+ letter-spacing:1.05px!important;
+ color:#e4e6df!important;
+ top:29px!important;
+ left:735px!important;
+ text-shadow:0 1px 1px #172127aa!important;
+}
+/* Three long, matching cyan-blue rules. Automatically extend into unused
+   horizontal space when the landscape fascia is widened. */
+#instrument #brand .stripes{
+ position:absolute!important;
+ left:1094px!important;
+ right:268px!important;
+ width:auto!important;
+ top:23px!important;
+ display:grid!important;
+ grid-template-rows:repeat(3,5px)!important;
+ gap:5px!important;
+ margin:0!important;
+ min-width:190px!important;
+ pointer-events:none!important;
+}
+#instrument #brand .stripes i,
+#instrument #brand .stripes i:nth-child(2){
+ display:block!important;
+ width:100%!important;
+ height:5px!important;
+ border:0!important;
+ border-radius:1px!important;
+ background:linear-gradient(180deg,#65b9e8 0%,#258fd3 40%,#1b649d 100%)!important;
+ box-shadow:inset 0 1px #b5e5fb6a,0 1px #0e222fa6!important;
+}
+#instrument #brand .stripes i:nth-child(2){
+ background:linear-gradient(180deg,#75c5ed 0%,#369ed8 48%,#226eab 100%)!important;
+}
+/* Keep the existing preset browser trigger and controls at their positions.
+   The blue motif stops before the preset instrument name display. */

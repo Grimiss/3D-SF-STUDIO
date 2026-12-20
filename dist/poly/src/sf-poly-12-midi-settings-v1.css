@@ -1,0 +1,26 @@
+/* SF POLY 12 — MIDI footer status & glass-blue routing settings. */
+.sf-midi-footer-readout{display:flex;align-items:center;gap:15px;min-width:0}
+.sf-midi-footer-cell{display:flex;flex-direction:column;justify-content:center;min-width:75px;gap:2px}
+.sf-midi-footer-device{min-width:155px;max-width:290px}
+.sf-midi-footer-caption{font:600 9px/11px "Oxanium",Arial,sans-serif;letter-spacing:1px;color:#719eb5}
+.sf-midi-footer-cell strong{font:600 13px/17px "Oxanium",Arial,sans-serif;color:#95daf6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#home-midi-placeholder{display:none}
+#midi-settings-open{color:#a5e3fc;background:linear-gradient(#1b5375,#0b304b);border:1px solid #477f9b;font:700 11px "Oxanium",Arial,sans-serif;white-space:nowrap}
+.sf-midi-overlay[hidden]{display:none!important}
+.sf-midi-overlay{position:fixed;inset:0;z-index:21000;display:flex;align-items:center;justify-content:center;padding:18px;background:#0008;box-sizing:border-box}
+.sf-midi-window{
+ width:min(610px,94vw);max-height:85dvh;overflow:auto;box-sizing:border-box;
+ border:6px solid #576267;border-top-color:#26333b;border-left-color:#36444a;border-right-color:#87938e;border-bottom-color:#90958c;border-radius:8px;
+ background:linear-gradient(160deg,#031a29,#06131c 58%,#010b12);
+ box-shadow:inset 2px 3px 14px #000e,inset 0 0 30px #0e3448,0 15px 44px #000d;
+ color:#a5e3fc;font-family:"Oxanium",Arial,sans-serif;
+}
+.sf-midi-window-head{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid #28546b;background:linear-gradient(#113246,#062130)}
+.sf-midi-window-head h2{margin:0;color:#a5e3fc;font:700 19px/26px "Oxanium",Arial,sans-serif;letter-spacing:1.5px;text-shadow:0 0 6px #46a7d47c}
+.sf-midi-close{width:34px;height:34px;padding:0;border:1px solid #497994;border-radius:4px;color:#b9e8fc;background:linear-gradient(#173e53,#092334);font:700 26px/30px Arial,sans-serif;cursor:pointer}
+.sf-midi-form{display:grid;gap:9px;padding:23px}
+.sf-midi-form label{color:#75bbd9;font:700 12px "Oxanium",Arial,sans-serif;letter-spacing:1px;margin-top:8px}
+.sf-midi-form select{width:100%;height:41px;box-sizing:border-box;background:#061e2d;border:1px solid #42718a;color:#a6e2fc;border-radius:4px;font:500 14px "Oxanium",Arial,sans-serif;padding:0 12px}
+.sf-midi-form select option{background:#061e2d;color:#a6e2fc}
+.sf-midi-form p{font:500 12px/18px "Oxanium",Arial,sans-serif;color:#689eb7;margin:12px 0 0}
+@media(max-width:850px){.sf-midi-footer-readout{gap:8px}.sf-midi-footer-device{min-width:100px;max-width:170px}.sf-midi-footer-caption{font-size:8px}.sf-midi-footer-cell strong{font-size:11px}}

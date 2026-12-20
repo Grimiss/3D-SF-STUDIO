@@ -1,0 +1,32 @@
+/* SPECTRA-12 v8 development finishing alignment. CSS proportions only.
+   User's absolute JSON positions are applied by the development editor. */
+#instrument .section[data-section="DCO"] .osc-wave-stack{
+ position:absolute!important;
+ display:block!important;
+ height:166px!important;
+}
+/* Do not stretch icons with their button: the editor sets identical 22px
+   heights and 27px centre-to-centre pitch for all six keys of each OSC. */
+#instrument .section[data-section="DCO"] .osc-wave-button{
+ box-sizing:border-box!important;flex:none!important;
+ min-height:22px!important;max-height:22px!important;
+ padding:1px 2px!important;
+}
+#instrument .section[data-section="DCO"] .osc-wave-button .sf-wave-icon{
+ width:27px!important;height:17px!important;
+}
+/* All three voice character rails have the same 128px usable length as
+   the circuit faders and sit centrally within their 127px slider housings. */
+#instrument .section.sf-combined-voices .track6-knob .analog-rail{
+ width:128px!important;max-width:128px!important;margin:0 auto!important;
+}
+#instrument .section.sf-combined-voices .sf-circuit-slide-wrap,
+#instrument .section.sf-combined-voices .sf-circuit-slide-wrap .analog-rail{
+ width:128px!important;max-width:128px!important;
+}
+
+/* Existing legacy hardware stylesheet forces PHASE DEPTH to left:75px;
+   put it five pixels inward, after that override, without hiding its rim. */
+#instrument .section.sf-phase-panel.sf-fx-unified .sf-rotary[data-param="phaseDepth"]{
+ left:70px!important;
+}

@@ -1,0 +1,33 @@
+/* SF Poly 12 finishing revisions. Does not alter fixed panel boundaries. */
+/* ARP HOLD is absent from the instrument, but its DOM slot remains to keep
+   historical 118-position layout indexes stable. */
+#instrument .section[data-section="ARPEGGIATOR"] #arpHold{
+ display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+/* Sixteen actual ARP-note events travel across a sixteen-segment viewport.
+   Triplets use the same rolling sequence, as requested. */
+#instrument .section[data-section="ARPEGGIATOR"] .arp-step-strip{gap:2px!important}
+#instrument .section[data-section="ARPEGGIATOR"] .arp-step-slot{
+ min-width:0!important;flex:1 1 0!important;
+}
+#instrument .section[data-section="ARPEGGIATOR"] .arp-step-bar{
+ min-width:2px!important;
+}
+/* Display heading aligns with the active wave name in the top-right.
+   Route rows stay below the header so all eight remain visible. */
+#instrument .section[data-section="LFO"] .sf-lfo-screen-head{
+ position:absolute!important;left:8px!important;top:3px!important;
+ margin:0!important;height:18px!important;line-height:18px!important;
+ font-weight:700!important;font-size:10px!important;
+ color:#a0e0fc!important;
+ text-shadow:0 0 5px #5bc4f3a6!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-list{
+ margin-top:19px!important;
+}
+/* Return all four FX MIX indicators to the normal short-pot white 13px
+   standard, matching TIME/FEEDBACK and SIZE/DAMP. Keep oscillator TUNE's
+   deliberately shorter reference marker untouched. */
+#instrument .section.sf-fx-unified .sf-fx-mix-knob .sf-knob-marker::before{
+ height:13px!important;top:3px!important;
+}

@@ -1,0 +1,175 @@
+/* SF POLY 12 — enlarged CRT editors for LFO and AUTOMATION.
+   Only editor presentation / dismissal changed, no audio or parameter logic. */
+
+/* LFO: raised screen bezel, same deep navy display and cyan typography
+   as the miniature destinations readout; intentionally over the instrument. */
+#instrument .sf-lfo-popup{
+ position:absolute!important;
+ left:calc(50% - 315px)!important;
+ top:180px!important;
+ width:630px!important;
+ max-height:610px!important;
+ overflow:auto!important;
+ padding:19px 24px 23px!important;
+ box-sizing:border-box!important;
+ border:6px solid #576267!important;
+ border-top-color:#26333b!important;
+ border-left-color:#36444a!important;
+ border-right-color:#87938e!important;
+ border-bottom-color:#90958c!important;
+ border-radius:8px!important;
+ background:linear-gradient(165deg,#031a29 0%,#06131c 58%,#010b12 100%)!important;
+ box-shadow:inset 2px 3px 14px #000e,inset 0 0 32px #0e3448,0 16px 42px #000d!important;
+ color:#8dd9fa!important;
+ font-family:"Oxanium",Arial,sans-serif!important;
+ z-index:20050!important;
+}
+#instrument .sf-lfo-popup[hidden]{display:none!important}
+#instrument .sf-lfo-popup-head{
+ display:flex!important;
+ justify-content:flex-start!important;
+ align-items:center!important;
+ gap:16px!important;
+ margin-bottom:12px!important;
+ min-height:36px!important;
+}
+#instrument .sf-lfo-popup-head strong{
+ color:#9fe0fa!important;
+ text-shadow:0 0 7px #3da5d97a!important;
+ font:700 19px/26px "Oxanium",Arial,sans-serif!important;
+ letter-spacing:1.4px!important;
+}
+#instrument .sf-lfo-popup-close{
+ order:-1!important;flex:0 0 34px!important;
+ width:34px!important;height:34px!important;
+ padding:0!important;
+ color:#b9e8fc!important;
+ background:linear-gradient(#173e53,#092334)!important;
+ border:1px solid #497994!important;border-radius:4px!important;
+ font:700 26px/30px Arial,sans-serif!important;
+}
+#instrument .sf-lfo-popup-sub{
+ color:#5fadc9!important;
+ border-color:#20516a!important;
+ font:600 12px/22px "Oxanium",Arial,sans-serif!important;
+ letter-spacing:1.25px!important;
+ padding-bottom:12px!important;
+}
+#instrument .sf-lfo-route{
+ grid-template-columns:150px minmax(0,1fr) 55px 48px!important;
+ gap:14px!important;
+ height:47px!important;
+ border-bottom:1px solid #183f51!important;
+}
+#instrument .sf-lfo-route-name{
+ color:#a3d8ef!important;
+ font:600 13px "Oxanium",Arial,sans-serif!important;
+}
+#instrument .sf-lfo-route-amount{
+ color:#8ddfff!important;
+ font:600 14px "Oxanium",Arial,sans-serif!important;
+ text-shadow:0 0 5px #3fa6de7d!important;
+}
+#instrument .sf-lfo-route-invert{
+ height:29px!important;width:48px!important;
+ font:700 11px/27px "Oxanium",Arial,sans-serif!important;
+ color:#9fcbda!important;
+ background:#102e3e!important;
+ border:1px solid #34627a!important;
+}
+#instrument .sf-lfo-route-slider{accent-color:#65c0f1!important;}
+
+/* Automation: same blue glass / bevel / print language, larger editor retains
+   all original timeline editing operations and scrollable parameter lanes. */
+.sf-ae-overlay{
+ background:rgba(0,5,9,.48)!important;
+}
+.sf-ae-window{
+ width:min(1250px,96vw)!important;
+ max-height:88dvh!important;
+ padding:0 18px 18px!important;
+ border:6px solid #576267!important;
+ border-top-color:#26333b!important;
+ border-left-color:#36444a!important;
+ border-right-color:#87938e!important;
+ border-bottom-color:#90958c!important;
+ border-radius:8px!important;
+ background:linear-gradient(160deg,#031a29,#06131c 56%,#010b12)!important;
+ color:#9fdcf4!important;
+ box-shadow:inset 2px 3px 14px #000e,inset 0 0 30px #0d3448,0 15px 44px #000d!important;
+ font-family:"Oxanium",Arial,sans-serif!important;
+}
+.sf-ae-header{
+ position:sticky!important;top:0!important;
+ display:flex!important;
+ justify-content:flex-start!important;
+ align-items:center!important;
+ gap:16px!important;
+ margin:0 -18px 10px!important;
+ padding:13px 18px!important;
+ background:linear-gradient(180deg,#113246,#062130)!important;
+ color:#a5e3fc!important;
+ border-bottom:1px solid #28546b!important;
+ font:700 19px/27px "Oxanium",Arial,sans-serif!important;
+ letter-spacing:1.4px!important;
+ text-shadow:0 0 6px #46a7d47c!important;
+}
+.sf-ae-close{
+ order:-1!important;
+ flex:0 0 34px!important;
+ width:34px!important;height:34px!important;
+ padding:0!important;
+ color:#b9e8fc!important;
+ background:linear-gradient(#173e53,#092334)!important;
+ border:1px solid #497994!important;border-radius:4px!important;
+ font:700 26px/30px Arial,sans-serif!important;
+}
+.sf-ae-timeline{
+ border:2px solid #315c73!important;
+ background:linear-gradient(#031824,#04111a)!important;
+ box-shadow:inset 0 2px 10px #0009,inset 0 0 12px #16445d55!important;
+}
+.sf-ae-row{background:#092434!important;border-color:#1d4659!important}
+.sf-ae-row:nth-child(even){background:#0b2939!important}
+.sf-ae-lane-name{color:#94c8e0!important;border-color:#28536a!important}
+.sf-ae-ruler{border-color:#477991!important}
+.sf-ae-tick{color:#83c0da!important}
+.sf-ae-tools>button{
+ color:#b7e5f6!important;
+ background:linear-gradient(#214a61,#0a2737)!important;
+ border-color:#3e708b!important;
+}
+.sf-ae-footer{color:#72b3d0!important}
+@media(max-width:720px){
+ .sf-ae-window{width:98vw!important;padding:0 8px 10px!important}
+ .sf-ae-header{margin:0 -8px 8px!important;font-size:12px!important;padding:8px!important;gap:8px!important}
+ .sf-ae-close{width:30px!important;height:30px!important;flex-basis:30px!important}
+}
+
+/* Top-right close controls on both enlarged screens. */
+#instrument .sf-lfo-popup-head{justify-content:space-between!important}
+#instrument .sf-lfo-popup-close{order:2!important;margin-left:auto!important}
+.sf-ae-header{justify-content:space-between!important}
+.sf-ae-close{order:2!important;margin-left:auto!important}
+
+/* Blue hardware transport beneath the editable automation timeline. */
+.sf-ae-transport{
+ display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+ gap:9px;padding:13px 10px 8px;margin-top:8px;
+ border-top:1px solid #28546b;
+}
+.sf-ae-transport-button{
+ box-sizing:border-box;min-width:66px;min-height:44px;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ gap:2px;cursor:pointer;border-radius:4px;
+ color:#a5dbf5;border:1px solid #3c7b9f;
+ background:linear-gradient(180deg,#23618b,#0d395c 76%,#092c47);
+ box-shadow:inset 0 1px #8bd1ff6b,0 2px 4px #000b;
+}
+.sf-ae-transport-button.on{
+ color:#fff;border-color:#85ceff;
+ background:linear-gradient(#3da6e3,#126497 76%,#073750);
+ box-shadow:inset 0 1px #c7f0ff,0 0 8px #2b9fdd88;
+}
+.sf-ae-transport-glyph{font:700 19px/21px Arial,sans-serif}
+.sf-ae-transport-label{font:700 9px/12px "Oxanium",Arial,sans-serif;letter-spacing:.5px}

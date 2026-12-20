@@ -1,0 +1,140 @@
+/* SF-POLY responsive horizontal expansion + master tone/LFO display | 30 Nov.
+   Last stylesheet. All controls retain un-stretched geometry. */
+#instrument .section[data-section="LFO"] .fader[data-param="lfoRate"]{
+ left:12px!important;
+}
+#instrument .section[data-section="LFO"] .fader[data-param="lfoDelay"]{
+ left:calc(193px + var(--sf-grow,0px))!important;
+}
+/* Three waveform buttons shift down eight pixels and remain centred. */
+#instrument .section[data-section="LFO"] .hardware.wave{
+ top:50px!important;
+}
+#instrument .section[data-section="LFO"] #lfo-0{
+ left:calc(74px + var(--sf-grow-half,0px))!important;
+}
+#instrument .section[data-section="LFO"] #lfo-1{
+ left:calc(109px + var(--sf-grow-half,0px))!important;
+}
+#instrument .section[data-section="LFO"] #lfo-2{
+ left:calc(144px + var(--sf-grow-half,0px))!important;
+}
+/* A larger recessed blue list placed low in the fascia; up to 8 routes.
+   Every row contains compact name, actual percentage and optional INV. */
+#instrument .section[data-section="LFO"] .sf-lfo-display{
+ left:calc(44px + var(--sf-grow-half,0px))!important;
+ top:101px!important;
+ width:156px!important;
+ height:121px!important;
+ padding:7px 7px 6px!important;
+ gap:4px!important;
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:flex-start!important;
+ align-items:stretch!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-head{
+ font:700 8px/10px "Courier New",monospace!important;
+ text-align:left!important;
+ letter-spacing:.6px!important;
+ flex:0 0 11px!important;
+ color:#5f9fbd!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-list{
+ display:flex!important;flex-direction:column!important;
+ align-items:stretch!important;gap:0!important;
+ width:100%!important;
+ min-height:0!important;
+ overflow:hidden!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-line{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) 29px 20px!important;
+ column-gap:3px!important;
+ height:11px!important;min-height:11px!important;
+ align-items:center!important;
+ color:#8ddfff!important;
+ font:700 8px/11px "Courier New",monospace!important;
+ text-shadow:0 0 3px #30a9e883!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-name{
+ overflow:hidden!important;text-overflow:clip!important;
+ text-align:left!important;
+ white-space:nowrap!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-pct{
+ text-align:right!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-inv{
+ text-align:right!important;color:#d8baf2!important;
+ font:700 7px/10px "Courier New",monospace!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-none{
+ color:#75c0d5!important;font:700 9px/22px monospace!important;
+}
+
+/* Recovered horizontal space is allocated to controls in expanded sections,
+   rather than stretching text, knob faces or fader caps. */
+#instrument .section.sf-combined-voices .sf-combined-circuit-box{
+ width:calc(179px + var(--sf-grow,0px))!important;
+}
+#instrument .section.sf-combined-voices .sf-circuit-slide-wrap,
+#instrument .section.sf-combined-voices .sf-circuit-slide-wrap .analog-rail{
+ width:calc(130px + var(--sf-grow,0px))!important;
+}
+#instrument .section.sf-combined-voices .sf-circuit-lane .engine-toggle{
+ left:calc(143px + var(--sf-grow,0px))!important;
+}
+#instrument .section.sf-combined-voices #characterToggle{
+ left:calc(50% - 34px)!important;
+}
+/* Maintain common FX geometry at any width. */
+#instrument .section.sf-fx-unified .sf-rotary.sf-fx-mix-knob,
+#instrument .section.sf-phase-panel.sf-fx-unified .sf-rotary.sf-phase-pot.sf-fx-mix-knob{
+ left:calc(50% - 27px)!important;
+}
+#instrument .section.sf-fx-unified #fx-delayOn,
+#instrument .section.sf-fx-unified #fx-reverbOn,
+#instrument .section.sf-fx-unified #chorus0,
+#instrument .section.sf-fx-unified #fx-phaseOn{
+ left:calc(50% - 24.5px)!important;
+}
+#instrument .section.sf-fx-unified[data-section="DELAY"] .sf-fx-top-knob:nth-of-type(2),
+#instrument .section.sf-fx-unified[data-section="REVERB"] .sf-fx-top-knob:nth-of-type(2),
+#instrument .section.sf-phase-panel.sf-fx-unified .sf-rotary[data-param="phaseDepth"]{
+ left:calc(75px + var(--sf-grow,0px))!important;
+}
+#instrument .section.sf-fx-unified[data-section="CHORUS"] #chorus2{
+ left:calc(77px + var(--sf-grow,0px))!important;
+}
+#instrument .section.sf-fx-unified[data-section="CHORUS"] .sf-chorus-lamp[data-chorus="2"]{
+ left:calc(94px + var(--sf-grow,0px))!important;
+}
+/* Master: one large tactile VOLUME knob with centred TONE beneath.
+   TONE is a bipolar tilt EQ, not pitch tuning. */
+#instrument .section.sf-master-lower .sf-rotary.master-volume{
+ left:calc(50% - 47px)!important;
+ top:40px!important;
+ width:94px!important;height:112px!important;
+}
+#instrument .section.sf-master-lower .master-volume .sf-knob-face{
+ width:76px!important;height:76px!important;top:24px!important;
+}
+#instrument .section.sf-master-lower .sf-rotary.master-tone{
+ left:calc(50% - 33px)!important;
+ top:151px!important;
+ width:66px!important;height:79px!important;
+}
+#instrument .section.sf-master-lower .master-tone .sf-knob-face{
+ width:49px!important;height:49px!important;top:23px!important;
+}
+#instrument .section.sf-master-lower .master-tone .sf-rotary-label{
+ font:800 11px/15px Arial,sans-serif!important;
+}
+/* The tilt centre position can be seen as the zero/neutral top tick. */
+#instrument .section.sf-master-lower .master-tone::before{
+ content:"BASS  ◀       0       ▶  TREBLE";
+ position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);
+ color:#c2b9a7;font:700 7px Arial,sans-serif;
+ white-space:nowrap;pointer-events:none;
+}

@@ -1,0 +1,247 @@
+/* SF-POLY | compact analogue arpeggiator | reference inspired
+   Clock source and performance controls follow one hardware grid.
+   Dedicated CSS, isolated to the ARPEGGIATOR panel. */
+#instrument .section[data-section="ARPEGGIATOR"] .arp-panel-label{
+ position:absolute;display:block;text-align:center;white-space:nowrap;
+ font:700 10px/14px "Arial Narrow",Arial,sans-serif;
+ color:#f0e2cd;letter-spacing:.1px;
+ text-shadow:none;
+}
+#instrument .section[data-section="ARPEGGIATOR"] .arp-clock,
+#instrument .section[data-section="ARPEGGIATOR"] .arp-on,
+#instrument .section[data-section="ARPEGGIATOR"] .arp-hold,
+#instrument .section[data-section="ARPEGGIATOR"] .arp-mode,
+#instrument .section[data-section="ARPEGGIATOR"] .arp-range{
+ padding:0!important;
+ position:absolute;
+ height:26px;
+ border-radius:3px!important;
+ background:linear-gradient(#424749,#222729 48%,#101417)!important;
+ border:1px solid #485153!important;
+ border-top-color:#929898!important;
+ color:#d5d9d4!important;
+ font:700 10px/25px Arial,sans-serif!important;
+ box-shadow:inset 0 1px #e4e6df33,0 2px 3px #000b!important;
+ text-align:center;
+}
+#instrument .section[data-section="ARPEGGIATOR"] .arp-clock.on,
+#instrument .section[data-section="ARPEGGIATOR"] .arp-on.on,
+#instrument .section[data-section="ARPEGGIATOR"] .arp-hold.on,
+#instrument .section[data-section="ARPEGGIATOR"] .arp-mode.on,
+#instrument .section[data-section="ARPEGGIATOR"] .arp-range.on{
+ background:linear-gradient(#319cde,#146293 65%,#0a344f)!important;
+ color:#f5fbff!important;
+ border-color:#4b98c4!important;
+ box-shadow:inset 0 1px #aee4ff,0 0 6px #238bcb77!important;
+}
+#instrument .section[data-section="ARPEGGIATOR"] .arp-on,
+#instrument .section[data-section="ARPEGGIATOR"] .arp-hold{
+ height:35px!important;font:800 10px/33px Arial,sans-serif!important;
+}
+#instrument .section[data-section="ARPEGGIATOR"] .arp-mode{
+ font:700 10px/25px Arial,sans-serif!important;
+}
+#instrument .section[data-section="ARPEGGIATOR"] #arpPendulum{
+ font-size:9px!important;
+}
+#instrument .section[data-section="ARPEGGIATOR"] .arp-range{
+ font:800 12px/25px Arial,sans-serif!important;
+}
+#instrument .section[data-section="ARPEGGIATOR"] .arp-clock-status{
+ position:absolute;
+ box-sizing:border-box;
+ display:flex;align-items:center;justify-content:center;
+ height:32px;
+ color:#8dcffa;
+ background:linear-gradient(#0b1014,#03080b);
+ border:1px solid #42535d;border-radius:4px;
+ box-shadow:inset 0 2px 4px #000;
+ font:800 10px Arial,sans-serif;
+ text-align:center;
+}
+#instrument .section[data-section="ARPEGGIATOR"] .arp-clock-note{
+ position:absolute;
+ color:#afb8b9;font:700 9px Arial,sans-serif;
+ text-align:center;letter-spacing:.5px;
+}
+#instrument .section[data-section="ARPEGGIATOR"] .fader.arp-tempo{
+ top:66px!important;height:129px!important;
+}
+#instrument .section[data-section="ARPEGGIATOR"] .fader.arp-tempo .scale{
+ top:14px!important;
+ bottom:0!important;
+ width:28px!important;
+ opacity:.8!important;
+ background:repeating-linear-gradient(to top,transparent 0 13px,#d1cdc4 13px 14px,transparent 14px 16px)!important;
+}
+#instrument .section[data-section="ARPEGGIATOR"] .fader.arp-tempo .slot{
+ top:12px!important;bottom:0!important;width:9px!important;
+ background:#020506!important;
+}
+#instrument .section[data-section="ARPEGGIATOR"] .fader.arp-tempo .cap{
+ width:33px!important;height:16px!important;
+ background:linear-gradient(#343b3e,#10171b 31%,#75c6f6 44%,#4fa2d5 54%,#12191e 62%,#252a2d)!important;
+ box-shadow:0 2px 4px #000a,inset 0 1px #9ca8a855!important;
+}
+#instrument .section[data-section="ARPEGGIATOR"] .arp-tempo-display{
+ position:absolute;display:block;
+ color:#c9e6f4;
+ font:800 11px/20px "Arial Narrow",Arial,sans-serif;
+ text-align:center;
+ white-space:nowrap;
+}
+#instrument .section[data-section="ARPEGGIATOR"] .arp-tempo:has(input:disabled){
+ opacity:.55;
+}
+#instrument .section[data-section="ARPEGGIATOR"] .arp-tempo:has(input:disabled) input{
+ cursor:not-allowed!important;
+}
+/* Horizontal ARP sliders from previous builds are deliberately unused here. */
+
+/* Hardware ARP v2: all controls remain inside the original panel. */
+#instrument .section.arp-redesign{overflow:hidden!important}
+#instrument .section.arp-redesign .arp-panel-label{font-size:9px!important;letter-spacing:.3px!important}
+#instrument .section.arp-redesign .arp-on,
+#instrument .section.arp-redesign .arp-hold,
+#instrument .section.arp-redesign .arp-clock,
+#instrument .section.arp-redesign .arp-mode,
+#instrument .section.arp-redesign .arp-range,
+#instrument .section.arp-redesign .arp-division{
+ height:24px!important;font:700 9px/22px Arial,sans-serif!important;padding:0!important;
+}
+#instrument .section.arp-redesign .arp-on,
+#instrument .section.arp-redesign .arp-hold{height:27px!important;line-height:25px!important}
+#instrument .section.arp-redesign .arp-division{
+ position:absolute!important;
+ background:linear-gradient(#424749,#222729 48%,#101417)!important;
+ border:1px solid #485153!important;border-radius:3px!important;
+ color:#d5d9d4!important;box-shadow:0 2px 3px #000b!important;
+}
+#instrument .section.arp-redesign .arp-division.on{
+ background:linear-gradient(#319cde,#146293 65%,#0a344f)!important;
+ color:#f5fbff!important;border-color:#4b98c4!important;
+}
+#instrument .section.arp-redesign .arp-clock-status{height:26px!important;font-size:10px!important}
+#instrument .section.arp-redesign .sf-rotary.arp-pot{
+ top:166px!important;width:48px!important;height:64px!important;
+}
+#instrument .section.arp-redesign .arp-pot .sf-rotary-label{
+ font:700 9px/12px Arial,sans-serif!important;top:0!important;left:-4px!important;right:-4px!important;
+}
+#instrument .section.arp-redesign .arp-pot .sf-knob-face{
+ width:35px!important;height:35px!important;top:18px!important;
+}
+#instrument .section.arp-redesign .arp-pot .sf-knob-ticks{
+ top:-8px!important;left:-8px!important;
+ width:calc(100% + 16px)!important;height:calc(100% + 16px)!important;
+}
+#instrument .section.arp-redesign .arp-tempo-display{
+ top:216px!important;left:8px!important;width:57px!important;
+ font-size:9px!important;line-height:13px!important;
+}
+#instrument .section.arp-redesign .arp-pot-arpRate:has(input:disabled){opacity:.55!important}
+
+/* Two compact division rows end above the five knob captions. */
+#instrument .section.arp-redesign .arp-division{
+ height:20px!important;
+ line-height:18px!important;
+}
+/* Treat the active SYNC state exactly like other illuminated hardware keys. */
+#instrument .section.arp-redesign .arp-clock.on{
+ background:linear-gradient(#319cde,#146293 65%,#0a344f)!important;
+ color:#f5fbff!important;
+}
+
+/* Revision: integrated BPM / SYNC / note-motion monitor. */
+#instrument .section.arp-monitor-revision .arp-monitor{
+ position:absolute;box-sizing:border-box;left:112px;top:42px;width:194px;height:66px;
+ border:2px solid #495a62;border-radius:4px;
+ background:linear-gradient(180deg,#07141c 0%,#03090d 100%);
+ box-shadow:inset 0 2px 6px #000b,0 1px 1px #8aa6ac44;
+ overflow:hidden;color:#94d7f9;font-family:"Arial Narrow",Arial,sans-serif;
+}
+#instrument .section.arp-monitor-revision .arp-monitor-top{
+ display:flex;align-items:center;justify-content:space-between;
+ height:23px;padding:2px 7px 0;
+}
+#instrument .section.arp-monitor-revision .arp-monitor-bpm{
+ color:#a0dbfa;font:bold 16px/19px "Arial Narrow",Arial,sans-serif;
+ letter-spacing:1px;
+}
+#instrument .section.arp-monitor-revision .arp-monitor-clock{
+ color:#91d6ad;font:bold 10px/17px Arial,sans-serif;letter-spacing:.5px;
+}
+#instrument .section.arp-monitor-revision .arp-monitor-clock.waiting{color:#d9af72}
+#instrument .section.arp-monitor-revision .arp-monitor-mode{
+ position:absolute;left:9px;bottom:2px;color:#6b95a9;
+ font:bold 8px/9px Arial,sans-serif;letter-spacing:.5px;
+}
+#instrument .section.arp-monitor-revision .arp-pattern-viz{
+ position:absolute;left:10px;right:9px;top:27px;width:174px;height:28px;overflow:visible;
+}
+#instrument .section.arp-monitor-revision .arp-pattern-guide{
+ fill:none;stroke:#466b80;stroke-width:1.4;stroke-dasharray:3 4;opacity:.65;
+}
+#instrument .section.arp-monitor-revision .arp-pattern-trace{
+ fill:none;stroke:#86d3ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+}
+#instrument .section.arp-monitor-revision .arp-pattern-spot{
+ fill:#c4edff;stroke:#4aa2ce;stroke-width:1;filter:drop-shadow(0 0 3px #68cfff);
+}
+#instrument .section.arp-monitor-revision .arp-pot.sf-rotary{
+ top:171px!important;
+}
+#instrument .section.arp-monitor-revision .arp-panel-label{
+ font-size:9px!important;letter-spacing:.2px!important;
+}
+#instrument .section.arp-monitor-revision .arp-mode,
+#instrument .section.arp-monitor-revision .arp-range,
+#instrument .section.arp-monitor-revision .arp-division{
+ height:22px!important;line-height:20px!important;
+}
+#instrument .section.arp-monitor-revision .arp-range,
+#instrument .section.arp-monitor-revision .arp-division{
+ font-size:9px!important;
+}
+
+/* Hardware-style stepped arp direction display: no line plot or note names.
+   Twelve luminous vertical segments track actual note heights & playhead. */
+#instrument .section.arp-monitor-revision .arp-step-strip{
+ position:absolute;
+ left:8px;right:8px;top:27px;height:29px;
+ display:flex;gap:3px;align-items:flex-end;
+ padding:2px 3px 3px;box-sizing:border-box;
+ border:1px solid #28434a;border-radius:4px;
+ background:linear-gradient(180deg,#091b20 0%,#061115 100%);
+ box-shadow:inset 0 1px 5px #000b;
+}
+#instrument .section.arp-monitor-revision .arp-step-slot{
+ position:relative;flex:1 1 0;min-width:0;height:100%;
+ display:flex;align-items:flex-end;justify-content:center;
+ border-bottom:1px solid #1e5152;
+}
+#instrument .section.arp-monitor-revision .arp-step-bar{
+ display:block;width:100%;min-height:5px;
+ background:linear-gradient(180deg,#256d6e,#123d43);
+ border:1px solid #205b5c;border-radius:1px 1px 0 0;
+ box-sizing:border-box;
+ box-shadow:inset 0 1px #8cd8c522;
+}
+#instrument .section.arp-monitor-revision .arp-step-played .arp-step-bar{
+ background:linear-gradient(180deg,#4caaa7,#247d82);
+ border-color:#4a9b9b;
+ box-shadow:0 0 3px #4cd8c855,inset 0 1px #c5f8df66;
+}
+#instrument .section.arp-monitor-revision .arp-step-current .arp-step-bar{
+ background:linear-gradient(180deg,#a4f6df,#48dfcd 60%,#268c92);
+ border-color:#98efe1;
+ box-shadow:0 0 6px #72e9d8,0 0 2px #c7ffee;
+}
+
+/* Individual light blocks rise and fall, rather than growing as bar meters. */
+#instrument .section.arp-monitor-revision .arp-step-slot .arp-step-bar{
+ position:absolute!important;left:0;right:0;
+ height:6px!important;min-height:6px!important;
+ transition:bottom 80ms ease-out,background 80ms ease-out;
+ border-radius:1px!important;
+}

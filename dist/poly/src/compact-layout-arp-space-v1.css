@@ -1,0 +1,193 @@
+/* SF-POLY — 1 Dec 2026 layout trial.
+   No sound parameters, DSP, envelope geometry, or rhythmic timing changes.
+   Responsive width is supplied by --sf-grow after the baseline redistribution. */
+
+/* TOP: DCO separators are hairline screen printing, not panel borders. */
+#instrument .section[data-section="DCO"]::before,
+#instrument .section[data-section="DCO"]::after{
+ content:"";position:absolute;z-index:2;pointer-events:none;
+ top:39px;height:176px;width:1px;
+ background:linear-gradient(to bottom,transparent,#777974 8%,#aeb1a6 46%,#666b6b 92%,transparent);
+ opacity:.52;
+}
+#instrument .section[data-section="DCO"]::before{left:120px}
+#instrument .section[data-section="DCO"]::after{left:241px}
+#instrument .section[data-section="DCO"] .osc-wave-stack[data-osc="1"]{left:79px!important}
+#instrument .section[data-section="DCO"] .osc-wave-stack[data-osc="2"]{left:191px!important}
+#instrument .section[data-section="DCO"] .sf-osc-label[data-osc="2"]{left:126px!important}
+#instrument .section[data-section="DCO"] .sf-osc-label[data-osc="1"]{left:8px!important}
+#instrument .section[data-section="DCO"] .sf-octave-control:nth-of-type(1){left:8px!important}
+#instrument .section[data-section="DCO"] .fader[data-param="subOct"]{left:249px!important}
+#instrument .section[data-section="DCO"] .fader[data-param="pw"]{left:296px!important}
+/* Filter model column is pulled inward; no model buttons are removed. */
+#instrument .section[data-section="FILTER"] .filter-button-board{
+ left:183px!important;width:94px!important;right:9px!important;
+}
+/* LFO: right fader tracks the bay's added responsive width.
+   The display runs directly beneath the waveform bank, with a deeper glass face. */
+#instrument .section[data-section="LFO"] .fader[data-param="lfoDelay"]{
+ left:calc(238px + var(--sf-grow,0px))!important;
+}
+#instrument .section[data-section="LFO"] #lfo-0{
+ left:calc(93px + var(--sf-grow-half,0px))!important;
+}
+#instrument .section[data-section="LFO"] #lfo-1{
+ left:calc(128px + var(--sf-grow-half,0px))!important;
+}
+#instrument .section[data-section="LFO"] #lfo-2{
+ left:calc(163px + var(--sf-grow-half,0px))!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-display{
+ left:57px!important;
+ top:80px!important;
+ width:calc(168px + var(--sf-grow,0px))!important;
+ height:145px!important;
+ padding:6px 7px!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-list{
+ gap:1px!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-line{
+ height:12px!important;min-height:12px!important;
+ font-size:8px!important;line-height:12px!important;
+}
+
+/* SECOND ROW: the rediscovered width is assigned to the ARP,
+   rather than increasing knob size or changing the envelope panels. */
+#instrument .section.arp-monitor-revision .arp-monitor{
+ left:112px!important;
+ width:calc(273px + var(--sf-grow,0px))!important;
+}
+#instrument .section.arp-redesign .arp-label-oct{
+ left:218px!important;width:66px!important;
+}
+#instrument .section.arp-redesign .arp-label-div{
+ left:315px!important;width:68px!important;
+}
+#instrument .section.arp-redesign #range1,
+#instrument .section.arp-redesign #range3{left:218px!important}
+#instrument .section.arp-redesign #range2,
+#instrument .section.arp-redesign #range4{left:251px!important}
+#instrument .section.arp-redesign #arpDiv4,
+#instrument .section.arp-redesign #arpDiv16{left:317px!important}
+#instrument .section.arp-redesign #arpDiv8,
+#instrument .section.arp-redesign #arpDiv32{left:350px!important}
+/* Spread five ARP knobs horizontally over the new 397px base. Extra
+   responsive width distributes across the row without enlarging knobs. */
+#instrument .section.arp-redesign .arp-pot-arpRate{left:11px!important}
+#instrument .section.arp-redesign .arp-pot-arpGate{left:calc(91px + var(--sf-grow-quarter,0px))!important}
+#instrument .section.arp-redesign .arp-pot-arpSwing{left:calc(171px + var(--sf-grow-half,0px))!important}
+#instrument .section.arp-redesign .arp-pot-arpChance{left:calc(251px + var(--sf-grow-threequarter,0px))!important}
+#instrument .section.arp-redesign .arp-pot-arpEvolve{left:calc(331px + var(--sf-grow,0px))!important}
+
+/* AUTOMATION: equal left/right bezels on a deeper, narrower CRT;
+   the 8 track names are narrower and the timeline cells gain vertical pitch. */
+#instrument .section[data-section="AUTOMATION"] .sf-auto-mini{
+ left:8px!important;top:44px!important;
+ width:calc(157px + var(--sf-grow-half,0px))!important;height:150px!important;
+ padding:2px 3px 4px!important;
+ box-sizing:border-box!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-mini-head{
+ height:12px!important;line-height:12px!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-mini-row{
+ height:15px!important;min-height:15px!important;
+ display:flex!important;align-items:center!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-mini-name{
+ flex:0 0 34px!important;width:34px!important;
+ font:700 6px/13px "Arial Narrow",Arial,sans-serif!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-mini-track{
+ height:9px!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-mini-line{
+ height:5px!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-mini-playhead{
+ height:9px!important;
+}
+/* Right column, stacked speed and morph, labels above the faces. */
+#instrument .section[data-section="AUTOMATION"] .sf-rotary.sf-auto-speed-pot{
+ left:calc(184px + var(--sf-grow-half,0px))!important;
+ top:72px!important;width:46px!important;height:60px!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-rotary.sf-auto-morph-pot{
+ left:calc(184px + var(--sf-grow-half,0px))!important;
+ top:145px!important;width:44px!important;height:60px!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-auto-speed-pot .sf-rotary-label,
+#instrument .section[data-section="AUTOMATION"] .sf-auto-morph-pot .sf-rotary-label{
+ position:absolute!important;
+ left:-2px!important;right:-2px!important;
+ top:0!important;width:auto!important;
+ font:700 9px/14px Arial,sans-serif!important;
+ text-align:center!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-auto-morph-label::after{
+ content:none!important;display:none!important;
+}
+#instrument .section[data-section="AUTOMATION"] .sf-auto-speed-pot .sf-knob-face,
+#instrument .section[data-section="AUTOMATION"] .sf-auto-morph-pot .sf-knob-face{
+ top:20px!important;width:37px!important;height:37px!important;
+}
+#instrument .section[data-section="AUTOMATION"] .hardware.transport,
+#instrument .section[data-section="AUTOMATION"] .hardware.transport.on{
+ top:207px!important;
+}
+
+/* VOICES: real recessed red LEDs with surrounding dark mounting ring.
+   Match all five horizontal faders to precisely the same 128px rail length. */
+#instrument .section.sf-combined-voices.track6-analog .voice-light{
+ position:relative!important;
+ display:block!important;
+ width:11px!important;height:11px!important;
+ box-sizing:border-box!important;
+ border-radius:50%!important;
+ background:radial-gradient(circle at 38% 36%,#2c0808 0%,#160404 62%,#060707 85%)!important;
+ border:1.6px solid #050608!important;
+ outline:1px solid #73716a!important;
+ box-shadow:inset 0 2px 3px #000d,0 1px 1px #cec3a23a!important;
+}
+#instrument .section.sf-combined-voices.track6-analog .voice-light.lit{
+ background:radial-gradient(circle at 34% 26%,#fff5dc 0%,#ffb18d 18%,#ff2920 48%,#880500 83%)!important;
+ border-color:#4b0705!important;
+ box-shadow:inset 0 1px 2px #ffd9c6,0 0 5px #fe3024ba,0 0 9px #d20c063f!important;
+}
+#instrument .section.sf-combined-voices .sf-combined-voice-box{
+ left:8px!important;top:72px!important;width:141px!important;
+}
+#instrument .section.sf-combined-voices .track6-controls{
+ left:1px!important;right:12px!important;
+}
+#instrument .section.sf-combined-voices .sf-combined-circuit-box{
+ left:calc(153px + var(--sf-grow-half,0px))!important;
+ top:72px!important;width:163px!important;
+}
+#instrument .section.sf-combined-voices .sf-circuit-slide-wrap,
+#instrument .section.sf-combined-voices .sf-circuit-slide-wrap .analog-rail{
+ width:128px!important;
+}
+#instrument .section.sf-combined-voices .sf-circuit-lane .engine-toggle{
+ left:132px!important;
+}
+#instrument .section.sf-combined-voices .track6-modes{
+ top:126px!important;
+}
+#instrument .section.sf-combined-voices #characterToggle{
+ top:126px!important;
+}
+
+/* MASTER remains visually the same, just a 128px bay matching FX widths.
+   Volume/TONE stay central at all responsive widths. */
+
+/* Knob marker length — width remains exactly the same.
+   The shorter index suits small 29-39px caps in ARP/AUTO and lower FX. */
+#instrument .section[data-section="ARPEGGIATOR"] .sf-knob-marker::before,
+#instrument .section[data-section="AUTOMATION"] .sf-knob-marker::before{
+ height:7px!important;top:4px!important;
+}
+#instrument .section.sf-fx-unified .sf-fx-top-knob .sf-knob-marker::before{
+ height:9px!important;top:4px!important;
+}

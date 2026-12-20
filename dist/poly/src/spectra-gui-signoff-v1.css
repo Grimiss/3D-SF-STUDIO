@@ -1,0 +1,195 @@
+/* SPECTRA-12 · GUI sign-off refinement — 1 December 2026.
+   Existing 118 approved coordinates remain locked. */
+
+/* Smooth futuristic numerals, without the blocky pixel look. The same
+   glass, beveled corners and blue glow are shared by all five readouts. */
+#instrument{--sf-screen-font:"Oxanium","Trebuchet MS",Arial,sans-serif}
+#instrument .section .sf-lfo-display,
+#instrument .section .arp-monitor,
+#instrument .section .sf-auto-mini,
+#instrument #brand .preset-launch,
+#instrument .wheel-panel .octave-value{
+ font-family:var(--sf-screen-font)!important;
+}
+#instrument #brand .preset-launch,
+#instrument .wheel-panel .octave-value{
+ box-sizing:border-box!important;
+ border:5px solid #576267!important;
+ border-top-color:#26333b!important;
+ border-left-color:#36444a!important;
+ border-right-color:#87938e!important;
+ border-bottom-color:#90958c!important;
+ border-radius:5px!important;
+ background:linear-gradient(170deg,#021019 0%,#041b29 52%,#010b12 100%)!important;
+ box-shadow:inset 2px 3px 8px #000e,inset 0 0 20px #061926,
+  0 1px 0 #b5c3c077,0 2px 4px #000a!important;
+ color:#8dd9fa!important;
+ font-family:var(--sf-screen-font)!important;
+ font-weight:500!important;
+ text-shadow:0 0 5px #55b4ea80!important;
+ overflow:hidden!important;
+}
+#instrument #brand .preset-launch{
+ font-size:17px!important;
+ letter-spacing:.35px!important;
+}
+#instrument #brand .preset-launch::before{display:none!important;content:none!important}
+#instrument .wheel-panel .octave-value{
+ font-size:24px!important;line-height:27px!important;
+}
+/* Identical silky blue screen fonts across LFO, arp, automation and preset */
+#instrument .section[data-section="LFO"] .sf-lfo-screen-head,
+#instrument .section[data-section="LFO"] .sf-lfo-screen-name,
+#instrument .section[data-section="LFO"] .sf-lfo-screen-pct,
+#instrument .section[data-section="LFO"] .sf-lfo-screen-inv,
+#instrument .section[data-section="LFO"] .sf-lfo-wave-readout,
+#instrument .section[data-section="AUTOMATION"] .sf-mini-name,
+#instrument .section[data-section="AUTOMATION"] .sf-mini-head,
+#instrument .section[data-section="AUTOMATION"] .sf-mini-status,
+#instrument .section.arp-monitor-revision .arp-monitor-bpm,
+#instrument .section.arp-monitor-revision .arp-monitor-clock,
+#instrument .section.arp-monitor-revision .arp-monitor-mode{
+ font-family:var(--sf-screen-font)!important;
+ font-weight:500!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-line.inactive{
+ opacity:.62!important;
+}
+#instrument .section[data-section="LFO"] .sf-lfo-screen-line{
+ height:12px!important;min-height:12px!important;
+}
+/* 12-step real-arpeggio display leaves legible status at its bottom. */
+#instrument .section.arp-monitor-revision .arp-step-strip{
+ top:24px!important;height:21px!important;
+}
+#instrument .section.arp-monitor-revision .arp-step-bar{
+ max-height:15px!important;
+}
+#instrument .section.arp-monitor-revision .arp-monitor-mode{
+ position:absolute!important;bottom:2px!important;left:8px!important;
+ height:12px!important;line-height:12px!important;
+ color:#8dd9fa!important;z-index:5!important;
+}
+/* Same type-size and weight for *all* metal section nameplates. */
+#instrument #panel>.section>h2{
+ font:800 13px/18px "Orbitron",Arial,sans-serif!important;
+ letter-spacing:.6px!important;
+ text-align:center!important;
+}
+/* Six matching blue/cyan-on-cream rocker buttons, all based on DELAY ON. */
+#instrument .section[data-section="ARPEGGIATOR"] #arpOn,
+#instrument .section[data-section="DELAY"] #fx-delayOn,
+#instrument .section[data-section="REVERB"] #fx-reverbOn,
+#instrument .section[data-section="CHORUS"] #chorus0,
+#instrument .section[data-section="PHASE"] #fx-phaseOn{
+ box-sizing:border-box!important;
+ padding:0!important;
+ font:800 10px/22px Arial,sans-serif!important;
+ letter-spacing:.2px!important;
+ height:24px!important;
+ border-radius:4px!important;
+ border:1px solid #050708!important;
+ border-top:1px solid #808582!important;
+ background:linear-gradient(#4e5050 0%,#303438 21%,#15191c 60%,#0a0c0e 100%)!important;
+ color:#f4e8d7!important;
+ box-shadow:inset 0 1px #a4a8a43d,0 3px 3px #000c!important;
+ text-shadow:0 1px #000!important;
+}
+#instrument .section[data-section="ARPEGGIATOR"] #arpOn.on,
+#instrument .section[data-section="DELAY"] #fx-delayOn.on,
+#instrument .section[data-section="REVERB"] #fx-reverbOn.on,
+#instrument .section[data-section="CHORUS"] #chorus0.on,
+#instrument .section[data-section="PHASE"] #fx-phaseOn.on{
+ background:linear-gradient(#309dec,#1175c9 55%,#064778)!important;
+ color:#f7f6ec!important;
+ box-shadow:inset 0 1px #a3e4ff,0 0 8px #168bec77,0 3px 3px #000d!important;
+ border-color:#37678b!important;
+}
+/* Chorus pilot LEDs sit precisely above the physically relocated mode keys. */
+#instrument .section[data-section="CHORUS"] .sf-chorus-lamp{
+ top:148px!important;
+}
+#instrument .section[data-section="CHORUS"] .sf-chorus-lamp[data-chorus="1"]{left:33.5px!important}
+#instrument .section[data-section="CHORUS"] .sf-chorus-lamp[data-chorus="2"]{left:99.5px!important}
+/* VOICES physical pilot lamps match the chorus LEDs; no cloudy glass cap.
+   Preserve existing per-voice lit state and true voice activity. */
+#instrument .section.sf-combined-voices .voice-light{
+ opacity:1!important;filter:none!important;outline:none!important;
+ width:10px!important;height:10px!important;border-radius:50%!important;
+ background:radial-gradient(circle at 35% 28%,#4b2522 0%,#2b0d0b 38%,#080909 85%)!important;
+ border:1px solid #6b2925!important;
+ box-shadow:inset 0 1px 2px #000d,0 0 0 1px #444b4c!important;
+}
+#instrument .section.sf-combined-voices .voice-light.lit{
+ background:radial-gradient(circle at 34% 25%,#ffe8c8,#ff7c54 32%,#ed3025 63%,#650800 98%)!important;
+ border-color:#9c3d30!important;
+ box-shadow:inset 0 1px 1px #fff3,0 0 7px #f3352e8c,0 0 0 1px #444b4c!important;
+}
+/* Both sets of LEDs use precisely the same recessed 10mm lens construction. */
+#instrument .section[data-section="CHORUS"] .sf-chorus-lamp,
+#instrument .section.sf-combined-voices .voice-light{
+ width:10px!important;height:10px!important;
+ box-sizing:border-box!important;opacity:1!important;filter:none!important;
+ border-radius:50%!important;outline:none!important;
+ background:radial-gradient(circle at 35% 28%,#4b2522 0%,#2b0d0b 38%,#080909 85%)!important;
+ border:1px solid #6b2925!important;
+ box-shadow:inset 0 1px 2px #000d,0 0 0 1px #444b4c!important;
+}
+#instrument .section[data-section="CHORUS"] .sf-chorus-lamp.lit,
+#instrument .section.sf-combined-voices .voice-light.lit{
+ background:radial-gradient(circle at 34% 25%,#ffe8c8,#ff7c54 32%,#ed3025 63%,#650800 98%)!important;
+ border-color:#9c3d30!important;
+ box-shadow:inset 0 1px 1px #fff3,0 0 7px #f3352e8c,0 0 0 1px #444b4c!important;
+}
+
+/* Only the OSC fine TUNE and four upper FX MIX knob index lines are shortened. */
+#instrument .section[data-section="DCO"] .sf-osc-knob .sf-knob-marker::before{
+ height:6px!important;top:3px!important;
+}
+#instrument .section.sf-fx-unified .sf-fx-mix-knob .sf-knob-marker::before{
+ height:6px!important;top:4px!important;
+}
+/* Existing lower FX control knobs, master volume and master tone unchanged. */
+/* Compact arpeggiator grouping; the final approved panel boundary is retained. */
+#instrument .section.arp-redesign .arp-label-oct{left:176px!important;width:62px!important}
+#instrument .section.arp-redesign .arp-label-div{left:254px!important;width:62px!important}
+#instrument .section.arp-redesign .arp-label-time{left:327px!important;width:60px!important}
+#instrument .section.arp-redesign #range1,
+#instrument .section.arp-redesign #range3{left:177px!important}
+#instrument .section.arp-redesign #range2,
+#instrument .section.arp-redesign #range4{left:208px!important}
+#instrument .section.arp-redesign #arpDiv4,
+#instrument .section.arp-redesign #arpDiv16{left:255px!important}
+#instrument .section.arp-redesign #arpDiv8,
+#instrument .section.arp-redesign #arpDiv32{left:286px!important}
+#instrument .section.arp-redesign #arpDot,
+#instrument .section.arp-redesign #arpTrip{
+ left:333px!important;width:45px!important;height:22px!important;
+ font:700 9px/20px Arial,sans-serif!important;
+}
+#instrument .section.arp-redesign #arpDot{top:123px!important}
+#instrument .section.arp-redesign #arpTrip{top:148px!important}
+#instrument .section.arp-redesign .arp-timing.on{
+ background:linear-gradient(#309dec,#1175c9 55%,#064778)!important;
+ color:#fff9ed!important;
+}
+/* No text selection handles or copy/drag ghosting on the hardware fascia. */
+#instrument,#instrument *{
+ -webkit-user-select:none!important;user-select:none!important;
+ -webkit-touch-callout:none!important;
+}
+#instrument input,#instrument textarea,#instrument select,
+#instrument [contenteditable="true"]{
+ -webkit-user-select:text!important;user-select:text!important;
+ -webkit-touch-callout:default!important;
+}
+#instrument button:focus,#instrument button:focus-visible,
+#instrument .fader:focus-within .slot,
+#instrument .horizontal:focus-within::before,
+#instrument .wheel:focus-within{
+ outline:0!important;outline-offset:0!important;
+}
+#instrument button:focus-visible{
+ box-shadow:inset 0 1px #a4a8a43d,0 0 0 1px #429fd9!important;
+}
+/* Inner screen interaction remains unchanged, despite hardware text selection being off. */

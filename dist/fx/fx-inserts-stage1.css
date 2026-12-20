@@ -1,0 +1,904 @@
+/* Stage 1 inserts deliberately reuse FX-UI-01 graphite hardware language. */
+.sfInsertLaunch{min-width:36px;padding:4px 5px;border:1px solid #7b7b76;border-radius:4px;color:#e3ded1;background:linear-gradient(#363838,#121716);font:700 11px sans-serif;cursor:pointer}
+.sfInsertLaunch.sfi-active{border-color:#dda64b;color:#ffe4a2;box-shadow:0 0 8px #bd782b80}
+.sfi-rack{width:min(1080px,95vw);max-height:90vh;overflow:auto;border:2px solid #84877e;border-radius:12px;padding:14px;color:#e5e8df;background:linear-gradient(155deg,#323536,#111515 64%);box-shadow:0 12px 80px #000b;font-family:'Open Sans',Arial,sans-serif}
+.sfi-rack::backdrop{background:#020704bb}
+.sfi-top{display:flex;justify-content:space-between;align-items:center;border:1px solid #575b57;border-radius:6px;padding:8px 14px;margin-bottom:12px;background:#151918}
+.sfi-top h2{font-size:19px;margin:0 0 6px;color:#e3e6e3;letter-spacing:1px}
+.sfi-top small,.sfi-rack footer{color:#b4bbb2;font-size:11px;letter-spacing:.5px}
+.sfi-rack button,.sfi-rack select{color:#f2eee0;background:linear-gradient(#393c3b,#1b1e1f);border:1px solid #686d66;border-radius:4px;padding:5px 7px;cursor:pointer}
+.sfi-rack button:focus-visible,.sfi-rack select:focus-visible{outline:2px solid #e0b25b}
+#sfi-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sfi-slot{border:1px solid #666c69;border-radius:9px;padding:9px;min-width:0;background:linear-gradient(#2a302e,#101615)}
+.sfi-slot header{display:flex;justify-content:space-between;gap:5px;align-items:center;margin-bottom:9px}.sfi-slot header b{color:#f3bf64}.sfi-slot header strong{font-size:12px}
+.sfi-order{display:flex;gap:3px}.sfi-order button{font-size:10px;padding:2px 5px}
+.sfi-choice{display:grid;grid-template-columns:1fr 1fr auto;gap:5px;align-items:end}.sfi-choice label{font-size:9px;color:#c1c9bd;min-width:0}.sfi-choice select{display:block;width:100%;font-size:11px}
+.sfi-bypass{height:30px;font-weight:bold;color:#f6d395!important}.sfi-empty{min-height:180px;display:flex;align-items:center;justify-content:center;color:#9db2a3;font-size:11px;text-align:center}
+.sfi-evolution{border:1px solid #596a5a;border-radius:6px;margin:10px 0;padding:5px;background:#0b1310}.sfi-scope{border:2px solid #394d3c;border-radius:5px;overflow:hidden}.sfi-scope canvas{display:block;width:100%;height:95px;touch-action:none;cursor:grab}
+.sfi-actions{display:flex;gap:5px;align-items:center;justify-content:space-between;padding-top:6px}.sfi-actions button{flex:1;color:#e5bd6f}.sfi-mode{font-size:10px;color:#7bdca1}
+.sfi-control{display:grid;grid-template-columns:75px 1fr 35px;gap:5px;align-items:center;margin:8px 0;font-size:10px}.sfi-control input{width:100%;accent-color:#b7b9b2}.sfi-control output{text-align:right}
+.sfi-params{margin:8px 0}.sfi-rack footer{border-top:1px solid #414841;padding-top:8px;margin-top:12px;text-align:center}
+@media(max-width:850px){#sfi-slots{grid-template-columns:1fr}.sfi-rack{max-height:90vh}.sfi-empty{min-height:50px}}
+/* Universal rack, graphite hardware; non-modal so the main surface stays live. */
+.sfi-rack[hidden]{display:none!important}.sfi-rack{position:fixed;left:clamp(4px,8vw,180px);top:32px;z-index:12000;width:min(1240px,97vw);max-height:calc(100vh - 45px);overflow:auto;background:repeating-linear-gradient(45deg,#ffffff02 0 1px,transparent 1px 4px),linear-gradient(#343434,#222);box-shadow:0 12px 50px #000b;padding:10px;border:2px solid #5b5b5b;color:#d8d8d2;font-family:Pass06Technical,'Open Sans',Arial,sans-serif}.sfi-single{width:min(330px,94vw)}.sfi-single #sfi-slots{grid-template-columns:1fr}.sfi-top{cursor:move;touch-action:none;background:#222;border-color:#444;padding:4px 9px;position:sticky;top:0;z-index:2}.sfi-top h2{font-size:15px;letter-spacing:.4px;color:var(--sfi-track,#eee);margin:0}.sfi-top button{font-size:19px;line-height:1;padding:2px 8px}.sfi-slot{background:repeating-linear-gradient(45deg,#ffffff02 0 1px,transparent 1px 4px),#2c2c2c;border-color:#4f4f4f;padding:8px}.sfi-slot-head{display:flex;justify-content:space-between;align-items:center}.sfi-slot-head b{font-size:13px}.sfi-slot-head button.active,.sfi-actions button.active{color:#b8ffbf!important;border-color:#6ab977!important}.sfi-field{display:flex;align-items:center;gap:5px;font-size:10px;margin:5px 0}.sfi-field span{min-width:75px}.sfi-field select{width:100%;min-width:0;flex:1;background:#181818;font-size:11px;padding:3px}.sfi-evolution{background:#252525;border:1px solid #747474;padding:6px;margin:8px 0}.sfi-scope{position:relative;width:min(100%,234px);aspect-ratio:1;margin:0 auto;border:5px solid #111;border-radius:8px;box-shadow:inset 0 0 10px #000,0 1px 0 #666;background:repeating-linear-gradient(0deg,transparent 0 20px,#b4404b33 20px 21px),repeating-linear-gradient(90deg,transparent 0 20px,#b4404b33 20px 21px),radial-gradient(ellipse,#39111b,#1b080c);overflow:hidden;touch-action:none;cursor:grab}.sfi-reel{position:absolute;width:32px;height:32px;transform:translate(-50%,-50%);object-fit:contain;pointer-events:none;filter:none}.sfi-reel[hidden]{display:none}.sfi-xy{border-top:1px solid #535353;padding-top:4px}.sfi-actions{display:flex;gap:4px;padding-top:5px}.sfi-actions button,.sfAuxUniversal button{font-size:9px;white-space:nowrap;padding:3px 4px;color:#ddd}.sfi-control{grid-template-columns:65px minmax(0,1fr) 44px;margin:7px 0}.sfi-control input,.sfGlobalSoften input{appearance:none;height:6px;background:#131313;border:1px solid #555;border-radius:3px;min-width:0}.sfi-control input::-webkit-slider-thumb,.sfGlobalSoften input::-webkit-slider-thumb{appearance:none;width:10px;height:17px;border:1px solid #151515;border-radius:2px;background:linear-gradient(90deg,#777,#d7d7d7 45%,#999);box-shadow:0 1px 2px #000}.sfi-params{min-height:98px}.sfi-no-dsp{color:#e5b67c;display:block;margin:8px 0}.sfi-empty{min-height:80px;color:#999}.sfi-wet{font-size:10px;text-align:right;padding:5px}.sfi-rack #sfi-order{display:flex;gap:6px;align-items:center;border-top:1px solid #555;padding-top:8px;font-size:11px}.sfi-rack #sfi-order[hidden]{display:none}.sfi-order-block{flex:1;min-width:0;display:flex;align-items:center;gap:3px;border:1px solid #555;background:#191919;border-radius:3px;padding:3px;cursor:grab}.sfi-order-block span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sfi-order-block button{padding:2px 4px}.sfi-order-block button:disabled{opacity:.25}.sfInsertSlot{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Existing panel bounds retained. Hide obsolete views, not their compatibility DOM. */
+#app #droneMachine.machine .sfUniversalAux{position:relative!important;overflow:hidden!important}.sfUniversalAux>.scopeHead,.sfUniversalAux>.scopeBody,.sfUniversalAux>.deloExpandedBody,.sfUniversalAux>.scope-icon-inf,.sfUniversalAux>.scope-icon-speed{visibility:hidden!important;pointer-events:none!important}.sfUniversalAux .sfAuxUniversal{position:absolute;inset:5px;display:grid;grid-template-rows:25px minmax(0,1fr) 20px 20px;gap:3px;z-index:20;align-items:center}.sfAuxHead{display:flex;align-items:center;gap:3px;font-size:10px}.sfAuxHead b{white-space:nowrap}.sfAuxHead select{min-width:0;flex:1;font-size:10px;color:#ddd;background:#161616;border:1px solid #555;padding:3px}.sfAuxUniversal .sfi-scope{width:auto;height:100%;max-width:100%;max-height:100%;aspect-ratio:1;justify-self:center;margin:0}.sfAuxUniversal .sfi-actions{padding:0}.sfAuxUniversal .sfi-control{margin:0;grid-template-columns:40px minmax(0,1fr) 32px}.sfAuxUniversal .sfi-control input{width:100%}.sfAuxUniversal .sfi-control output{font-size:9px}.sfAuxUniversal .sfi-reel{width:29px;height:29px}.sfGlobalScope .scopeControlToggle,.sfGlobalScope .scopeDetail,.sfGlobalScope .scopeVisual small{display:none!important}.sfGlobalTargets{position:absolute;z-index:15;display:flex;gap:1px;left:12px;right:12px;top:38px;justify-content:space-between}.sfGlobalTargets button{font:700 9px Pass06Technical,Arial,sans-serif!important;border:0!important;background:#270c15!important;color:#777!important;padding:3px 2px!important;box-shadow:none!important}.sfGlobalTargets button.active{color:#ee606a!important}.sfGlobalSoften{position:absolute;bottom:5px;left:9px;right:9px;display:flex;align-items:center;gap:6px;font-size:9px;z-index:12}.sfGlobalSoften input{width:100%}#app #droneMachine.machine .sfGlobalScope .efx-flight-inf,#app #droneMachine.machine .sfGlobalScope .efx-flight-speed{bottom:25px!important}.sfGlobalScope .scopeVisual{padding-bottom:20px!important}
+@media(max-width:1100px){#sfi-slots{grid-template-columns:repeat(2,minmax(0,1fr))}.sfi-rack{width:96vw}.sfi-single{width:min(330px,94vw)}}@media(max-width:850px){#sfi-slots{grid-template-columns:1fr}.sfi-rack{width:96vw}.sfi-single{width:min(330px,94vw)}}
+
+.sfUniversalAux > :not(.sfAuxUniversal){visibility:hidden!important;pointer-events:none!important}
+/* Global scope: two separate rows below the CRT; explicit scoped overrides of TS15/20. */
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .efx-flight-inf,
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .efx-flight-speed{bottom:25px!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets button{color:#888!important;background:#260e15!important;border:0!important;box-shadow:none!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets button.active{color:#ff656b!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeVisual{height:calc(100% - 35px)!important;box-sizing:border-box!important;padding-bottom:24px!important}
+.sfi-dsp-status{display:block;color:#e5b67c;font-size:10px;margin-top:4px}.sfi-dsp-status:empty{display:none}
+
+/* FX-ARCH-02 refinement: grouped effects, drag-only order, decorative CRT artwork. */
+.sfi-effect-select optgroup{color:#bb999b;font-weight:700;background:#282323}.sfi-effect-select option{color:#eee;background:#202020;font-weight:400}
+.sfi-scope-art{position:absolute;inset:6%;width:88%;height:88%;fill:none;stroke:#c65762;stroke-width:1.15;stroke-linejoin:round;stroke-linecap:round;opacity:.62;filter:drop-shadow(0 0 2px #d75c6655);pointer-events:none}
+.sfi-reel{z-index:1}.sfi-reel.spinning{animation:sfi-reel-spin 3.2s linear infinite}@keyframes sfi-reel-spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.sfi-rack #sfi-order{display:block}.sfi-rack #sfi-order[hidden]{display:none}.sfi-rack #sfi-order>b{display:block;margin:0 0 6px;font-size:10px;letter-spacing:.35px}.sfi-order-blocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.sfi-order-block{height:43px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;border-radius:3px;background:linear-gradient(#303030,#191919);cursor:grab}.sfi-order-block small{font-size:9px;color:#aaa}.sfi-order-block span{flex:none;max-width:100%;text-align:center;overflow:hidden;text-overflow:ellipsis}.sfi-order-block.dragging{opacity:.5}.sfi-order-block.drop-target{border-color:#d86969;background:#423031}.sfInsertSlot{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Category phosphor palettes and full-screen procedural artwork. */
+.sfi-scope{background:repeating-linear-gradient(0deg,transparent 0 20px,var(--scope-grid,#303030) 20px 21px),repeating-linear-gradient(90deg,transparent 0 20px,var(--scope-grid,#303030) 20px 21px),radial-gradient(ellipse,var(--scope-grid,#303030),var(--scope-dark,#171717));}
+.sfi-scope canvas.sfi-scope-art{position:absolute;inset:0;width:100%;height:100%;opacity:1;filter:none;pointer-events:none;}
+/* AUX refinement: the left-side control is a native vertical range, not a rotated hit target. */
+.sfAuxScopeRow{display:grid;grid-template-columns:34px minmax(0,1fr);gap:3px;min-width:0;min-height:0;height:100%;align-items:center}
+.sfAuxScopeRow .sfi-scope{width:auto;height:100%;max-width:100%;max-height:100%;aspect-ratio:1;justify-self:center}
+.sfMainSoften{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:8px;color:#d5d5d0;min-height:0;min-width:0}
+.sfMainSoften input{appearance:none;writing-mode:vertical-lr;direction:rtl;width:7px!important;height:75%;min-height:20px;max-height:100%;margin:0;background:#131313;border:1px solid #555;border-radius:3px;cursor:ns-resize;flex:1}
+.sfMainSoften input::-webkit-slider-thumb{appearance:none;width:17px;height:10px;border:1px solid #151515;border-radius:2px;background:linear-gradient(#777,#ddd 45%,#999);box-shadow:0 1px 2px #000}
+.sfMainSoften input::-moz-range-thumb{width:17px;height:10px;border:1px solid #151515;border-radius:2px;background:linear-gradient(#777,#ddd 45%,#999)}
+.sfMainSoften output{font-size:9px;white-space:nowrap}.sfAuxSoften{height:95%}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSoften{position:absolute;left:7px;right:auto;top:39px;bottom:32px;width:31px;z-index:20}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeVisual{margin-left:35px!important;padding-bottom:4px!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets{left:44px;right:8px;gap:0}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets button{font-size:8px!important;padding:2px 1px!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .efx-flight-inf,#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .efx-flight-speed{bottom:5px!important}
+.sfi-aux-sends{border-top:1px solid #626262;padding-top:8px;margin-top:10px}.sfi-aux-sends>b{font-size:11px}.sfi-aux-sends .sfi-control>span{color:var(--send-colour)}.sfi-aux-sends .sfi-control{grid-template-columns:58px minmax(0,1fr) 35px}
+/* Keep the existing global scope inside its panel after reserving the fader column. */
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeVisual{width:calc(100% - 35px)!important}
+/* Unified global effects housing: a stepped outline avoids covering AUX 2. */
+#app #droneMachine.machine .upper>.masterOutput{left:941px!important}
+#app #droneMachine.machine .upper>.globalEffects{left:1061px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#app #droneMachine.machine .upper::before{content:'';position:absolute;left:1061px;top:506px;width:484px;height:418px;z-index:2;pointer-events:none;background:#484848;clip-path:polygon(0 0,235px 0,235px 139px,100% 139px,100% 100%,0 100%)}
+#app #droneMachine.machine .upper::after{content:'';position:absolute;left:1062px;top:507px;width:482px;height:416px;z-index:2;pointer-events:none;background:var(--grain,none),#1b1b1b;clip-path:polygon(0 0,233px 0,233px 139px,100% 139px,100% 100%,0 100%)}
+#app #droneMachine.machine:has(#fourTrackView.hidden) .upper::before,#app #droneMachine.machine:has(#fourTrackView.hidden) .upper::after{display:none}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope{background:transparent!important;border:0!important;box-shadow:none!important;overflow:hidden!important;z-index:3!important}
+/* All three main-panel screens are square and use the same interior column. */
+#app #droneMachine.machine .sfAuxScopeRow .sfi-scope{width:184px!important;height:184px!important;min-width:184px!important;min-height:184px!important;max-width:184px!important;max-height:184px!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeBody{position:absolute!important;left:47px;top:33px;width:184px!important;height:184px!important;display:block!important;overflow:hidden!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeVisual{margin:0!important;padding:0!important;width:184px!important;height:184px!important;display:block!important}
+#app #droneMachine.machine .scopeStack [data-scope-module="fxscope"].sfGlobalScope canvas.scope{width:184px!important;height:184px!important;min-width:184px!important;min-height:184px!important;max-width:184px!important;max-height:184px!important;border:5px solid #111!important;border-radius:8px!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets{left:53px;right:auto;width:172px;top:39px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets button{font-size:7px!important;letter-spacing:0!important;padding:2px 0!important;background:#10271b!important;color:#888!important;min-width:0}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets button.active{color:#91e8af!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSoften{top:33px;bottom:auto;height:184px}
+
+#sfi-master{display:flex;align-items:center;gap:10px;font-size:10px;color:#ddd;margin-left:auto;margin-right:18px;white-space:nowrap;cursor:default}#sfi-master[hidden]{display:none}#sfi-master input{appearance:none;width:180px;height:6px;background:#131313;border:1px solid #555;border-radius:3px;cursor:ew-resize}#sfi-master input::-webkit-slider-thumb{appearance:none;width:10px;height:17px;border:1px solid #151515;border-radius:2px;background:linear-gradient(90deg,#777,#ddd 45%,#999)}
+
+/* Keep the united panel behind its live controls. */
+#app #droneMachine.machine .upper>.globalEffects{z-index:3!important}
+#app #droneMachine.machine .scopeStack [data-scope-module="fxscope"].sfGlobalScope .scopeBody{box-sizing:border-box!important;min-width:184px!important;min-height:184px!important;max-width:184px!important;max-height:184px!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeVisual{min-width:184px!important;min-height:184px!important;max-width:184px!important;max-height:184px!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets button{overflow:hidden;text-overflow:clip;white-space:nowrap;text-align:center}
+@media(max-width:650px){#sfi-master{gap:5px;font-size:8px;margin-right:6px}#sfi-master input{width:85px}}
+
+/* FX-ARCH-02 follow-up: Global Effects housing and Effects Scope aligned with AUX 1 / AUX 2. */
+#app #droneMachine.machine .upper::before{
+  content:'';
+  position:absolute;
+  left:1061px;
+  top:506px;
+  width:484px;
+  height:418px;
+  z-index:2;
+  pointer-events:none;
+  border-radius:14px;
+  background:#0a0a0a;
+  box-shadow:0 0 0 1px #080808,inset 0 1px 0 #595959,inset 0 -1px 0 #050505;
+}
+#app #droneMachine.machine .upper::after{
+  content:'';
+  position:absolute;
+  left:1062px;
+  top:507px;
+  width:482px;
+  height:416px;
+  z-index:2;
+  pointer-events:none;
+  border-radius:13px;
+  background:var(--grain,none),#1b1b1b;
+  box-shadow:inset 0 2px 4px #7878782e,inset 0 -3px 5px #050505,inset 0 0 0 1px #3c3c3c;
+}
+#app #droneMachine.machine:has(#fourTrackView.hidden) .upper::before,
+#app #droneMachine.machine:has(#fourTrackView.hidden) .upper::after{display:none}
+
+#app #droneMachine.machine .upper>.globalEffects{z-index:3!important}
+#app #droneMachine.machine .upper>.globalEffects>.sectionHead{
+  margin:0 4px 2px;
+  padding:4px 6px 5px;
+  border-bottom:1px solid #4d4d4d!important;
+}
+
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope{
+  background:var(--grain,none),#1b1b1b!important;
+  border:1px solid #111!important;
+  border-radius:11px!important;
+  box-shadow:inset 0 2px 3px #7774,inset 0 -3px 4px #050505,0 0 0 2px #101010!important;
+  overflow:hidden!important;
+  z-index:3!important;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeHead{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  padding:0 2px!important;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeHead button,
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeDetail{display:none!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeBody{
+  position:absolute!important;
+  left:40px;
+  top:33px;
+  width:184px!important;
+  height:184px!important;
+  min-width:184px!important;
+  min-height:184px!important;
+  max-width:184px!important;
+  max-height:184px!important;
+  display:block!important;
+  overflow:hidden!important;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeVisual,
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeVisual canvas.scope{
+  width:184px!important;
+  height:184px!important;
+  min-width:184px!important;
+  min-height:184px!important;
+  max-width:184px!important;
+  max-height:184px!important;
+  margin:0!important;
+  padding:0!important;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeVisual canvas.scope{
+  border:5px solid #111!important;
+  border-radius:8px!important;
+  box-shadow:inset 0 0 10px #000,0 1px 0 #666!important;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets{
+  left:46px;
+  right:auto;
+  width:172px;
+  top:39px;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:0;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets button{
+  font-size:7px!important;
+  padding:2px 0!important;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:clip;
+  white-space:nowrap;
+  text-align:center;
+  background:#10271b!important;
+  color:#888!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets button.active{color:#91e8af!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSoften{
+  position:absolute;
+  left:7px;
+  top:33px;
+  width:28px;
+  height:184px;
+  z-index:20;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalActionRow{
+  position:absolute;
+  left:8px;
+  right:8px;
+  top:223px;
+  display:flex;
+  gap:4px;
+  z-index:21;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalActionRow button{
+  flex:1;
+  font-size:9px;
+  white-space:nowrap;
+  padding:3px 4px;
+  color:#ddd;
+  background:linear-gradient(#393c3b,#1b1e1f);
+  border:1px solid #686d66;
+  border-radius:4px;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalActionRow button.active{
+  color:#b8ffbf!important;
+  border-color:#6ab977!important;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSpeed{
+  position:absolute;
+  left:43px;
+  right:8px;
+  top:254px;
+  z-index:21;
+  margin:0;
+  grid-template-columns:40px minmax(0,1fr) 32px;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSpeed span,
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSpeed output{font-size:9px}
+
+/* One continuous recessed moulding. No raised panel behind the scope. */
+#app #droneMachine.machine .upper::before {
+  clip-path:none!important;border-radius:0!important;box-shadow:none!important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='484' height='418' viewBox='0 0 484 418'%3E%3Cpath d='M11 1H224Q234 1 234 11V128Q234 139 245 139H473Q483 139 483 150V407Q483 417 473 417H11Q1 417 1 407V11Q1 1 11 1Z' fill='none' stroke='%23090909' stroke-width='1.5'/%3E%3Cpath d='M11 2H224Q233 2 233 11V128Q233 140 245 140H473Q482 140 482 150V407Q482 416 473 416H11Q2 416 2 407V11Q2 2 11 2Z' fill='none' stroke='%23000000' stroke-opacity='.45' stroke-width='2'/%3E%3Cpath d='M11 1H224Q234 1 234 11 M245 139H473Q483 139 483 150' fill='none' stroke='%23454545'/%3E%3Cpath d='M483 407Q483 417 473 417H11Q1 417 1 407' fill='none' stroke='%23555555' stroke-opacity='.27'/%3E%3C/svg%3E") center/100% 100% no-repeat!important;
+}
+#app #droneMachine.machine .upper::after{display:none!important}
+#app #droneMachine.machine .scopeStack>[data-scope-module="fxscope"].sfGlobalScope{background:transparent!important;border-color:transparent!important;box-shadow:none!important;border-radius:0!important}
+#app #droneMachine.machine .scopeStack:not(.oscExpanded):not(.deloExpanded):not(.efxExpanded)>[data-scope-module="fxscope"].sfGlobalScope canvas.scope{border:5px solid #111!important;border-radius:8px!important;box-shadow:inset 0 0 10px #000,0 1px 0 #666!important;box-sizing:border-box!important; width:184px!important;height:184px!important;min-width:184px!important;min-height:184px!important;max-width:184px!important;max-height:184px!important}
+
+/* FX scope final alignment: use the same 184px screen column and equal action keys. */
+#app #droneMachine.machine .sfAuxUniversal .sfi-actions{
+ width:184px;justify-self:start;margin-left:calc(37px + (100% - 37px - 184px)/2);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+}
+#app #droneMachine.machine .sfAuxUniversal .sfi-actions button{min-width:0;width:100%;padding:3px 1px!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeHead{position:absolute!important;left:47px!important;top:13px!important;right:10px!important;padding:0!important;min-height:20px!important;transform:none!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeBody{left:47px!important;top:40px!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSoften{top:40px!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets{left:53px!important;top:46px!important;width:172px!important;gap:2px!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets button{border-radius:9px!important;background:#343936!important;color:#aaa!important;font-size:7px!important;line-height:10px!important;padding:2px 0!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets button.active{background:#81ca9e!important;color:#10271b!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalActionRow{left:47px!important;right:auto!important;width:184px!important;top:230px!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalActionRow button{width:100%;min-width:0;padding:3px 1px!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSpeed{top:255px!important;left:47px!important;right:auto!important;width:184px!important}
+
+/* FX-ARCH-02 Scope Finish+ — muted cutout pills for FX-SCOPE selectors */
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets button{
+  background:linear-gradient(180deg,#4b5550 0%,#343c38 55%,#252a28 100%)!important;
+  color:#143927!important;
+  text-shadow:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(0,0,0,.45), 0 1px 0 rgba(0,0,0,.25)!important;
+  border-radius:9px!important;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets button.active{
+  background:linear-gradient(180deg,#8fa497 0%,#6f8377 52%,#59695f 100%)!important;
+  color:#0e301f!important;
+  text-shadow:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.30), 0 1px 0 rgba(0,0,0,.25)!important;
+}
+/* Hardware checkpoint: local rack controls only. */
+.sfi-rack{width:min(1100px,98vw);background:repeating-linear-gradient(45deg,#ffffff02 0 1px,transparent 1px 4px),#222}.sfi-rack.sfi-single{width:min(390px,96vw)}
+.sfi-slot{background:repeating-linear-gradient(45deg,#ffffff03 0 1px,transparent 1px 4px),#252525;border:1px solid #111;border-radius:10px;box-shadow:inset 0 2px 4px #0008,0 1px #5554}.sfi-evolution{background:#202020;border-color:#383838;box-shadow:inset 0 2px 4px #0007}.sfi-evolution .sfAuxScopeRow{height:auto;grid-template-columns:29px minmax(0,1fr)}.sfi-evolution .sfi-scope{width:100%;height:auto;aspect-ratio:1;max-width:234px}.sfi-evolution .sfMainSoften{height:92%}.sfMainSoften>span{order:3}.sfMainSoften>output{order:2}.sfi-travel-boundary{position:absolute;border:1px dashed #c3c3c35c;pointer-events:none;z-index:1}.sfi-axis-buttons{position:absolute;display:flex;gap:2px;z-index:3}.sfi-axis-buttons.axis-0{bottom:2px;left:35px;right:2px;flex-wrap:wrap;justify-content:center}.sfi-axis-buttons.axis-1{top:2px;left:2px;bottom:30px;flex-direction:column;justify-content:center}.sfi-rack .sfi-axis-buttons button{font-size:7px;line-height:10px;padding:1px 2px;min-height:12px;border:0;border-radius:3px;background:#141c18d9;color:#a7b2aa}.sfi-rack .sfi-axis-buttons button.active{background:#547e65;color:#071c12}.sfi-hardware-params{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 3px;align-content:start}.sfi-physical-knob{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;text-align:center;min-width:0}.sfi-knob-face{position:relative;width:40px;height:40px;touch-action:none;cursor:ns-resize;--ch:#c0c4bd}.sfi-knob-face input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ns-resize;margin:0}.sfi-knob-face:focus-within{outline:1px solid #91ad96;border-radius:50%}.sfi-choice-buttons,.sfi-hardware-params>.sfi-field,.sfi-hardware-params>small{grid-column:1/-1}.sfi-choice-buttons{display:flex;align-items:center;gap:6px;font-size:9px}.sfi-choice-buttons>div{display:flex;flex-wrap:wrap;gap:3px}.sfi-choice-buttons button{font-size:8px;padding:3px 5px}.sfi-choice-buttons button.active{color:#b8ffbf;border-color:#6ab977}.sfi-evolution .sfi-actions button,.sfi-choice-buttons button{background:linear-gradient(#383838,#202020 55%,#141414);box-shadow:0 1px 2px #0008;border-color:#303030}.sfi-hardware-params .sfi-empty{min-height:40px}
+
+/* Hardware faceplate revision: scoped to floating rack, not the main machine. */
+.sfi-rack{box-sizing:border-box;width:min(1220px,96vw);left:clamp(4px,4vw,70px);padding:9px;border:1px solid #77736b;border-radius:15px;background:repeating-linear-gradient(117deg,#ffffff02 0 1px,transparent 1px 4px),linear-gradient(#343330,#191918);box-shadow:0 12px 40px #000a,inset 0 1px 1px #aaa5,inset 0 0 0 3px #151515;color:#ded9cc}
+.sfi-rack .sfi-top{background:linear-gradient(#33322f,#232220);border:1px solid #57534c;border-radius:9px;box-shadow:inset 0 1px #7775,0 2px 4px #0008;padding:7px 12px;gap:12px}.sfi-rack .sfi-top h2{font-size:17px;color:var(--sfi-track,#d9bb7d)}.sfi-rack .sfi-slot{position:relative;padding:11px 9px 8px;border-radius:13px;background:repeating-linear-gradient(117deg,#ffffff02 0 1px,transparent 1px 4px),linear-gradient(#302f2d,#232220);border:1px solid #777168;box-shadow:inset 0 0 0 3px #151515,inset 0 5px 5px #ffffff09,0 2px 5px #0008;display:flex;flex-direction:column}
+.sfi-rack .sfi-slot-head{gap:7px;margin:0 3px 8px}.sfi-rack .sfi-slot-head b{color:#c5ab76;font-size:16px;white-space:nowrap}.sfi-rack .sfi-effect-select{flex:1;min-width:0;font-size:12px;font-weight:600;background:#111;border:1px solid #58554e;box-shadow:inset 0 2px 5px #000;border-radius:5px;text-transform:uppercase;padding:6px 4px}.sfi-rack .sfi-bypass{height:29px;min-width:39px}
+.sfi-rack .sfi-evolution{padding:7px;margin:0 0 9px;background:#22211f;border:1px solid #4a4842;border-radius:10px;box-shadow:inset 0 2px 5px #000a,0 1px #7774}
+.sfi-rack .sfi-assignment-row{grid-template-columns:32px 43px minmax(0,1fr);grid-template-rows:auto auto;gap:5px;align-items:stretch}.sfi-rack .sfi-assignment-row .sfMainSoften{grid-column:1;grid-row:1;height:100%;align-self:stretch}.sfi-rack .sfi-assignment-row .sfi-scope{grid-column:3;grid-row:1;box-sizing:border-box;width:100%;height:auto;max-width:280px;aspect-ratio:1;align-self:center}.sfi-rack .sfi-scope{border:6px solid #141414;border-radius:15px;box-shadow:0 0 0 1px #605b53,0 3px 5px #000a,inset 0 0 10px #000}.sfi-rack .sfi-axis-buttons{position:relative;inset:auto;display:flex;gap:3px;min-width:0;align-items:stretch}.sfi-rack .sfi-axis-buttons::before{content:attr(data-axis);color:#c3ac79;font-size:10px;font-weight:bold;align-self:center}.sfi-rack .sfi-axis-buttons.axis-1{grid-column:2;grid-row:1;justify-content:center}.sfi-rack .sfi-axis-buttons.axis-0{grid-column:2/4;grid-row:2;justify-content:center;flex-wrap:wrap}.sfi-rack .sfi-axis-buttons button{font-size:9px;line-height:13px;padding:3px 4px;min-height:21px;flex:0 1 auto;border-radius:4px;white-space:nowrap}.sfi-rack .sfi-axis-buttons.axis-1 button{font-size:8px;padding:3px 1px;white-space:normal;overflow-wrap:anywhere}.sfi-rack button,.sfi-rack .sfi-axis-buttons button{background:linear-gradient(#3c3a36,#21201e 65%,#181716);border:1px solid #605a50;box-shadow:inset 0 1px #ffffff0e,0 2px 3px #0008;color:#ded9ce}.sfi-rack button.active,.sfi-rack .sfi-slot-head button.active,.sfi-rack .sfi-actions button.active,.sfi-rack .sfi-axis-buttons button.active{background:linear-gradient(#50452d,#2d291e);border-color:#a58a51!important;color:#e4c68c!important;box-shadow:inset 0 1px #bda26733,0 0 4px #c6a15c18}.sfi-rack .sfi-actions{padding-top:9px;gap:5px}.sfi-rack .sfi-actions button{font-size:10px;padding:5px 2px}.sfi-rack .sfMainSoften{gap:4px}.sfi-rack .sfMainSoften span{font-size:8px}.sfi-rack .sfMainSoften input{width:8px!important}.sfi-rack .sfi-control{grid-template-columns:43px minmax(0,1fr) 34px;font-size:10px;margin:8px 2px}.sfi-rack #sfi-master input{appearance:none;width:155px;height:6px;border:1px solid #615c51;border-radius:4px;background:#111;vertical-align:middle}.sfi-rack #sfi-master input::-webkit-slider-thumb{appearance:none;width:10px;height:20px;border-radius:2px;background:linear-gradient(90deg,#777,#ddd 45%,#888);border:1px solid #222}.sfi-rack .sfi-hardware-params{gap:10px 4px;grid-template-columns:repeat(4,minmax(0,1fr));flex:1;min-height:100px;margin:2px 0}.sfi-rack .sfi-physical-knob{font-size:10px;gap:5px}.sfi-rack .sfi-knob-face{width:49px;height:49px;--ch:#d3b371;border-radius:50%;outline:1px solid #77736a;outline-offset:3px}.sfi-rack .sfi-knob-face .restored-knob-art{display:block}.sfi-rack .sfi-choice-buttons button{font-size:9px;padding:4px 5px}.sfi-rack #sfi-order{margin-top:9px;padding-top:8px;border-color:#625b51}.sfi-rack .sfi-order-block{flex-direction:row;justify-content:space-between;height:35px;padding:4px 8px;border-radius:6px;border-color:#79694e;box-shadow:inset 0 1px #b8a07133,0 2px 3px #0008}.sfi-rack .sfi-order-block small{font-size:13px;color:#d8b576;border-right:1px solid #514b3f;padding-right:8px}.sfi-rack .sfi-order-block span{flex:1;text-transform:uppercase;font-size:11px;font-weight:600}.sfi-rack .sfi-order-block::after{content:'⠿';color:#b59a64;font-size:18px}.sfi-rack.sfi-single{width:min(430px,95vw)}
+
+/* DM faceplate consistency: shared plastic grain, neutral hardware and category ink. */
+.sfi-rack{--fx-accent:#d95757;--rack-grain:url('visual/plastic-grain.svg');background:var(--rack-grain),linear-gradient(118deg,#232323,#171717 74%);background-blend-mode:soft-light,normal;border:2px solid #101010;border-radius:12px;box-shadow:inset 0 2px 2px #aaaaaa55,inset 0 0 0 3px #252525,0 12px 40px #000a;color:#d1d1cd}
+.sfi-rack [data-family="DELAY"]{--fx-accent:#df6464}.sfi-rack [data-family="REVERB"]{--fx-accent:#65c47e}.sfi-rack [data-family="MODULATION"]{--fx-accent:#649de5}.sfi-rack [data-family="TEXTURE"]{--fx-accent:#d8c454}.sfi-rack [data-family="EMPTY"]{--fx-accent:#aaa}
+.sfi-rack .sfi-top,.sfi-rack .sfi-slot,.sfi-rack .sfi-evolution{background:var(--rack-grain),#202020;background-blend-mode:soft-light,normal;border:1px solid #111;border-radius:8px;box-shadow:inset 0 2px 3px #0009,inset 0 -1px #5556,0 1px #5553}
+.sfi-rack .sfi-top h2{color:#d95757;font-family:Pass06Technical,Arial,sans-serif;font-weight:700}.sfi-rack .sfi-slot-head b,.sfi-rack .sfi-axis-buttons::before{color:var(--fx-accent)}
+.sfi-rack button,.sfi-rack .sfi-axis-buttons button,.sfi-rack .sfi-choice-buttons button{background:linear-gradient(#373737,#222 65%,#171717);border:1px solid #171717;border-radius:3px;box-shadow:inset 0 1px #ffffff14,0 2px 3px #0008;color:#d2d2d2}
+.sfi-rack button.active,.sfi-rack .sfi-slot-head button.active,.sfi-rack .sfi-actions button.active,.sfi-rack .sfi-axis-buttons button.active,.sfi-rack .sfi-choice-buttons button.active{background:linear-gradient(#373737,#222 65%,#171717);border-color:#171717!important;color:var(--fx-accent)!important;box-shadow:inset 0 1px #ffffff14,0 2px 3px #0008}
+.sfi-rack .sfi-effect-select{border-color:#3c3c3c;background:#111;color:#ddd;border-radius:3px}
+.sfi-rack .sfi-scope{border:5px solid #101010;border-radius:8px;box-shadow:inset 0 0 10px #000,0 1px #6665,0 0 0 1px #090909}
+.sfi-rack .sfi-knob-face{width:49px;height:49px;--ch:var(--fx-accent);border-radius:50%;background:none;border:0;outline:0;box-shadow:none;isolation:isolate}
+.sfi-rack .sfi-knob-face .restored-knob-art{display:block;position:absolute;inset:-2px;pointer-events:none;filter:grayscale(1)}
+.sfi-rack .sfi-knob-face .restored-knob-art svg{display:block;width:100%;height:100%;overflow:visible}
+.sfi-rack .sfi-knob-face .restored-knob-art{filter:none}.sfi-rack .sfi-knob-face svg circle,.sfi-rack .sfi-knob-face svg path:not(.restored-knob-pointer){filter:grayscale(1)}
+.sfi-rack .sfi-knob-face::before,.sfi-rack .sfi-knob-face::after{content:none}.sfi-rack .sfi-knob-face input{opacity:0}.sfi-rack .sfi-knob-face:focus-within{outline:1px solid var(--fx-accent)}
+.sfi-rack .sfi-control input,.sfi-rack #sfi-master input,.sfi-rack .sfMainSoften input{appearance:none;-webkit-appearance:none;background:#101313;border:1px solid #444;border-radius:3px;accent-color:var(--fx-accent)}
+.sfi-rack .sfMainSoften input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:17px;height:10px;background:linear-gradient(#777,#ddd 45%,#999);border:1px solid #151515;border-radius:2px}
+.sfi-rack .sfi-control input::-webkit-slider-thumb,.sfi-rack #sfi-master input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:11px;height:19px;background:linear-gradient(90deg,#777,#ddd 45%,#999);border:1px solid #151515;border-radius:2px}
+.sfi-rack .sfi-travel-boundary{border-color:var(--fx-accent);opacity:.38}.sfi-rack #sfi-order{border-color:#414141}.sfi-rack .sfi-order-block{background:linear-gradient(#303030,#191919);border-color:#161616;box-shadow:inset 0 1px #ffffff12,0 2px 3px #0008}.sfi-rack .sfi-order-block small,.sfi-rack .sfi-order-block::after{color:var(--fx-accent);border-color:#444}
+
+/* Saturated moulded category faceplates; floating FX editor only. */
+.sfi-rack .sfi-slot[data-family="DELAY"]{--face-top:#760b15;--face-bottom:#41060c;--face-inset:#49080e;--face-edge:#a82b35}
+.sfi-rack .sfi-slot[data-family="REVERB"]{--face-top:#075c26;--face-bottom:#033413;--face-inset:#06401b;--face-edge:#228344}
+.sfi-rack .sfi-slot[data-family="MODULATION"]{--face-top:#0b397d;--face-bottom:#071f49;--face-inset:#092654;--face-edge:#285faa}
+.sfi-rack .sfi-slot[data-family="TEXTURE"]{--face-top:#68520b;--face-bottom:#3e3005;--face-inset:#493905;--face-edge:#99802e}
+.sfi-rack .sfi-slot[data-family]:not([data-family="EMPTY"]){background:var(--rack-grain),linear-gradient(145deg,var(--face-top),var(--face-bottom));background-blend-mode:soft-light,normal;border-color:#101010;box-shadow:inset 0 1px 1px var(--face-edge),inset 0 0 0 2px #0005,inset 0 -2px 3px #0007,0 1px 2px #0009}
+.sfi-rack .sfi-slot[data-family]:not([data-family="EMPTY"]) .sfi-evolution{background:var(--rack-grain),linear-gradient(155deg,var(--face-inset),var(--face-bottom));background-blend-mode:soft-light,normal;border-color:#0009;box-shadow:inset 0 2px 4px #0009,0 1px 0 var(--face-edge)}
+
+/* FX-UI Moulded Hardware Finish: floating track racks only. */
+.sfi-rack:not(.sfi-single){--hardware-grain:url('visual/plastic-grain.svg');width:min(1510px,calc(100vw - 24px));left:12px;top:10px;max-height:calc(100vh - 20px);padding:10px;border:2px solid #111316;border-radius:14px;background:var(--hardware-grain),linear-gradient(145deg,#292a2d,#191a1c);background-blend-mode:overlay,normal;box-shadow:inset 0 1px 1px #777b80,inset 0 0 0 4px #101113,0 12px 35px #000a;color:#d6d7d8}
+.sfi-rack:not(.sfi-single) .sfi-top{background:var(--hardware-grain),linear-gradient(#292a2d,#1b1c1e);background-blend-mode:overlay,normal;border:1px solid #101113;box-shadow:inset 0 1px #65686b,inset 0 -2px #08090b,0 1px #505256;border-radius:9px;padding:9px 14px}
+.sfi-rack:not(.sfi-single) .sfi-top h2{color:var(--sfi-track,#d95757);font-size:20px}
+.sfi-rack:not(.sfi-single) #sfi-slots{gap:12px}
+.sfi-rack:not(.sfi-single) .sfi-slot[data-family="DELAY"]{--face-top:#522b2c;--face-bottom:#301719;--face-inset:#382124;--face-edge:#896265}
+.sfi-rack:not(.sfi-single) .sfi-slot[data-family="REVERB"]{--face-top:#294638;--face-bottom:#192d24;--face-inset:#20362b;--face-edge:#627e70}
+.sfi-rack:not(.sfi-single) .sfi-slot[data-family="MODULATION"]{--face-top:#293f55;--face-bottom:#172637;--face-inset:#1d3042;--face-edge:#63758c}
+.sfi-rack:not(.sfi-single) .sfi-slot[data-family="TEXTURE"]{--face-top:#454534;--face-bottom:#2a2b21;--face-inset:#333529;--face-edge:#77796a;--fx-accent:#c5c78e}
+.sfi-rack:not(.sfi-single) .sfi-slot[data-family="EMPTY"]{--face-top:#303134;--face-bottom:#222326;--face-inset:#202124;--face-edge:#606267}
+.sfi-rack:not(.sfi-single) .sfi-slot[data-family]{padding:15px 12px 10px;border:1px solid #0b0c0e;border-radius:13px;background:var(--hardware-grain),linear-gradient(145deg,var(--face-top),var(--face-bottom));background-blend-mode:overlay,normal;box-shadow:inset 0 1px 1px var(--face-edge),inset 0 0 0 3px #0004,inset 0 -2px 3px #0008,0 2px 4px #0009}
+.sfi-rack:not(.sfi-single) .sfi-slot::before,.sfi-rack:not(.sfi-single) .sfi-slot::after{content:'';position:absolute;top:5px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,transparent 42%,#08090b 43% 57%,transparent 58%),radial-gradient(circle at 34% 30%,#85888b,#44474b 42%,#101113 65%);box-shadow:0 0 0 1px #101113,0 1px #ffffff30;pointer-events:none}.sfi-rack:not(.sfi-single) .sfi-slot::before{left:5px}.sfi-rack:not(.sfi-single) .sfi-slot::after{right:5px}
+.sfi-rack:not(.sfi-single) .sfi-slot-head{margin:0 3px 10px;gap:10px}.sfi-rack:not(.sfi-single) .sfi-slot-head b{font-size:19px;color:#d6d7d8}.sfi-rack:not(.sfi-single) .sfi-effect-select{font-size:14px;border:1px solid #777b80;border-radius:6px;background:linear-gradient(#08090b,#161719);box-shadow:inset 0 2px 5px #000;color:#e0e1e2;padding:7px 8px}.sfi-rack:not(.sfi-single) .sfi-bypass{height:34px;min-width:50px}
+.sfi-rack:not(.sfi-single) .sfi-evolution{background:var(--hardware-grain),linear-gradient(150deg,var(--face-inset),var(--face-bottom));background-blend-mode:overlay,normal;border:1px solid #101113;border-radius:11px;box-shadow:inset 0 2px 5px #0009,0 1px #ffffff24;padding:9px}
+.sfi-rack:not(.sfi-single) .sfi-assignment-row{grid-template-columns:35px 48px minmax(0,1fr);gap:7px}.sfi-rack:not(.sfi-single) .sfi-assignment-row .sfi-scope{max-width:340px;width:100%;aspect-ratio:1;border:11px solid #25272a;border-radius:23px;box-shadow:0 0 0 1px #08090b,0 0 0 3px #626569,0 4px 7px #000b,inset 0 0 0 2px #777b8055,inset 0 0 20px 6px #000c;isolation:isolate}
+.sfi-rack:not(.sfi-single) .sfi-scope::after{content:'';position:absolute;inset:0;border-radius:11px;pointer-events:none;z-index:2;box-shadow:inset 0 0 20px 4px #000a,inset 0 1px 2px #ffffff22;background:linear-gradient(155deg,#ffffff0b,transparent 25%,transparent 85%,#0003)}
+.sfi-rack:not(.sfi-single) button,.sfi-rack:not(.sfi-single) .sfi-axis-buttons button,.sfi-rack:not(.sfi-single) .sfi-choice-buttons button{background:linear-gradient(#444649,#292a2d 45%,#17191b);border:1px solid #101113;border-radius:5px;color:#d6d7d8;box-shadow:inset 0 1px #777b8077,inset 0 -1px #08090b,0 2px 3px #0009}
+.sfi-rack:not(.sfi-single) button.active,.sfi-rack:not(.sfi-single) .sfi-slot-head button.active,.sfi-rack:not(.sfi-single) .sfi-actions button.active,.sfi-rack:not(.sfi-single) .sfi-choice-buttons button.active{color:#93d2a6!important;background:linear-gradient(#303b35,#19231e);border-color:#151b18!important;box-shadow:inset 0 1px #73877b66,inset 0 1px 4px #0007,0 1px #0007}
+.sfi-rack:not(.sfi-single) .sfi-axis-buttons button.active{color:var(--fx-accent)!important;background:#15191b;border-color:#0b0d0e!important;box-shadow:inset 0 1px 4px #000a,0 1px #ffffff22}
+.sfi-rack:not(.sfi-single) button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #000b}.sfi-rack:not(.sfi-single) button:focus-visible,.sfi-rack:not(.sfi-single) select:focus-visible{outline:2px solid #a1a5a9;outline-offset:1px}
+.sfi-rack:not(.sfi-single) .sfi-axis-buttons button{min-height:23px;font-size:10px}.sfi-rack:not(.sfi-single) .sfi-axis-buttons.axis-1 button{font-size:9px}.sfi-rack:not(.sfi-single) .sfi-actions button{font-size:12px;padding:7px 3px}.sfi-rack:not(.sfi-single) .sfi-control{font-size:11px;grid-template-columns:50px minmax(0,1fr) 38px}.sfi-rack:not(.sfi-single) .sfMainSoften span,.sfi-rack:not(.sfi-single) .sfMainSoften output{font-size:10px}
+.sfi-rack:not(.sfi-single) .sfi-control input,.sfi-rack:not(.sfi-single) #sfi-master input,.sfi-rack:not(.sfi-single) .sfMainSoften input{background:linear-gradient(#08090b,#191b1d);border:1px solid #777b8066;border-radius:4px;box-shadow:inset 0 1px 3px #000;accent-color:#bfc2c5}.sfi-rack:not(.sfi-single) .sfMainSoften input{width:9px!important}.sfi-rack:not(.sfi-single) #sfi-master input{width:200px}
+.sfi-rack:not(.sfi-single) .sfi-control input::-webkit-slider-thumb,.sfi-rack:not(.sfi-single) #sfi-master input::-webkit-slider-thumb{width:13px;height:23px;background:linear-gradient(90deg,#66696d,#bfc2c5 23%,#e2e3e4 48%,#909397 76%,#55585b);box-shadow:0 2px 3px #000b,inset 0 1px #fff8}.sfi-rack:not(.sfi-single) .sfMainSoften input::-webkit-slider-thumb{width:23px;height:12px;background:linear-gradient(#74777b,#e2e3e4 44%,#96999d);box-shadow:0 2px 3px #000b}
+.sfi-rack:not(.sfi-single) .sfi-hardware-params{gap:12px 8px;min-height:120px}.sfi-rack:not(.sfi-single) .sfi-physical-knob{font-size:11px;gap:8px}.sfi-rack:not(.sfi-single) .sfi-knob-face{width:57px;height:57px;--ch:var(--fx-accent);border-radius:50%}.sfi-rack:not(.sfi-single) .sfi-knob-face::before{content:'';position:absolute;inset:-7px;border-radius:50%;background:repeating-conic-gradient(from 225deg,#c7c9ca99 0deg 1.4deg,transparent 1.4deg 27deg);mask:radial-gradient(transparent 0 65%,#000 66% 72%,transparent 73%);pointer-events:none;z-index:-1}.sfi-rack:not(.sfi-single) .sfi-knob-face .restored-knob-art{filter:drop-shadow(0 3px 2px #0009)}
+.sfi-rack:not(.sfi-single) .sfi-order-block{background:var(--hardware-grain),linear-gradient(#303236,#181a1c);background-blend-mode:overlay,normal;border:1px solid #101113;border-radius:6px;box-shadow:inset 0 1px #777b8066,inset 0 -1px #08090b,0 2px 3px #0009;height:38px}.sfi-rack:not(.sfi-single) .sfi-order-block small{color:#d6d7d8}.sfi-rack:not(.sfi-single) .sfi-order-block::after{color:#a1a5a9}.sfi-rack:not(.sfi-single) .sfi-order-block.drop-target{outline:1px solid #a1a5a9}
+/* Refined metal rim: light catches the upper and lower bevels, not the display pixels. */
+.sfi-rack:not(.sfi-single) .sfi-assignment-row .sfi-scope{border-top-color:#484b4e;border-left-color:#393c3f;border-right-color:#303235;border-bottom-color:#5d6063;box-shadow:0 0 0 1px #0a0b0c,0 0 0 3px #161719,0 0 0 4px #66696c,0 5px 9px #000b,inset 0 0 0 2px #85888b55,inset 0 0 20px 6px #000c}
+.sfi-rack:not(.sfi-single) .sfi-physical-knob{font-size:12px}.sfi-rack:not(.sfi-single) .sfi-knob-face{width:60px;height:60px}.sfi-rack:not(.sfi-single) .sfi-slot-head b{font-size:20px}.sfi-rack:not(.sfi-single) #sfi-order>b{font-size:12px}.sfi-rack:not(.sfi-single) .sfi-order-block span{font-size:13px}.sfi-rack:not(.sfi-single) .sfi-order-block small{font-size:15px}.sfi-rack:not(.sfi-single) .sfi-axis-buttons.axis-1 button{font-size:10px}
+/* Keep high-parameter-count modules comfortably within the viewport. */
+.sfi-rack:not(.sfi-single) .sfi-slot:has(.sfi-physical-knob:nth-child(5)) .sfi-knob-face{width:44px;height:44px}.sfi-rack:not(.sfi-single) .sfi-slot:has(.sfi-physical-knob:nth-child(5)) .sfi-physical-knob{gap:4px;font-size:10px}.sfi-rack:not(.sfi-single) .sfi-slot:has(.sfi-physical-knob:nth-child(5)) .sfi-hardware-params{gap:6px 4px}
+@media(max-height:850px){.sfi-rack:not(.sfi-single) .sfi-assignment-row .sfi-scope{max-width:270px}.sfi-rack:not(.sfi-single) .sfi-knob-face{width:48px;height:48px}}
+/* All three screens resize together when a particularly dense parameter set needs room. */
+.sfi-rack:not(.sfi-single):has(.sfi-physical-knob:nth-child(5)) .sfi-assignment-row .sfi-scope{max-width:220px}
+
+/* Weightier rack faders, using the tape machine's stepped silver cap profile. */
+.sfi-rack:not(.sfi-single) .sfi-slot::before,.sfi-rack:not(.sfi-single) .sfi-slot::after{content:none;display:none}
+.sfi-rack:not(.sfi-single) :is(.sfi-control,#sfi-master) input[type=range]{height:12px;background:linear-gradient(#08090a 0 38%,#000 39% 62%,#141617 63%);border:1px solid #505255;border-radius:4px;box-shadow:inset 0 2px 4px #000,0 1px #ffffff25;cursor:ew-resize}
+.sfi-rack:not(.sfi-single) .sfMainSoften input[type=range]{width:15px!important;background:linear-gradient(90deg,#161819 0 35%,#050607 36% 64%,#161819 65%);border:1px solid #505255;border-radius:4px;box-shadow:inset 2px 0 4px #000,0 1px #ffffff25}
+.sfi-rack:not(.sfi-single) :is(.sfi-control,#sfi-master) input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:30px;border:1px solid #555;border-radius:3px;background:linear-gradient(90deg,transparent 46%,#eee 46% 54%,transparent 54%),linear-gradient(90deg,#ddd,#999 27%,#626262 50%,#bcbcbc 72%,#777);box-shadow:inset 1px 0 #fff8,inset -1px 0 #222,0 3px 4px #000c}
+.sfi-rack:not(.sfi-single) .sfMainSoften input[type=range]::-webkit-slider-thumb{appearance:none;width:30px;height:23px;border:1px solid #555;border-radius:3px;background:linear-gradient(transparent 46%,#eee 46% 54%,transparent 54%),linear-gradient(#ddd,#999 27%,#626262 50%,#bcbcbc 72%,#777);box-shadow:inset 0 1px #fff8,inset 0 -1px #222,0 3px 4px #000c}
+.sfi-rack:not(.sfi-single) :is(.sfi-control,#sfi-master) input[type=range]::-moz-range-thumb{width:24px;height:30px;border:1px solid #555;border-radius:3px;background:linear-gradient(90deg,transparent 46%,#eee 46% 54%,transparent 54%),linear-gradient(90deg,#ddd,#999 27%,#626262 50%,#bcbcbc 72%,#777);box-shadow:0 3px 4px #000c}
+.sfi-rack:not(.sfi-single) .sfMainSoften input[type=range]::-moz-range-thumb{width:30px;height:23px;border:1px solid #555;border-radius:3px;background:linear-gradient(transparent 46%,#eee 46% 54%,transparent 54%),linear-gradient(#ddd,#999 27%,#626262 50%,#bcbcbc 72%,#777);box-shadow:0 3px 4px #000c}
+.sfi-rack:not(.sfi-single) .sfi-control{min-height:30px;margin-block:5px}
+
+/* Orbitron typography / category-labelled selectors — track rack only. */
+@font-face{font-family:FXRackOrbitron;src:url('visual/orbitron/Orbitron-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+.sfi-rack:not(.sfi-single),.sfi-rack:not(.sfi-single) :is(h2,b,button,label,select,option,optgroup,small,span){font-family:FXRackOrbitron,Arial,sans-serif!important;font-weight:700!important}
+.sfi-rack:not(.sfi-single) output{display:none!important}
+.sfi-rack:not(.sfi-single) .sfi-control{grid-template-columns:62px minmax(0,1fr)}
+.sfi-rack:not(.sfi-single) .sfi-physical-knob{font-size:10px;gap:8px}
+.sfi-rack:not(.sfi-single) .sfi-effect-select{color:var(--fx-accent)!important;font-size:12px;text-transform:uppercase}
+.sfi-rack:not(.sfi-single) .sfi-effect-select option,.sfi-rack:not(.sfi-single) .sfi-effect-select optgroup{background:#141517;color:var(--fx-accent,#d6d7d8)!important}
+.sfi-rack:not(.sfi-single) .sfi-effect-select option[value=""]{color:#b0b0b0!important}
+.sfi-rack:not(.sfi-single) [data-family="TEXTURE"]{--fx-accent:#d8c454}
+.sfi-rack:not(.sfi-single) .sfi-order-block span{color:var(--fx-accent);font-size:12px}
+.sfi-rack:not(.sfi-single) .sfi-axis-buttons button{font-size:9px}
+.sfi-rack:not(.sfi-single) .sfi-axis-buttons.axis-1 button{font-size:8px}
+.sfi-rack:not(.sfi-single) .sfi-actions button{font-size:10px}
+.sfi-rack:not(.sfi-single) .sfi-choice-buttons button{font-size:8px}
+
+
+/* Texturing pass + clearer soften boundary — RC texture refinement. */
+.sfi-rack:not(.sfi-single){
+  --hardware-grain:url('visual/grain.svg');
+  background-image:
+    linear-gradient(180deg,#ffffff10 0%,transparent 14%,transparent 76%,#00000026 100%),
+    var(--hardware-grain),
+    linear-gradient(145deg,#2b2c2f,#17181a 74%);
+  background-size:auto,180px 180px,auto;
+  background-blend-mode:screen,soft-light,normal;
+}
+.sfi-rack:not(.sfi-single) .sfi-top,
+.sfi-rack:not(.sfi-single) .sfi-slot[data-family],
+.sfi-rack:not(.sfi-single) .sfi-evolution,
+.sfi-rack:not(.sfi-single) .sfi-order-block{
+  position:relative;
+  overflow:hidden;
+}
+.sfi-rack:not(.sfi-single) .sfi-top{
+  background-image:
+    linear-gradient(180deg,#ffffff10 0%,transparent 18%,transparent 82%,#00000022 100%),
+    var(--hardware-grain),
+    linear-gradient(#2a2b2e,#1a1b1d);
+  background-size:auto,160px 160px,auto;
+  background-blend-mode:screen,soft-light,normal;
+}
+.sfi-rack:not(.sfi-single) .sfi-slot[data-family]{
+  background-image:
+    linear-gradient(180deg,#ffffff12 0%,transparent 16%,transparent 72%,#00000018 100%),
+    radial-gradient(circle at 18% 14%,#ffffff10 0 8%,transparent 28%),
+    var(--hardware-grain),
+    linear-gradient(145deg,var(--face-top),var(--face-bottom));
+  background-size:auto,auto,150px 150px,auto;
+  background-blend-mode:screen,screen,soft-light,normal;
+}
+.sfi-rack:not(.sfi-single) .sfi-slot[data-family]::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 1px 1px,#ffffff17 0 1px,transparent 1.1px) 0 0/8px 8px,
+    radial-gradient(circle at 5px 5px,#00000018 0 1px,transparent 1.2px) 0 0/8px 8px;
+  mix-blend-mode:soft-light;
+  opacity:.42;
+}
+.sfi-rack:not(.sfi-single) .sfi-slot[data-family]::after{
+  content:'';
+  position:absolute;
+  inset:1px;
+  border-radius:12px;
+  pointer-events:none;
+  box-shadow:inset 0 1px 0 #ffffff18,inset 0 -1px 0 #00000030;
+}
+.sfi-rack:not(.sfi-single) .sfi-evolution{
+  background-image:
+    linear-gradient(180deg,#ffffff0b 0%,transparent 22%,transparent 82%,#00000020 100%),
+    var(--hardware-grain),
+    linear-gradient(150deg,var(--face-inset),var(--face-bottom));
+  background-size:auto,130px 130px,auto;
+  background-blend-mode:screen,soft-light,normal;
+}
+.sfi-rack:not(.sfi-single) .sfi-order-block{
+  background-image:
+    linear-gradient(180deg,#ffffff10 0%,transparent 20%,transparent 80%,#00000022 100%),
+    var(--hardware-grain),
+    linear-gradient(#303236,#181a1c);
+  background-size:auto,150px 150px,auto;
+  background-blend-mode:screen,soft-light,normal;
+}
+.sfi-rack:not(.sfi-single) .sfi-travel-boundary{
+  border:1.5px solid #d1d4d8;
+  border-radius:10px;
+  background:linear-gradient(180deg,#ffffff08,#ffffff02);
+  box-shadow:inset 0 0 0 1px #ffffff12,0 0 0 1px #00000035;
+  opacity:.92;
+}
+
+/* Track rack: fixed two independent toggles per axis; shallow moulded groove. */
+.sfi-rack:not(.sfi-single) .sfi-evolution{border:1px solid #111a;box-shadow:inset 0 1px 1px #0009,0 1px 0 #ffffff25;overflow:visible;border-radius:9px}
+.sfi-rack:not(.sfi-single) .sfi-evolution .sfAuxScopeRow{grid-template-columns:35px minmax(0,1fr);gap:8px}
+.sfi-rack:not(.sfi-single) .sfi-evolution .sfi-scope{box-sizing:border-box;width:100%;max-width:280px;aspect-ratio:1;height:auto;border:11px solid #303235;border-top-color:#484b4e;border-bottom-color:#5d6063;border-radius:23px;box-shadow:0 0 0 1px #08090b,0 0 0 3px #626569,inset 0 0 20px 6px #000c}
+.sfi-rack:not(.sfi-single) .sfi-gesture-assignments{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:10px 0 5px}
+.sfi-gesture-axis{min-width:0;padding:0 7px;text-align:center}.sfi-gesture-axis+ .sfi-gesture-axis{border-left:1px solid #080808aa;box-shadow:-1px 0 0 #ffffff19}
+.sfi-gesture-axis>b{display:block;font-size:10px;letter-spacing:.7px;margin-bottom:5px;color:#d6d7d8}
+.sfi-gesture-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.sfi-rack:not(.sfi-single) .sfi-gesture-toggles button{min-height:28px;font-size:9px;padding:3px 1px;overflow-wrap:anywhere;line-height:1.15}
+.sfi-rack:not(.sfi-single) .sfi-gesture-toggles button.active{color:var(--fx-accent)!important;background:#15191b;border-color:#0b0d0e!important;box-shadow:inset 0 1px 4px #000a,0 1px #ffffff22}
+.sfi-gesture-toggles button:disabled{opacity:.35;cursor:default}
+.sfi-rack:not(.sfi-single) .sfi-gesture-params{min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 8px;gap:8px 4px}
+.sfi-rack:not(.sfi-single) .sfi-slot>.sfi-hardware-params{min-height:0;flex:1;align-content:start;margin:7px 0}
+@media(max-height:850px){.sfi-rack:not(.sfi-single) .sfi-evolution .sfi-scope{max-width:235px}}
+.sfi-rack:not(.sfi-single) .sfi-travel-boundary{box-sizing:border-box;border-radius:3px;border:1px solid #d1d4d8;opacity:.92;box-shadow:none;background:none;z-index:2}
+.sfi-rack:not(.sfi-single) .sfi-travel-boundary[hidden]{display:none}
+
+/* XY performance rack — stable enclosure and independently wrapped axes. */
+.sfi-rack:not(.sfi-single){height:min(920px,calc(100vh - 20px));display:flex;flex-direction:column;overflow:hidden;max-height:calc(100vh - 20px)}
+.sfi-rack:not(.sfi-single) .sfi-top,.sfi-rack:not(.sfi-single) #sfi-order{flex:none}
+.sfi-rack:not(.sfi-single) #sfi-slots{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;align-items:stretch;grid-template-rows:minmax(min-content,1fr);scrollbar-gutter:stable;padding:2px 4px 4px 2px}
+.sfi-rack:not(.sfi-single) .sfi-slot[data-family]{min-height:100%;overflow:visible;display:flex;flex-direction:column}
+.sfi-rack:not(.sfi-single) .sfi-evolution{flex:none;padding:10px 12px}
+.sfi-rack:not(.sfi-single) .sfi-evolution .sfAuxScopeRow{display:grid;grid-template-columns:minmax(0,1fr);gap:0;height:auto}
+.sfi-rack:not(.sfi-single) .sfi-evolution .sfi-scope{max-width:360px;width:100%;height:auto;aspect-ratio:1;grid-column:1;grid-row:1;justify-self:center}
+.sfi-rack:not(.sfi-single) .sfi-gesture-assignments{min-height:82px;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sfi-rack:not(.sfi-single) .sfi-gesture-axis{padding:0 6px}
+.sfi-rack:not(.sfi-single) .sfi-gesture-toggles{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.sfi-rack:not(.sfi-single) .sfi-gesture-toggles button{flex:1 1 auto;min-width:44px;max-width:100%;padding:5px 5px;min-height:26px;white-space:normal;overflow-wrap:normal;font-size:10px;line-height:1.1}
+.sfi-rack:not(.sfi-single) .sfi-gesture-axis>b{font-size:11px}
+.sfi-rack:not(.sfi-single) .sfi-actions button{font-size:11px;min-height:29px}
+.sfi-rack:not(.sfi-single) .sfi-control{margin:6px 2px;min-height:30px;grid-template-columns:66px minmax(0,1fr)}
+.sfi-rack:not(.sfi-single) .sfi-gesture-params{grid-template-columns:repeat(auto-fit,minmax(76px,1fr));min-height:0;align-items:start;gap:12px 6px;margin-top:12px}
+.sfi-rack:not(.sfi-single) .sfi-knob-face,.sfi-rack:not(.sfi-single) .sfi-slot:has(.sfi-physical-knob:nth-child(5)) .sfi-knob-face{width:68px;height:68px;max-width:100%}
+.sfi-rack:not(.sfi-single) .sfi-physical-knob{gap:7px;font-size:10px}
+.sfi-rack:not(.sfi-single) .sfi-mix-knob{display:block;min-height:0;margin:0}
+.sfi-rack:not(.sfi-single) .sfi-choice-buttons{flex-wrap:wrap;font-size:10px;gap:7px}
+.sfi-rack:not(.sfi-single) .sfi-choice-buttons button{font-size:10px;min-height:28px;padding:5px 9px}
+.sfi-rack:not(.sfi-single) .sfi-travel-boundary{border:2px solid #aeb2b5;opacity:.95}
+@media(max-height:850px){.sfi-rack:not(.sfi-single) .sfi-evolution .sfi-scope{max-width:300px}}
+@media(max-width:900px){.sfi-rack:not(.sfi-single) .sfi-gesture-toggles button{font-size:9px;min-width:35px;padding:4px 2px}.sfi-rack:not(.sfi-single) .sfi-gesture-params{grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}.sfi-rack:not(.sfi-single) .sfi-knob-face,.sfi-rack:not(.sfi-single) .sfi-slot:has(.sfi-physical-knob:nth-child(5)) .sfi-knob-face{width:54px;height:54px}}
+/* Uniform hardware keys: never stretch or shrink according to label or count. */
+.sfi-rack:not(.sfi-single){--xy-key-width:70px;--xy-key-height:30px}
+.sfi-rack:not(.sfi-single) .sfi-gesture-toggles{align-content:start;align-items:start;justify-content:center;gap:4px}
+.sfi-rack:not(.sfi-single) .sfi-gesture-toggles button{box-sizing:border-box;flex:0 0 var(--xy-key-width);width:var(--xy-key-width);min-width:var(--xy-key-width);max-width:var(--xy-key-width);height:var(--xy-key-height);min-height:var(--xy-key-height);max-height:var(--xy-key-height);padding:3px 2px;font-size:9px;line-height:11px;white-space:normal;overflow-wrap:normal}
+.sfi-rack:not(.sfi-single) .sfi-gesture-assignments{min-height:119px}
+.sfi-rack:not(.sfi-single) #sfi-slots{grid-template-columns:repeat(4,minmax(0,1fr));overflow-x:auto;align-items:stretch}
+.sfi-rack:not(.sfi-single) .sfi-slot[data-family]{min-height:0;height:auto}
+/* Keep the enclosure and all three shelves fixed; only their contents scroll. */
+.sfi-rack:not(.sfi-single) #sfi-slots{grid-template-rows:minmax(0,1fr);overflow-y:hidden;scrollbar-gutter:auto}
+.sfi-rack:not(.sfi-single) .sfi-slot[data-family]{height:100%;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable}
+.sfi-rack:not(.sfi-single) .sfi-slot-head,.sfi-rack:not(.sfi-single) .sfi-slot>.sfi-hardware-params{flex:none}
+.sfi-rack:not(.sfi-single) .sfi-gesture-axis{padding:0 1px}
+.sfi-rack:not(.sfi-single) .sfi-gesture-toggles{gap:3px;max-width:100%;margin-inline:auto}
+.sfi-rack:not(.sfi-single) .sfi-gesture-toggles:not(:has(button:nth-child(5))){max-width:143px}
+.sfi-rack:not(.sfi-single) .sfi-gesture-assignments{min-height:86px}
+.sfi-rack:not(.sfi-single) .sfi-evolution .sfi-scope{max-width:335px}
+@media(max-height:850px){.sfi-rack:not(.sfi-single) .sfi-evolution .sfi-scope{max-width:285px}}
+/* Three identical keys fit across the wider axis half on desktop. */
+.sfi-rack:not(.sfi-single){--xy-key-width:64px}
+.sfi-rack:not(.sfi-single) .sfi-gesture-toggles:not(:has(button:nth-child(5))){max-width:131px}
+@media(max-width:1450px){.sfi-rack:not(.sfi-single) .sfi-gesture-assignments{min-height:119px}}
+@media(max-width:1060px){.sfi-rack:not(.sfi-single) .sfi-gesture-assignments{min-height:150px}}
+.sfi-rack:not(.sfi-single) .sfi-gesture-toggles button{font-size:8.5px;letter-spacing:0}
+.sfi-rack:not(.sfi-single){--xy-key-width:70px}
+.sfi-rack:not(.sfi-single) .sfi-gesture-toggles button{font-size:9px}
+.sfi-rack:not(.sfi-single) .sfi-gesture-toggles:not(:has(button:nth-child(5))){max-width:143px}
+.sfi-rack:not(.sfi-single) .sfi-evolution{padding-inline:6px}
+.sfi-rack:not(.sfi-single) .sfi-slot[data-family]{padding-inline:8px}
+/* FX finish: consistent physical dimensions, no per-shelf scrolling. */
+.sfi-rack:not(.sfi-single){--scope-fit:clamp(150px,calc(100vh - 610px),300px);--knob-fit:clamp(38px,calc(100vh * .065),62px);--xy-key-width:70px;--xy-key-height:27px}
+.sfi-rack:not(.sfi-single) #sfi-slots{grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;scrollbar-gutter:auto;gap:10px}
+.sfi-rack:not(.sfi-single) .sfi-slot[data-family]{overflow:visible;scrollbar-gutter:auto;padding-block:8px;min-width:0}
+.sfi-rack:not(.sfi-single) .sfi-slot-head{margin:0 0 5px;gap:5px}
+.sfi-rack:not(.sfi-single) .sfi-evolution{padding:8px 6px;margin:4px 0 0}
+.sfi-rack:not(.sfi-single) .sfi-evolution .sfi-scope{max-width:var(--scope-fit);height:auto;aspect-ratio:1}
+.sfi-rack:not(.sfi-single) .sfi-gesture-assignments{height:91px;min-height:91px;margin:6px 0 2px}
+.sfi-rack:not(.sfi-single) .sfi-gesture-toggles,.sfi-rack:not(.sfi-single) .sfi-gesture-toggles:not(:has(button:nth-child(5))){max-width:100%;gap:3px}
+.sfi-rack:not(.sfi-single) .sfi-gesture-toggles button{font-size:9px;line-height:10px;min-height:var(--xy-key-height);max-height:var(--xy-key-height);height:var(--xy-key-height)}
+.sfi-rack:not(.sfi-single) .sfi-actions{padding-top:3px;gap:5px}
+.sfi-rack:not(.sfi-single) .sfi-actions button{min-height:27px;padding:4px 2px}
+.sfi-rack:not(.sfi-single) .sfi-control{margin:4px 2px;min-height:24px}
+.sfi-rack:not(.sfi-single) .sfi-gesture-params{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 4px;margin:8px 0 3px}
+.sfi-rack:not(.sfi-single) .sfi-gesture-params:has(>label:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.sfi-rack:not(.sfi-single) .sfi-gesture-params:has(>label:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.sfi-rack:not(.sfi-single) .sfi-knob-face,.sfi-rack:not(.sfi-single) .sfi-slot:has(.sfi-physical-knob:nth-child(5)) .sfi-knob-face{width:var(--knob-fit);height:var(--knob-fit)}
+.sfi-rack:not(.sfi-single) .sfi-physical-knob{font-size:9px;line-height:12px;gap:5px;min-width:0}
+.sfi-rack:not(.sfi-single) .sfi-physical-knob>span{min-height:12px;max-width:100%;overflow-wrap:normal}
+.sfi-rack:not(.sfi-single) .sfi-slot>.sfi-hardware-params{min-height:0;flex:none;margin:3px 0;gap:4px}
+.sfi-rack:not(.sfi-single) .sfi-choice-buttons{gap:4px;font-size:9px;justify-content:center}
+.sfi-rack:not(.sfi-single) .sfi-choice-buttons button{min-height:24px;font-size:9px;padding:3px 6px}
+.sfi-rack:not(.sfi-single) output.sfi-step-value{display:block!important;color:var(--fx-accent);font-size:8px;line-height:10px}
+.sfi-rack .sfi-slot[data-family] :is(.sfi-bypass,.sfi-actions button,.sfi-choice-buttons button,.sfi-gesture-toggles button).active,.sfi-rack .sfi-slot[data-family] .sfi-reset:active{color:var(--fx-accent)!important;background:linear-gradient(color-mix(in srgb,var(--fx-accent) 17%,#212325),#141719)!important;border-color:color-mix(in srgb,var(--fx-accent) 35%,#141719)!important;box-shadow:inset 0 1px 3px #ffffff12,0 2px 3px #0009}
+/* AUX editor only: retain vertical SOFTEN and existing screen geometry. */
+.sfi-rack.sfi-single{width:min(540px,95vw);font-family:FXRackOrbitron,Arial,sans-serif}
+.sfi-single .sfi-gesture-assignments{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:6px 0 3px;align-items:stretch}
+.sfi-single .sfi-gesture-axis{min-width:0;text-align:center;padding:0 4px}
+.sfi-single .sfi-gesture-axis+ .sfi-gesture-axis{border-left:1px solid #ffffff25;box-shadow:-1px 0 #0009}
+.sfi-single .sfi-gesture-axis>b{display:block;font-size:10px;margin-bottom:3px}
+.sfi-single .sfi-gesture-toggles{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+.sfi-single .sfi-gesture-toggles button{box-sizing:border-box;flex:0 0 70px;width:70px;height:27px;min-height:27px;padding:3px 2px;font:700 9px/10px FXRackOrbitron,Arial,sans-serif;white-space:normal}
+.sfi-single .sfi-gesture-params{grid-template-columns:repeat(4,minmax(0,1fr));min-height:0;margin:8px 0 3px;gap:6px}
+.sfi-single .sfi-gesture-params .sfi-knob-face{width:56px;height:56px}
+.sfi-single .sfi-slot>.sfi-hardware-params{min-height:0}
+.sfi-single .sfi-aux-sends{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+.sfi-single .sfi-aux-sends>b{grid-column:1/-1}
+.sfi-single .sfi-aux-sends .sfi-control{margin:3px 0}
+@media(max-height:850px){.sfi-rack:not(.sfi-single){--scope-fit:clamp(140px,calc(100vh - 535px),240px);--knob-fit:45px;--xy-key-height:23px}.sfi-rack:not(.sfi-single) .sfi-gesture-assignments{height:83px;min-height:83px}.sfi-rack:not(.sfi-single) .sfi-control{margin:2px;min-height:21px}.sfi-rack:not(.sfi-single) .sfi-gesture-params{gap:5px 3px;margin:5px 0 1px}.sfi-rack:not(.sfi-single) .sfi-evolution{padding-block:5px}}
+@media(max-width:1120px){.sfi-rack:not(.sfi-single){--xy-key-width:62px;--xy-key-height:24px}.sfi-rack:not(.sfi-single) .sfi-gesture-assignments{height:108px;min-height:108px}.sfi-rack:not(.sfi-single) .sfi-gesture-toggles button{font-size:8px}.sfi-rack:not(.sfi-single) .sfi-physical-knob{font-size:8px}.sfi-rack:not(.sfi-single) .sfi-effect-select{font-size:10px}}
+/* Fit all physical controls, even the six-knob texture and Delometer panels. */
+.sfi-rack:not(.sfi-single){--scope-fit:clamp(175px,calc(100vh - 520px),335px);--knob-fit:56px}
+.sfi-rack:not(.sfi-single) .sfi-gesture-params:has(>label:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+.sfi-rack:not(.sfi-single) .sfi-gesture-params:has(>label:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+.sfi-rack:not(.sfi-single) .sfi-gesture-params>.sfi-physical-knob>span{height:23px;min-height:23px;display:flex;align-items:center;justify-content:center;line-height:10px;overflow-wrap:normal}
+.sfi-rack:not(.sfi-single) .sfi-gesture-params>.sfi-physical-knob{gap:4px;font-size:8.5px}
+.sfi-rack:not(.sfi-single) .sfi-slot>.sfi-hardware-params{margin-block:3px}
+.sfi-rack:not(.sfi-single) .sfi-gesture-toggles button{font-size:8px}
+.sfi-rack:not(.sfi-single) .sfi-slot>.sfi-hardware-params .sfi-choice-buttons{padding:0 3px}
+.sfi-rack:not(.sfi-single) .sfi-slot>.sfi-hardware-params .sfi-choice-buttons>div{justify-content:center}
+@media(max-width:1450px){.sfi-rack:not(.sfi-single){--knob-fit:50px}.sfi-rack:not(.sfi-single) .sfi-gesture-assignments{height:100px;min-height:100px}}
+@media(max-height:850px){.sfi-rack:not(.sfi-single){--scope-fit:clamp(145px,calc(100vh - 520px),260px);--knob-fit:44px}.sfi-rack:not(.sfi-single) .sfi-gesture-assignments{height:98px;min-height:98px}.sfi-rack:not(.sfi-single) .sfi-slot-head b{font-size:16px}.sfi-rack:not(.sfi-single) .sfi-slot-head select{font-size:12px;padding:4px 5px}.sfi-rack:not(.sfi-single) .sfi-slot-head .sfi-bypass{height:27px}.sfi-rack:not(.sfi-single) .sfi-gesture-params>.sfi-physical-knob{font-size:8px}}
+@media(max-width:1120px){.sfi-rack:not(.sfi-single){--scope-fit:clamp(130px,calc(100vh - 610px),250px);--knob-fit:43px}.sfi-rack:not(.sfi-single) .sfi-gesture-params:has(>label:nth-child(6):last-child),.sfi-rack:not(.sfi-single) .sfi-gesture-params:has(>label:nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.sfi-rack:not(.sfi-single) .sfi-gesture-assignments{height:105px;min-height:105px}}
+.sfi-rack:not(.sfi-single) .sfi-gesture-toggles button{padding:1px 2px;line-height:9px}
+@media(max-height:850px){.sfi-rack:not(.sfi-single){--scope-fit:clamp(130px,calc(100vh - 548px),235px)}}
+@media(max-width:1120px){.sfi-rack:not(.sfi-single){--scope-fit:clamp(110px,calc(100vh - 635px),220px)}}
+/* AUX editor keeps the same display and vertical SOFTEN layout; controls use rack styling. */
+.sfi-single .sfi-slot[data-family="DELAY"]{--face-top:#522b2c;--face-bottom:#301719;--face-inset:#382124;--face-edge:#896265}
+.sfi-single .sfi-slot[data-family="REVERB"]{--face-top:#294638;--face-bottom:#192d24;--face-inset:#20362b;--face-edge:#627e70}
+.sfi-single .sfi-slot[data-family="MODULATION"]{--face-top:#293f55;--face-bottom:#172637;--face-inset:#1d3042;--face-edge:#63758c}
+.sfi-single .sfi-slot[data-family="TEXTURE"]{--face-top:#454534;--face-bottom:#2a2b21;--face-inset:#333529;--face-edge:#77796a;--fx-accent:#c5c78e}
+.sfi-single .sfi-gesture-params:has(>label:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+.sfi-single .sfi-gesture-params:has(>label:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+.sfi-single .sfi-gesture-params .sfi-knob-face{width:49px;height:49px}
+.sfi-single .sfi-gesture-params>.sfi-physical-knob>span{height:24px;display:flex;align-items:center;justify-content:center;line-height:11px}
+.sfi-single .sfi-gesture-params .sfi-physical-knob output:not(.sfi-step-value){display:none}
+.sfi-single .sfi-gesture-params .sfi-physical-knob{font-size:9px;gap:5px}
+.sfi-single .sfi-aux-sends .sfi-control{grid-template-columns:56px minmax(0,1fr) 32px;font-size:9px}
+.sfi-single .sfi-gesture-toggles button{font-size:8px;line-height:9px;padding:1px 2px}
+.sfi-single .sfi-slot>.sfi-hardware-params{margin:3px 0}
+.sfi-single .sfi-evolution .sfi-travel-boundary{border-color:#aeb2b5;border-width:1px}
+@media(max-height:850px){.sfi-rack.sfi-single{top:10px;max-height:calc(100vh - 20px)}.sfi-single .sfi-gesture-params{margin-block:2px}.sfi-single .sfi-gesture-params .sfi-knob-face{width:42px;height:42px}.sfi-single .sfi-evolution .sfi-actions{padding-top:3px}.sfi-single .sfi-evolution .sfi-control{margin:4px 0}.sfi-single .sfi-slot{padding:7px}.sfi-single .sfi-aux-sends .sfi-control{margin:1px 0}}
+@media(max-height:850px){.sfi-single .sfi-aux-sends{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 7px}.sfi-single .sfi-aux-sends .sfi-control{display:grid;grid-template-columns:minmax(0,1fr) 28px;grid-template-rows:11px 12px;gap:1px 3px}.sfi-single .sfi-aux-sends .sfi-control>span{grid-column:1/-1;white-space:nowrap}.sfi-single .sfi-aux-sends .sfi-control>input{grid-column:1;grid-row:2}.sfi-single .sfi-aux-sends .sfi-control>output{grid-column:2;grid-row:2}.sfi-single .sfi-gesture-params>.sfi-physical-knob>span{height:17px}.sfi-single .sfi-gesture-params .sfi-physical-knob{gap:3px}.sfi-single .sfi-gesture-toggles button{height:24px;min-height:24px}}
+@media(max-width:1120px){.sfi-rack:not(.sfi-single){--xy-key-width:66px}}
+@media(max-height:740px){.sfi-single .sfi-top{padding:4px 8px}.sfi-single .sfi-slot-head{margin-bottom:3px}.sfi-single .sfi-evolution{margin:3px 0;padding:4px}.sfi-single .sfi-wet{padding:2px}.sfi-single .sfi-aux-sends{padding:3px;margin-top:3px}.sfi-single .sfi-aux-sends .sfi-control{margin:0}.sfi-single .sfi-slot>.sfi-hardware-params{margin:1px 0}.sfi-single .sfi-choice-buttons button{padding:2px 4px}}
+/* FX final polish — recessed miniature travel sliders, not mixer faders. */
+.sfi-rack .sfi-evolution .sfi-control:has(input:is([data-soften],[data-speed])),
+#app #droneMachine.machine .sfAuxUniversal .sfi-control:has(input[data-speed]),
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSpeed{grid-template-columns:48px minmax(0,1fr)!important;gap:5px;align-items:center}
+.sfi-rack .sfi-evolution .sfi-control:has(input:is([data-soften],[data-speed])) output,
+.sfAuxUniversal .sfi-control:has(input[data-speed]) output,.sfMainSoften output,.sfGlobalSpeed output{display:none!important}
+.sfi-rack .sfi-evolution .sfi-control input:is([data-soften],[data-speed]),
+#app #droneMachine.machine .sfAuxUniversal .sfi-control input[data-speed],
+#app #droneMachine.machine .sfGlobalSpeed input{appearance:none!important;-webkit-appearance:none!important;box-sizing:border-box;width:100%!important;height:15px!important;min-height:15px!important;margin:0!important;padding:1px!important;background:#101213!important;border:1px solid #5d6060!important;border-radius:3px!important;box-shadow:inset 0 1px 4px #000!important;cursor:ew-resize}
+.sfi-rack .sfi-evolution .sfi-control input:is([data-soften],[data-speed])::-webkit-slider-thumb,
+#app #droneMachine.machine .sfAuxUniversal .sfi-control input[data-speed]::-webkit-slider-thumb,
+#app #droneMachine.machine .sfGlobalSpeed input::-webkit-slider-thumb{appearance:none!important;width:19px!important;height:11px!important;border:1px solid #555!important;border-radius:2px!important;background:linear-gradient(#dadcdd,#a2a5a7 48%,#c7c9cb)!important;box-shadow:0 1px 2px #000!important}
+.sfi-rack .sfi-evolution .sfi-control input:is([data-soften],[data-speed])::-moz-range-thumb,
+#app #droneMachine.machine .sfAuxUniversal .sfi-control input[data-speed]::-moz-range-thumb,
+#app #droneMachine.machine .sfGlobalSpeed input::-moz-range-thumb{width:19px;height:11px;border:1px solid #555;border-radius:2px;background:linear-gradient(#dadcdd,#a2a5a7 48%,#c7c9cb)}
+#app #droneMachine.machine .sfMainSoften input[type=range]{box-sizing:border-box;width:15px!important;padding:1px!important;background:#101213!important;border:1px solid #5d6060!important;border-radius:3px!important;box-shadow:inset 0 1px 4px #000!important}
+#app #droneMachine.machine .sfMainSoften input[type=range]::-webkit-slider-thumb{appearance:none!important;width:11px!important;height:19px!important;border:1px solid #555!important;border-radius:2px!important;background:linear-gradient(90deg,#dadcdd,#a2a5a7 48%,#c7c9cb)!important;box-shadow:0 1px 2px #000!important}
+#app #droneMachine.machine .sfMainSoften input[type=range]::-moz-range-thumb{width:11px;height:19px;border:1px solid #555;border-radius:2px;background:linear-gradient(90deg,#dadcdd,#a2a5a7 48%,#c7c9cb)}
+#app #droneMachine.machine :is(.sfAuxUniversal .sfi-control:has(input[data-speed]),.sfGlobalSpeed,.sfMainSoften)>span{font:inherit!important;font-size:9px!important;letter-spacing:0!important;color:#d5d5d0!important}
+.sfi-rack.sfi-single .sfi-evolution .sfAuxScopeRow{grid-template-columns:minmax(0,1fr);height:auto;gap:0}
+.sfi-rack.sfi-single .sfi-aux-sends{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px}
+.sfi-rack.sfi-single .sfi-aux-sends .sfi-control{display:grid;grid-template-columns:56px minmax(0,1fr) 32px;grid-template-rows:auto;gap:3px;margin:2px 0}
+.sfi-rack.sfi-single .sfi-aux-sends .sfi-control>span,.sfi-rack.sfi-single .sfi-aux-sends .sfi-control>input,.sfi-rack.sfi-single .sfi-aux-sends .sfi-control>output{grid-column:auto;grid-row:auto}
+.sfi-rack.sfi-single .sfi-aux-sends input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:21px;border:1px solid #555;border-radius:3px;background:linear-gradient(90deg,#777,#ddd 44%,#999);box-shadow:0 2px 3px #0009}
+.sfi-rack.sfi-single .sfi-aux-sends input[type=range]::-moz-range-thumb{width:12px;height:21px;border:1px solid #555;border-radius:3px;background:linear-gradient(90deg,#777,#ddd 44%,#999)}
+.sfi-rack.sfi-single .sfi-aux-sends .sfi-control{min-height:22px}
+@media(max-height:850px){.sfi-rack.sfi-single .sfi-evolution .sfi-scope{width:min(100%,175px);height:auto;aspect-ratio:1}.sfi-rack.sfi-single .sfi-aux-sends .sfi-control{margin:0;min-height:19px}.sfi-rack.sfi-single .sfi-evolution .sfi-control{margin:2px 0}}
+@media(max-height:740px){.sfi-rack.sfi-single .sfi-evolution .sfi-scope{width:min(100%,140px)}}
+/* Equal-sized filter mode keys; no change to the five filter algorithms. */
+.sfi-rack .sfi-slot .sfi-choice-buttons:has(>span):has(button:nth-child(5)){display:grid;grid-template-columns:1fr;gap:5px;margin:5px 0 1px;text-align:center}
+.sfi-rack .sfi-slot .sfi-choice-buttons:has(button:nth-child(5))>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.sfi-rack .sfi-slot .sfi-choice-buttons:has(button:nth-child(5)) button{width:100%;min-width:0;min-height:26px;padding:3px 1px;font-size:9px;line-height:10px}
+@media(max-height:850px){.sfi-rack .sfi-slot .sfi-choice-buttons:has(button:nth-child(5)){margin:2px 0;gap:3px}.sfi-rack .sfi-slot .sfi-choice-buttons:has(button:nth-child(5)) button{min-height:22px;font-size:8px}}
+.sfAuxUniversal .sfi-travel-boundary,.sfi-single .sfi-travel-boundary{border:1.5px solid #aeb2b5!important;border-radius:5px;opacity:.95;box-sizing:border-box;pointer-events:none;z-index:2}
+.sfi-rack:not(.sfi-single) .sfi-travel-boundary{border-radius:5px}
+/* Browser-independent full catalogue picker, outside the clipping rack/console. */
+.sfi-picker{flex:1;min-width:0;display:flex;align-items:center}
+.sfi-picker select[hidden]{display:none!important}
+.sfi-picker-trigger{display:block;min-width:0;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font:700 12px FXRackOrbitron,Arial,sans-serif!important;text-transform:uppercase;background:linear-gradient(#08090b,#161719)!important;border:1px solid #777b80!important;border-radius:5px!important;box-shadow:inset 0 2px 5px #000!important;padding:7px 8px!important;color:var(--picker-color,#ddd)!important;cursor:pointer}
+.sfi-picker-trigger[data-family=DELAY],.sfi-menu-family[data-family=DELAY]{--picker-color:#e69096}
+.sfi-picker-trigger[data-family=REVERB],.sfi-menu-family[data-family=REVERB]{--picker-color:#8bc7a1}
+.sfi-picker-trigger[data-family=MODULATION],.sfi-menu-family[data-family=MODULATION]{--picker-color:#92b8e9}
+.sfi-picker-trigger[data-family=TEXTURE],.sfi-menu-family[data-family=TEXTURE]{--picker-color:#d0d095}
+.sfi-effect-menu{position:fixed;z-index:250000;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:min(440px,calc(100vw - 8px));padding:9px;box-sizing:border-box;color:#ddd;background:#191b1c;border:1px solid #737676;border-radius:6px;box-shadow:0 8px 25px #000b;font:700 11px FXRackOrbitron,Arial,sans-serif}
+.sfi-effect-menu button{font:inherit;text-transform:uppercase;text-align:left;display:block;width:100%;min-height:24px;padding:4px 7px;border:1px solid #3f4243;border-radius:3px;background:#202223;color:var(--picker-color,#bbb);cursor:pointer;white-space:normal}
+.sfi-effect-menu button:hover,.sfi-effect-menu button:focus-visible,.sfi-effect-menu button[aria-pressed=true]{background:#303334;border-color:var(--picker-color,#bbb);outline:none}
+.sfi-menu-empty{grid-column:1/-1}
+.sfi-menu-family{display:flex;flex-direction:column;gap:3px;min-width:0;align-self:start;color:var(--picker-color);padding:3px;border:1px solid #3b3e40;border-radius:4px}
+.sfi-menu-family>b{font-size:10px;padding:3px 4px;letter-spacing:.4px}
+@media(max-height:550px) and (min-width:700px){.sfi-effect-menu{width:min(780px,calc(100vw - 8px));grid-template-columns:repeat(4,minmax(0,1fr))}}
+#app #droneMachine.machine .sfAuxHead .sfi-picker-trigger{height:22px;padding:2px 4px!important;border-radius:2px!important;background:#21090a!important;color:#f55!important;border:1px solid #542427!important;box-shadow:inset 0 2px 4px #000!important;font:700 9px Pass06Technical,Arial,sans-serif!important;text-align:center}
+@media(max-width:1120px){.sfi-rack .sfi-picker-trigger{font-size:10px!important;padding:4px 3px!important}}
+.sfi-rack .sfi-evolution .sfi-control:has(input:is([data-soften],[data-speed])){grid-template-columns:60px minmax(0,1fr)!important}
+@media(max-height:850px) and (min-width:1121px){.sfi-rack:not(.sfi-single){--scope-fit:clamp(120px,calc(100vh - 560px),223px)}}
+#app #droneMachine.machine :is(.sfAuxUniversal .sfi-control:has(input[data-speed]),.sfGlobalSpeed,.sfMainSoften)>span{font:700 9px/12px Pass06Technical,Arial,sans-serif!important}
+/* FX visual lock: track-style AUX readouts and a single physical slider recess. */
+#app #droneMachine.machine .sfAuxHead .sfi-picker-trigger{height:23px!important;box-sizing:border-box;padding:2px 5px!important;border:2px solid #080b09!important;border-top-color:#030604!important;border-bottom-color:#515151!important;border-radius:2px!important;background:linear-gradient(165deg,#25252588,transparent 38%),#101010!important;box-shadow:inset 2px 3px 4px #000c,0 1px #6d6d6d33!important;font:12px Readout,Arial,sans-serif!important;letter-spacing:.4px;color:var(--picker-color,#aaa)!important;text-shadow:0 0 4px color-mix(in srgb,var(--picker-color,#aaa) 40%,transparent)!important;text-align:center}
+#app #droneMachine.machine :is(.sfAuxUniversal .sfi-control:has(input[data-speed]),.sfGlobalSpeed){grid-template-columns:36px minmax(0,1fr)!important;gap:3px!important;align-items:center}
+#app #droneMachine.machine :is(.sfAuxUniversal .sfi-control:has(input[data-speed]),.sfGlobalSpeed)>span{text-align:right!important;justify-self:end!important}
+#app #droneMachine.machine :is(.sfAuxUniversal .sfi-control input[data-speed],.sfGlobalSpeed input,.sfMainSoften input)[type=range]::-webkit-slider-runnable-track{height:100%!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;display:flex;align-items:center}
+#app #droneMachine.machine :is(.sfAuxUniversal .sfi-control input[data-speed],.sfGlobalSpeed input,.sfMainSoften input)[type=range]::-moz-range-track{background:transparent!important;border:0!important;box-shadow:none!important}
+#app #droneMachine.machine :is(.sfAuxUniversal .sfi-control input[data-speed],.sfGlobalSpeed input)[type=range]::-webkit-slider-thumb{margin:0!important;transform:none!important}
+#app #droneMachine.machine :is(.sfAuxUniversal .sfi-control,.sfGlobalSpeed):has(input[type=range])::before,#app #droneMachine.machine :is(.sfAuxUniversal .sfi-control,.sfGlobalSpeed):has(input[type=range])::after{content:none!important;display:none!important}
+.sfi-rack:not(.sfi-single) #sfi-order{margin:2px 0 3px;padding:2px 4px;border:0;font:700 10px FXRackOrbitron,Arial,sans-serif;color:#bfc0c1;line-height:13px;flex:none}
+.sfi-rack:not(.sfi-single) .sfi-slot-head{padding:3px 5px;border:1px solid color-mix(in srgb,var(--fx-accent,#aaa) 24%,#171717);border-radius:5px;background:linear-gradient(color-mix(in srgb,var(--fx-accent,#aaa) 13%,#242424),color-mix(in srgb,var(--fx-accent,#aaa) 7%,#141414));box-shadow:inset 0 1px #ffffff15,0 2px 3px #0008;cursor:grab}
+.sfi-rack:not(.sfi-single) .sfi-slot-head .sfi-drag-grip{font:20px/20px Arial,sans-serif;color:var(--fx-accent,#aaa);flex:none;cursor:grab}
+.sfi-rack:not(.sfi-single) .sfi-slot-head .sfi-picker-trigger[data-family=EMPTY]{font-size:9px!important;white-space:normal;line-height:1.1;min-height:30px}
+.sfi-drop-target{outline:2px solid #d3d5d6!important;outline-offset:-2px!important}.sfi-dragging{opacity:.65}
+.sfInsertSlot[draggable=true]{cursor:grab!important}
+#app #droneMachine.machine .sfMainSoften input[type=range]::-webkit-slider-runnable-track{width:100%!important;height:100%!important}
+#app #droneMachine.machine .sfMainSoften input[type=range]::-webkit-slider-thumb{margin:0!important;transform:none!important}
+
+
+/* RC181 visual polish — final scope pills, scope title spacing, family-colour travel guides, and darker recessed AUX/FX sliders. */
+.sfi-travel-boundary{border-color:color-mix(in srgb,var(--scope-accent,#8a8d90) 62%, transparent)!important}
+#app #droneMachine.machine .sfAuxUniversal .sfi-scope{box-shadow:0 0 0 1px #0d0f10,0 2px 4px #000a,inset 0 0 10px #000!important}
+#app #droneMachine.machine .sfAuxUniversal .sfMainSoften input,
+#app #droneMachine.machine .sfAuxUniversal .sfi-control input,
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSoften input,
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSpeed input{
+  background:linear-gradient(#0b0d0e,#171a1b)!important;
+  border:1px solid #1a1d1e!important;
+  box-shadow:inset 0 2px 4px #000c, inset 0 0 0 1px #070808!important;
+}
+#app #droneMachine.machine .sfAuxUniversal .sfMainSoften input::-webkit-slider-thumb,
+#app #droneMachine.machine .sfAuxUniversal .sfi-control input::-webkit-slider-thumb,
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSoften input::-webkit-slider-thumb,
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSpeed input::-webkit-slider-thumb{
+  box-shadow:0 2px 3px #000c!important;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeHead{top:19px!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeHead b{line-height:1!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets{top:45px!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets button{
+  background:transparent!important;
+  color:#8c8f90!important;
+  border:0!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets button.active{
+  background:linear-gradient(180deg,#a2d9b4 0%,#85c79a 52%,#6ead81 100%)!important;
+  color:#113524!important;
+  border-radius:9px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.22), 0 1px 0 rgba(0,0,0,.25)!important;
+}
+
+/* Prevent text selection during rack header reordering, including empty slots. */
+.sfi-rack:not(.sfi-single) .sfi-slot-head[data-drag-track]{user-select:none;-webkit-user-select:none;cursor:grab}
+.sfi-rack:not(.sfi-single) .sfi-slot-head[data-drag-track]:active{cursor:grabbing}
+
+
+/* RC183 — scope labels, family-colour travel guides, and fully recessed slider slots. */
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets button{
+  background:transparent!important;
+  color:#868a8b!important;
+  -webkit-text-fill-color:#868a8b!important;
+  text-shadow:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalTargets button.active{
+  background:linear-gradient(180deg,#a2d9b4 0%,#85c79a 52%,#6ead81 100%)!important;
+  color:#143726!important;
+  -webkit-text-fill-color:#143726!important;
+  text-shadow:none!important;
+  border-radius:9px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.22), 0 1px 0 rgba(0,0,0,.25)!important;
+}
+
+/* Make AUX / FX scope travel guides follow the effect family colour explicitly. */
+#app #droneMachine.machine .sfAuxUniversal[data-family="DELAY"] .sfi-travel-boundary,
+.sfi-rack .sfi-slot[data-family="DELAY"] .sfi-travel-boundary{border-color:rgba(217,112,112,.78)!important}
+#app #droneMachine.machine .sfAuxUniversal[data-family="REVERB"] .sfi-travel-boundary,
+.sfi-rack .sfi-slot[data-family="REVERB"] .sfi-travel-boundary{border-color:rgba(121,204,145,.78)!important}
+#app #droneMachine.machine .sfAuxUniversal[data-family="MODULATION"] .sfi-travel-boundary,
+.sfi-rack .sfi-slot[data-family="MODULATION"] .sfi-travel-boundary{border-color:rgba(116,167,230,.82)!important}
+#app #droneMachine.machine .sfAuxUniversal[data-family="TEXTURE"] .sfi-travel-boundary,
+.sfi-rack .sfi-slot[data-family="TEXTURE"] .sfi-travel-boundary{border-color:rgba(214,195,95,.82)!important}
+
+/* Remove the pale border line and make the slot read as a recessed moulding. */
+.sfi-rack .sfi-evolution .sfi-control input:is([data-soften],[data-speed]),
+#app #droneMachine.machine .sfAuxUniversal .sfi-control input[data-speed],
+#app #droneMachine.machine .sfGlobalSpeed input,
+#app #droneMachine.machine .sfMainSoften input[type=range],
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSoften input{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  outline:none!important;
+  box-sizing:border-box!important;
+  background:linear-gradient(#0d0f11,#17191b)!important;
+  border:0!important;
+  border-radius:4px!important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.85), inset 0 0 0 1px rgba(8,10,12,.95)!important;
+}
+#app #droneMachine.machine .sfAuxUniversal .sfi-control input[data-speed],
+#app #droneMachine.machine .sfGlobalSpeed input,
+.sfi-rack .sfi-evolution .sfi-control input:is([data-soften],[data-speed]){
+  height:15px!important;
+  min-height:15px!important;
+  padding:2px!important;
+}
+#app #droneMachine.machine .sfMainSoften input[type=range],
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSoften input{
+  width:15px!important;
+  padding:2px!important;
+}
+
+.sfi-rack .sfi-evolution .sfi-control input:is([data-soften],[data-speed])::-webkit-slider-runnable-track,
+#app #droneMachine.machine .sfAuxUniversal .sfi-control input[data-speed]::-webkit-slider-runnable-track,
+#app #droneMachine.machine .sfGlobalSpeed input::-webkit-slider-runnable-track,
+#app #droneMachine.machine .sfMainSoften input[type=range]::-webkit-slider-runnable-track,
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSoften input::-webkit-slider-runnable-track{
+  background:transparent!important;border:0!important;box-shadow:none!important;height:100%!important
+}
+.sfi-rack .sfi-evolution .sfi-control input:is([data-soften],[data-speed])::-moz-range-track,
+#app #droneMachine.machine .sfAuxUniversal .sfi-control input[data-speed]::-moz-range-track,
+#app #droneMachine.machine .sfGlobalSpeed input::-moz-range-track,
+#app #droneMachine.machine .sfMainSoften input[type=range]::-moz-range-track,
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSoften input::-moz-range-track{
+  background:transparent!important;border:0!important;box-shadow:none!important;height:100%!important
+}
+
+/* Keep the global speed slot the same visual width as AUX 1 / AUX 2. */
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSpeed{
+  left:43px!important;
+  right:8px!important;
+  width:auto!important;
+}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSpeed input{width:100%!important;display:block!important}
+/* RC184: final shared gesture recess. No white outlines or legacy track bevels. */
+#app #droneMachine.machine .sfAuxUniversal .sfi-control:has(input[data-speed]),#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSpeed{box-sizing:border-box!important;width:auto!important;left:5px!important;right:5px!important;margin:0!important;grid-template-columns:36px minmax(0,1fr)!important;gap:3px!important}
+#app #droneMachine.machine .sfAuxUniversal .sfi-control:has(input[data-speed]){width:100%!important;position:relative!important;left:auto!important;right:auto!important}
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSpeed{left:10px!important;right:10px!important}
+#app #droneMachine.machine .sfAuxUniversal .sfi-control input[data-speed][type=range],#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSpeed input[type=range],#app #droneMachine.machine .sfMainSoften input[type=range],#sfInsertRackDialog.sfi-rack .sfi-evolution .sfi-control input:is([data-soften],[data-speed])[type=range]{border:0!important;outline:0!important;background:#101213!important;box-shadow:inset 0 2px 4px #000c,inset 0 0 0 1px #090a0b!important;border-radius:3px!important;padding:2px!important}
+#app #droneMachine.machine .sfAuxUniversal .sfi-control input[data-speed][type=range]::-webkit-slider-runnable-track,#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .sfGlobalSpeed input[type=range]::-webkit-slider-runnable-track,#sfInsertRackDialog.sfi-rack .sfi-evolution .sfi-control input:is([data-soften],[data-speed])[type=range]::-webkit-slider-runnable-track{border:0!important;box-shadow:none!important;background:transparent!important;height:100%!important;display:flex;align-items:center}
+#sfInsertRackDialog.sfi-rack .sfi-evolution .sfi-control input:is([data-soften],[data-speed])[type=range]::-webkit-slider-thumb{margin:0!important;transform:none!important}
+#app #droneMachine.machine .sfGlobalScope .sfGlobalTargets button:focus-visible,#app #droneMachine.machine .sfAuxUniversal input[type=range]:focus-visible,#app #droneMachine.machine .sfGlobalScope input[type=range]:focus-visible,#sfInsertRackDialog .sfi-control input[type=range]:focus-visible{outline:1px dashed #8c8f90!important;outline-offset:2px!important}
+
+#app #droneMachine.machine [data-scope-module="fxscope"].sfGlobalScope .scopeHead{width:184px!important;right:auto!important;justify-content:center!important;text-align:center!important}
+
+/* V14 Multi-Delay pilot only: large tablet-friendly editor, existing rack order stays visible after closing. */
+/* FX P2: embedded editor, fitted to the shelf without scrolling. */
+.sfi-rack .sfi-md-inline{display:block;width:100%;min-width:0;min-height:0;flex:1 1 0;border:0;border-radius:8px;background:#111213;}
+/* FXP4a: enforce a single four-column track rack, not the legacy three-column grid. */
+#sfInsertRackDialog.sfi-rack:not(.sfi-single) #sfi-slots{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);grid-auto-flow:column;align-items:stretch}
+#sfInsertRackDialog.sfi-rack:not(.sfi-single) .sfi-slot[data-family]{box-sizing:border-box;min-height:0;min-width:0;height:100%}
+#sfInsertRackDialog.sfi-rack:not(.sfi-single){--xy-key-width:clamp(35px,3.8vw,60px);--knob-fit:clamp(30px,3.1vw,54px)}
+#sfInsertRackDialog.sfi-rack:not(.sfi-single) .sfi-gesture-toggles button{font-size:clamp(7px,.53vw,9px)}
+#sfInsertRackDialog.sfi-rack:not(.sfi-single) .sfi-slot-head b{font-size:clamp(12px,1.05vw,19px);white-space:nowrap}
+
+/* FXP5 development: added texture parameters and real compressor metering. */
+#sfInsertRackDialog .sfi-gesture-params:has(>label:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 3px}
+#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-gesture-params>label:nth-child(7)) .sfi-scope{max-width:clamp(100px,calc(100vh - 650px),255px)}
+#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-gesture-params>label:nth-child(7)) .sfi-knob-face{width:min(100%,var(--knob-fit));height:auto;aspect-ratio:1}
+#sfInsertRackDialog .sfi-live-vu{padding:4px 8px;background:#1f1510;border:2px solid #141110;border-radius:5px;box-shadow:inset 0 0 8px #000;color:#e8a36e;box-sizing:border-box;min-width:0;margin:6px 0 2px}
+#sfInsertRackDialog .sfi-live-vu svg{display:block;width:100%;height:65px;max-height:65px}
+#sfInsertRackDialog .sfi-vu-head{display:flex;justify-content:space-between;align-items:center;font-size:8px;line-height:1.2;gap:4px}
+#sfInsertRackDialog .sfi-reverb-freeze-status{font-size:8px}
+#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-live-vu) .sfi-scope{max-width:clamp(110px,calc(100vh - 630px),260px)}
+@media(max-height:800px){#sfInsertRackDialog .sfi-live-vu svg{height:45px}#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-gesture-params>label:nth-child(7)) .sfi-gesture-params>.sfi-physical-knob>span{height:18px;min-height:18px}}
+
+/* Shared recorder on fallback track and AUX editors; no preview motion clock. */
+#sfInsertRackDialog .sfi-recorder{border:1px solid #101113;background:#1c1e20;border-radius:4px;padding:4px;box-shadow:inset 0 1px 5px #0009;margin:3px 0;min-width:0}
+#sfInsertRackDialog .sfi-recorder>b{display:block;font:700 8px/1.2 FXRackOrbitron,Arial,sans-serif!important;margin-bottom:3px;color:#c5c6c7}
+#sfInsertRackDialog .sfi-recorder-controls,#sfInsertRackDialog .sfi-recorder-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+#sfInsertRackDialog .sfi-recorder-controls button{box-sizing:border-box;min-width:0;min-height:26px;padding:2px 0;border:2px solid #090a0b;font:700 clamp(6px,.47vw,8px)/1.1 Arial,sans-serif!important;white-space:normal;overflow-wrap:anywhere;box-shadow:0 0 0 1px #343637,inset 0 1px #ffffff30}
+#sfInsertRackDialog .sfi-recorder-steps{grid-template-columns:repeat(16,minmax(0,1fr));gap:1px;margin-top:3px}
+#sfInsertRackDialog .sfi-recorder-steps button{box-sizing:border-box;min-width:0;height:24px;padding:1px 0;border:1px solid #090a0b;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;font:700 7px/1 Arial,sans-serif!important;box-shadow:0 0 0 1px #343637,inset 0 1px #ffffff20}
+#sfInsertRackDialog .sfi-recorder-steps i{width:7px;height:7px;max-width:70%;border-radius:50%;background:#542328;box-shadow:inset 0 1px 2px #000;border:1px solid #121213}
+#sfInsertRackDialog .sfi-recorder-steps [data-rest="true"] i{background:#aaa}
+#sfInsertRackDialog .sfi-recorder-steps .current i{background:#ed4f58;box-shadow:0 0 5px #f54}
+#sfInsertRackDialog .sfi-recorder-steps .current[data-rest="true"] i{background:#fff;box-shadow:0 0 6px #fff}
+#sfInsertRackDialog .sfi-recorder-steps span{font:700 7px/1 Arial,sans-serif!important}
+#sfInsertRackDialog .sfi-recorder-controls button.active{color:var(--fx-accent,#ffd68e)!important}
+#sfInsertRackDialog .sfi-recorder-controls button:disabled{opacity:.5}
+#sfInsertRackDialog .sfi-phase-blend{grid-column:1/-1;grid-template-columns:1fr!important;gap:2px;margin:2px 0}
+#sfInsertRackDialog .sfi-phase-blend>span{font-size:8px}
+#sfInsertRackDialog .sfi-phase-blend>input{width:100%}
+#sfInsertRackDialog .sfi-slot[data-algorithm="TAPE SYNTH SIMULATION"] .sfi-physical-knob:has(input[data-param="TONE"]) output{display:block!important;font:700 7px/1 Arial,sans-serif;white-space:nowrap;color:#e3c88a}
+/* Compact the fallback interface only; V14 Multi-Delay remains untouched. */
+#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-recorder) .sfi-evolution .sfi-scope{max-width:clamp(110px,calc(100vh - 620px),265px)}
+#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-recorder
+) .sfi-gesture-assignments{height:auto;min-height:0;margin:3px 0 1px}
+#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-recorder) .sfi-gesture-axis>b{margin:2px 0;font-size:9px}
+#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-recorder) .sfi-gesture-toggles button{height:21px;min-height:21px;max-height:21px}
+#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-recorder) .sfi-gesture-params{margin-top:5px;gap:3px}
+#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-recorder) .sfi-gesture-params>.sfi-physical-knob>span{height:18px;min-height:18px}
+#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-recorder):has(.sfi-gesture-params>label:nth-child(7)) .sfi-evolution .sfi-scope,#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-live-vu) .sfi-evolution .sfi-scope{max-width:clamp(95px,calc(100vh - 710px),220px)}
+#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-recorder):has(.sfi-gesture-params>label:nth-child(7)) .sfi-gesture-params{grid-template-columns:repeat(4,minmax(0,1fr))}
+#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-recorder):has(.sfi-gesture-params>label:nth-child(7)) .sfi-gesture-params .sfi-knob-face{width:clamp(28px,2.4vw,48px);height:clamp(28px,2.4vw,48px);max-width:100%}
+#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-recorder):has(.sfi-phase-blend) .sfi-evolution .sfi-scope{max-width:clamp(100px,calc(100vh - 670px),235px)}
+@media(max-height:800px){#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-recorder) .sfi-actions button{min-height:22px;font-size:9px;padding:2px}#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-recorder) .sfi-control{min-height:18px;margin:2px}#sfInsertRackDialog:not(.sfi-single) .sfi-slot:has(.sfi-recorder) .sfi-knob-face{width:clamp(28px,2.6vw,48px);height:clamp(28px,2.6vw,48px)}}
+
+#sfInsertRackDialog .sfi-phase-blend>output{display:block!important;font-size:8px;line-height:1;text-align:right;color:#e3c88a}
+
+.sfi-v14-error{color:#ffd39e;background:#38271d;border:1px solid #97714c;padding:5px 8px;font-size:10px;overflow-wrap:anywhere;flex-shrink:0;}
+
+/* FXP10: the four-slot carrier is neutral graphite. V14 faceplates own
+   their individual colours; the family remains metadata, not rack paint.
+   AUX panels, main track readouts and the effect documents are untouched. */
+#sfInsertRackDialog.sfi-rack:not(.sfi-single) .sfi-slot[data-family]{
+  --face-top:#303234;
+  --face-bottom:#202123;
+  --face-inset:#252729;
+  --face-edge:#57595b;
+}
+#sfInsertRackDialog.sfi-rack:not(.sfi-single) .sfi-slot-head{
+  --fx-accent:#d9d7d0;
+  background:linear-gradient(#303133,#1c1d1f);
+  border-color:#4b4d4f;
+}
+#sfInsertRackDialog.sfi-rack:not(.sfi-single) .sfi-slot-head .sfi-drag-grip{
+  color:#b6b7b6;
+}
+#sfInsertRackDialog.sfi-rack:not(.sfi-single) .sfi-slot-head .sfi-picker-trigger{
+  --picker-color:#dedbd2;
+}
+#sfInsertRackDialog.sfi-rack:not(.sfi-single) .sfi-slot-head .sfi-bypass:not(.active){
+  color:#8e8f91!important;
+  background:linear-gradient(#303133,#202123)!important;
+  border-color:#28292b!important;
+}
+#sfInsertRackDialog.sfi-rack:not(.sfi-single) .sfi-slot-head .sfi-bypass.active{
+  color:#e4e0d7!important;
+  background:linear-gradient(#444547,#28292b)!important;
+  border-color:#646668!important;
+}
+/* The catalogue is appended to document.body, outside the rack. Retain
+   the four groups and selected/focused state, without family colours. */
+.sfi-effect-menu .sfi-menu-family[data-family]{
+  --picker-color:#dedbd2;
+}
+.sfi-effect-menu button{
+  color:#dedbd2;
+}
+.sfi-effect-menu .sfi-menu-family>b{
+  color:#dedbd2;
+}
+.sfi-effect-menu button:hover,
+.sfi-effect-menu button:focus-visible,
+.sfi-effect-menu button[aria-pressed=true]{
+  background:#353739;
+  border-color:#9b9b96;
+}
+.sfi-effect-menu button:focus-visible{
+  outline:1px solid #dedbd2;
+  outline-offset:1px;
+}
+

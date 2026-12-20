@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101111" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23111111%27/%3E%3Cpath d=%27M6 9h20M6 16h20M6 23h20%27 stroke=%27%23fff0d6%27 stroke-width=%273%27/%3E%3C/svg%3E"
+    />
+    <title>GRIMISS SF Poly 12 · Alpha 2</title>
+    <link rel="stylesheet" href="src/style.css?v=20261127-sine-midi" />
+    <link rel="stylesheet" href="src/vintage.css?v=20261127-sine-midi" />
+    <link rel="stylesheet" href="src/refinement.css?v=20261127-sine-midi" />
+    <link rel="stylesheet" href="src/top-row.css?v=20261127-sine-midi" />
+    <link rel="stylesheet" href="src/hardware-standards.css?v=20261127-sine-midi" />
+    <link rel="stylesheet" href="src/precision-layout.css?v=20261127-sine-midi" />
+    <link rel="stylesheet" href="src/panel-balance.css?v=20261127-final-toprow-v2" />
+    <link rel="stylesheet" href="src/lower-row.css?v=20261127-lower-v1" />
+    <link rel="stylesheet" href="src/arpeggiator.css?v=20261128-arp-step-v1" />
+    <link rel="stylesheet" href="src/hardware-wood-knobs.css?v=20261127-align-v2" />
+    <link rel="stylesheet" href="src/wood-cheek-fix.css?v=20261127-cheeks-v4" />
+    <link rel="stylesheet" href="src/rebalanced-hardware.css?v=20261127-layout-v5" />
+    <link rel="stylesheet" href="src/lower-control-v2.css?v=20261127-lower2-v1" />
+    <link rel="stylesheet" href="src/sound-library-v2.css?v=20261127-soundlib-v2" />
+    <link rel="stylesheet" href="src/lower-control-v3.css?v=20261127-lower3-v1" />
+    <link rel="stylesheet" href="src/knob-switch-standard.css?v=20261127-knobswitch-v1" />
+    <link rel="stylesheet" href="src/oscillator-pitch-v2.css?v=20261127-oscpitch-v2" />
+    <link rel="stylesheet" href="src/lower-baseline-v1.css?v=20261127-baseline-v1" />
+    <link rel="stylesheet" href="src/octave-display-v1.css?v=20261127-octave-display-v1" />
+    <link rel="stylesheet" href="src/lfo-osc-spacing-v1.css?v=20261127-lfo-osc-spacing-v1" />
+    <link rel="stylesheet" href="src/automation-mini-trial-v1.css?v=20261128-automation-mini-trial-v1" />
+    <link rel="stylesheet" href="src/automation-mini-refinement-v2.css?v=20261128-auto-panel-v2" />
+    <link rel="stylesheet" href="src/automation-finish-lower-match-v3.css?v=20261128-auto-finish-v3" />
+    <link rel="stylesheet" href="src/automation-editor-v1.css?v=20261128-ae-morph-v2" />
+    <style>
+      .track6-analog .voice-age-control .analog-caption {
+        font-size: 9px;
+        letter-spacing: 0;
+        white-space: nowrap;
+      }
+    </style>
+    <link rel="stylesheet" href="src/combined-phase.css?v=20261128-phase-v1" />
+    <link rel="stylesheet" href="src/fx-unified-v1.css?v=20261128-fx-unified-v1" />
+    <link rel="stylesheet" href="src/voice-circuit-balance-v2.css?v=20261128-voice-circuit-fix-v3" />
+    <link rel="stylesheet" href="src/second-row-bottom-v1.css?v=20261128-bottom-eight-v1" />
+    <link rel="stylesheet" href="src/preset-initialize-v1.css?v=20261130-initialize-v1" />
+    <link rel="stylesheet" href="src/lfo-layout-trial-v1.css?v=20261130-lfo-layout-v1" />
+    <link rel="stylesheet" href="src/responsive-tone-lfo-v2.css?v=20261130-tone-v2" />
+    <link rel="stylesheet" href="src/compact-layout-arp-space-v1.css?v=20261201-compact-arp-v1" />
+    <link rel="stylesheet" href="src/header-fascia-v1.css?v=20261201-metal-header-v1" />
+    <link rel="stylesheet" href="src/header-alignment-v2.css?v=20261201-centred-header-v2" />
+    <link rel="stylesheet" href="src/spectra-layout-polish-v1.css?v=20261201-layout-polish-v2" />
+    <link rel="stylesheet" href="src/spectra-lfo-six-v1.css?v=20261201-six-wave-v1" />
+    <link rel="stylesheet" href="src/spectra-dev-v8-polish.css?v=20261201-dev-v8-polish" />
+    <link rel="stylesheet" href="src/spectra-matched-displays-v1.css?v=20261201-matched-displays-v1" />
+    <link rel="stylesheet" href="src/spectra-gui-signoff-v1.css?v=20261201-signoff-v1" />
+    <link rel="stylesheet" href="src/sf-poly-12-rubber-buttons-v1.css?v=20261201-rubber-v1" />
+    <link rel="stylesheet" href="src/sf-poly-12-finishing-v2.css?v=20261201-finishing-v2" />
+    <link rel="stylesheet" href="src/sf-poly-12-final-details-v3.css?v=20261201-details-v4" />
+    <link rel="stylesheet" href="src/sf-poly-12-header-lock-v1.css?v=20261201-brand-repair-v2" />
+    <link rel="stylesheet" href="src/sf-poly-12-screen-editors-v1.css?v=20261201-rightclose-transport" />
+    <link rel="stylesheet" href="src/sf-poly-12-preset-browser-crt-v1.css?v=20261201-banks" />
+    <link rel="stylesheet" href="src/sf-poly-12-midi-settings-v1.css?v=20261201-midi-routing" />
+  </head>
+  <body>
+    <main id="viewport">
+      <div
+        id="instrument"
+        aria-label="GRIMISS SF Poly 12 virtual analogue polysynth"
+      >
+        <header id="brand">
+          <button
+            id="patches"
+            title="Open presets and contextual synthesis settings"
+          >
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><img class="grimiss-brand-art" src="src/grimiss-ambient-reel-logo.svg?v=20261201-cream-v2" alt="GRIMISS AMBIENT" draggable="false" /><span class="grimiss" aria-label="GRIMISS AMBIENT"><svg class="grimiss-wordmark" viewBox="0 0 186 48" width="186" height="48" aria-hidden="true" focusable="false"><text x="0" y="19" textLength="186" lengthAdjust="spacingAndGlyphs">GRIMISS</text><text x="0" y="43" textLength="186" lengthAdjust="spacingAndGlyphs">AMBIENT</text></svg></span><strong style="text-transform:uppercase">SF Poly 12</strong></button
+          ><span class="subtitle">VIRTUAL ANALOG POLYSYNTH</span>
+          <div class="stripes"><i></i><i></i><i></i></div>
+          <span class="models">JUNO-106 · POLYSIX · PROPHET-5</span>
+        </header>
+        <div class="rail" style="top: 79px"></div>
+        <div class="rail" style="top: 336px"></div>
+        <div class="rail" style="top: 596px"></div>
+        <div id="panel"></div>
+        <div id="performance"></div>
+        <!-- Independent full-height physical wood pieces; no pseudo-element overlap -->
+        <div class="sf-wood-cheek sf-wood-cheek-left" aria-hidden="true"></div>
+        <div class="sf-wood-cheek sf-wood-cheek-right" aria-hidden="true"></div>
+      </div>
+    </main>
+    <footer>
+      <button id="audio">START AUDIO</button
+      ><span id="status" role="status"
+        >Click START AUDIO or play a key · A W S E D F T G Y H U J K · Space:
+        panic</span
+      ><div class="sf-midi-footer-readout" aria-label="MIDI input status">
+        <span class="sf-midi-footer-cell"><span class="sf-midi-footer-caption">MIDI CHANNEL</span><strong id="midi-channel-label">OMNI</strong></span>
+        <span class="sf-midi-footer-cell sf-midi-footer-device"><span class="sf-midi-footer-caption">MIDI CONTROLLER</span><strong id="midi-controller-label">NOT CONNECTED</strong></span>
+      </div><button id="midi-settings-open" type="button">MIDI SETTINGS</button><button id="midi">CONNECT MIDI</button><button id="panic">PANIC</button
+      ><span>ALPHA 2</span>
+    </footer>
+    <div id="midi-settings-popup" class="sf-midi-overlay" hidden>
+      <section class="sf-midi-window" role="dialog" aria-modal="false" aria-labelledby="sf-midi-heading">
+        <header class="sf-midi-window-head">
+          <h2 id="sf-midi-heading">MIDI SETTINGS</h2>
+          <button type="button" class="sf-midi-close" id="midi-settings-close" aria-label="Close MIDI settings">×</button>
+        </header>
+        <div class="sf-midi-form">
+          <label for="midi-device-select">MIDI CONTROLLER</label>
+          <select id="midi-device-select"></select>
+          <label for="midi-channel-select">MIDI CHANNEL</label>
+          <select id="midi-channel-select"></select>
+          <p id="midi-settings-hint" role="status">No MIDI inputs detected.</p>
+        </div>
+      </section>
+    </div>
+    <dialog id="patch-dialog">
+      <form method="dialog">
+        <button class="close" aria-label="Close patch manager">×</button>
+      </form>
+      <h2>GRIMISS SF Poly 12</h2>
+      <label
+        >Patch
+        <select id="preset"></select
+      ></label>
+      <div class="actions">
+        <button id="save">Save as…</button><button id="rename">Rename</button
+        ><button id="delete">Delete user patch</button
+        ><button id="init">Initialize</button
+        ><button id="export">Export JSON</button
+        ><label class="file"
+          >Import JSON<input
+            id="import"
+            type="file"
+            accept="application/json,.json"
+        /></label>
+      </div>
+      <p id="patch-status" role="status"></p>
+      <h3>Oscillator interaction & modulation</h3>
+      <p class="hint">
+        Contextual settings for features without dedicated controls on the
+        approved panel.
+      </p>
+      <div id="context-controls"></div>
+      <p class="hint">
+        SHIFT-click, double-click or long-press UP selects UP/DOWN arpeggiation.
+        Chorus I and II can be enabled simultaneously by clicking both buttons. Pitch wheel springs to centre.
+        MIDI: notes, pitch bend, CC1 modulation, CC64 sustain, CC120/123 panic.
+        Patch changes stop notes and transports. Clicking SF Poly 12 opens this
+        panel.
+      </p>
+    </dialog>
+    <script type="module" src="src/app.js?v=20261201-midi-routing"></script>
+    <script type="module" src="src/headers.js?v=20261201-no-stretch-v2"></script>
+    <script src="src/spectra-final-layout-v1.js?v=20261201-brand-repair-v2" defer></script>
+    <script src="src/sf-poly-12-focused-layout-approved-v2.js?v=20261201-user-json-v3" defer></script>
+  </body>
+</html>

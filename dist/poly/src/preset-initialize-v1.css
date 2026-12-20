@@ -1,0 +1,22 @@
+/* Preset browser: persistent, discoverable full reset alongside search.
+   Keeps Initialize separate from the sound-first Strings/Pads categories. */
+#patch-dialog .preset-browser-initialize{
+  flex:0 0 auto;
+  appearance:none;
+  min-height:29px;
+  padding:0 12px;
+  border:1px solid #6f858e;
+  border-radius:3px;
+  background:linear-gradient(180deg,#454a4b,#24292b 58%,#101417);
+  color:#eee6d6;
+  box-shadow:inset 0 1px #ffffff27,0 2px 3px #0007;
+  font:700 10px/26px Arial,sans-serif;
+  letter-spacing:.45px;
+  cursor:pointer;
+}
+#patch-dialog .preset-browser-initialize:hover,
+#patch-dialog .preset-browser-initialize:focus-visible{
+  border-color:#69b9e5;
+  color:#ffffff;
+  outline-offset:2px;
+}

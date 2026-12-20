@@ -1,0 +1,1681 @@
+let seqMode = false, seqRunning = false, seqPaused = false;
+import { preparedRegion } from "./audio/region.js";
+import { modeOf, studio, padDefaults } from "./v2/model.js";
+import { StudioUI } from "./v2/ui.js";
+import { installViewportFit } from "./viewport.js";
+import { MidiEditor } from "./midi-editor.js";
+let midiEditor;
+import { loadDemoSamples } from "./audio/demo.js";
+import { audioInput } from "./audio/input.js";
+import { MidiLearn } from "./midi.js";
+import { hardwareMarkup } from "./interface.js";
+import { pads, randomCounts, settings } from "./state.js";
+import { engine } from "./audio/engine.js";
+let selected = 0, clipboard = null;
+let history = [], future = [];
+let sr = 12000, bits = 10, delayOn = false, reverbOn = false, delayAmount = 0.25, reverbAmount = 0.2;
+const $ = (q)=>document.querySelector(q);
+loadDemoSamples();
+document.querySelector("#app").innerHTML = hardwareMarkup();
+$("#stretch").closest("label").title = "Non-destructive granular time stretch";
+$("#rec").title = "Record connected audio input into selected pad";
+function message(s) {
+    $("#status").textContent = s;
+}
+function checkpoint() {
+    history.push(pads.map((p)=>({
+            ...p
+        })));
+    if (history.length > 40) history.shift();
+    future = [];
+}
+function apply(snapshot) {
+    snapshot.forEach((s, i)=>{
+        pads[i] = {
+            ...s
+        };
+        engine.changed(i);
+    });
+    render();
+}
+function select(id) {
+    selected = (id + 9) % 9;
+    render();
+}
+function render() {
+    midiEditor?.refresh();
+    midiEditor?.changed();
+    const p = pads[selected];
+    $("#lcd-number").textContent = String(selected + 1).padStart(2, "0");
+    $("#lcd-name").textContent = p.name;
+    $("#loop").textContent = modeOf(p) === "CYCLE" ? "SEQUENCE" : modeOf(p);
+    $("#play-count").value = String(p.play);
+    $("#rest-count").value = String(p.rest);
+    for (const key of [
+        "start",
+        "end",
+        "speed",
+        "stretch"
+    ]){
+        $("#" + key).value = String(p[key] ?? 1);
+        updateKnob(key);
+    }
+    $("#pad-level").value = String(p.level);
+    document.querySelectorAll(".pad").forEach((el)=>{
+        const id = Number(el.dataset.pad), pad = pads[id];
+        el.classList.toggle("selected", id === selected);
+        el.querySelector(".sample-name").textContent = pad.name;
+        el.querySelector('[data-count="play"] span').textContent = String(pad.play).padStart(2, "0");
+        el.querySelector('[data-count="rest"] span').textContent = String(pad.rest).padStart(2, "0");
+    });
+    $("#f1").classList.toggle("active", p.reverse);
+    $("#undo").toggleAttribute("disabled", !history.length);
+    $("#redo").toggleAttribute("disabled", !future.length);
+    for (const [id, value] of [
+        [
+            "tune",
+            p.pitch ?? 0
+        ],
+        [
+            "attack",
+            p.fadeIn ?? 0
+        ],
+        [
+            "release",
+            p.fadeOut ?? 0
+        ]
+    ]){
+        $("#" + id).value = String(value);
+        updateKnob(id);
+    }
+    drawWave();
+}
+function updateKnob(id) {
+    const input = $("#" + id);
+    const angle = (Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min)) * 270 - 135;
+    input.parentElement.style.setProperty("--angle", `${angle}deg`);
+    const out = $("#" + id + "-value");
+    out.textContent = id === "sr" ? `${(Number(input.value) / 1000).toFixed(1)}k` : id === "bits" ? input.value : id === "speed" || id === "stretch" ? `${Number(input.value).toFixed(2)}×` : id === "start" || id === "end" ? `${Math.round(Number(input.value) * 100)}%` : Number(input.value).toFixed(2);
+}
+function drawWave() {
+    const canvas = $("#waveform"), ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, 780, 66);
+    const p = pads[selected];
+    ctx.fillStyle = "#f4c65e";
+    if (!p.buffer) {
+        ctx.font = "20px monospace";
+        ctx.fillText("LOAD WAV → READY TO SAMPLE", 45, 41);
+        return;
+    }
+    const data = p.buffer.getChannelData(0);
+    ctx.fillStyle = "#49320e";
+    ctx.fillRect(0, 0, 780 * (p.reverse ? 1 - p.end : p.start), 66);
+    ctx.fillRect(780 * (p.reverse ? 1 - p.start : p.end), 0, 780 * (p.reverse ? p.start : 1 - p.end), 66);
+    ctx.strokeStyle = "#ffc65a";
+    ctx.beginPath();
+    for(let x = 0; x < 780; x++){
+        let peak = 0;
+        const from = Math.floor(x * data.length / 780), to = Math.floor((x + 1) * data.length / 780);
+        for(let i = from; i < to; i += Math.max(1, Math.floor((to - from) / 80)))peak = Math.max(peak, Math.abs(data[p.reverse ? data.length - 1 - i : i]));
+        ctx.moveTo(x, 33 - peak * 30);
+        ctx.lineTo(x, 33 + peak * 30);
+    }
+    ctx.stroke();
+    ctx.fillStyle = "#efffb9";
+    ctx.fillRect(780 * (p.reverse ? 1 - p.end : p.start), 0, 2, 66);
+    ctx.fillRect(780 * (p.reverse ? 1 - p.start : p.end) - 2, 0, 2, 66);
+    const dur = p.buffer.duration;
+    const a = 780 * (p.reverse ? 1 - p.end : p.start), b = 780 * (p.reverse ? 1 - p.start : p.end);
+    ctx.strokeStyle = "#fff0cb";
+    ctx.beginPath();
+    ctx.moveTo(a, 64);
+    ctx.lineTo(Math.min(b, a + 780 * (p.fadeIn ?? 0) / dur), 3);
+    ctx.lineTo(Math.max(a, b - 780 * (p.fadeOut ?? 0) / dur), 3);
+    ctx.lineTo(b, 64);
+    ctx.stroke();
+    const position = engine.playbackPosition(selected);
+    if (position !== undefined) {
+        ctx.fillStyle = "#fff6cb";
+        ctx.fillRect(((p.reverse ? 1 - p.end : p.start) + position * (p.end - p.start)) * 780, 0, 2, 66);
+    }
+}
+async function safely(fn) {
+    try {
+        await fn();
+    } catch (e) {
+        message(e instanceof Error ? e.message : String(e));
+        console.error(e);
+    }
+}
+async function ready() {
+    await engine.init();
+    engine.degrade(sr, bits);
+    engine.volume(Number($("#master").value));
+    engine.effects("delay", delayOn, delayAmount);
+    engine.effects("reverb", reverbOn, reverbAmount);
+}
+$("#load").onclick = ()=>$("#file").click();
+$("#file").onchange = ()=>safely(async ()=>{
+        const input = $("#file");
+        const files = Array.from(input.files ?? []);
+        checkpoint();
+        for(let i = 0; i < Math.min(files.length, 9); i++){
+            const id = (selected + i) % 9;
+            if (!/\.wav$/i.test(files[i].name)) throw new Error("Please choose a WAV file");
+            if (pads[id].buffer && !confirm(`Replace audio on pad ${id + 1}?`)) continue;
+            await engine.import(files[i], id);
+        }
+        await ready();
+        render();
+        message(`${files.length} WAV LOADED · CLICK PAD TO PLAY`);
+        input.value = "";
+    });
+document.querySelectorAll("[data-trigger]").forEach((el)=>el.onclick = (e)=>safely(async ()=>{
+            const id = Number(el.dataset.trigger);
+            select(id);
+            if (recordBusy) return;
+            if (audioInput.recording) {
+                if (recordPad === id) await finishRecording();
+                else message("FINISH RECORDING ON PAD " + (recordPad + 1));
+                return;
+            }
+            if (!pads[id].buffer && !midiEditor?.timeline.armed) {
+                $("#rec").click();
+                return;
+            }
+            await ready();
+            if (midiEditor?.timeline.armed) {
+                if (e.detail === 0) {
+                    await midiEditor.perform(selected, 1, `click:${selected}`);
+                    midiEditor.release(`click:${selected}`);
+                }
+                return;
+            }
+            await engine.trigger(selected, e.shiftKey);
+            message(pads[selected].buffer ? "PAD " + String(selected + 1).padStart(2, "0") + " · " + (pads[selected].armed ? "CYCLE ARMED" : "ONE SHOT / DISARMED") : "PRESS LOAD TO IMPORT A WAV");
+        }));
+document.querySelectorAll("[data-trigger]").forEach((el)=>{
+    el.onpointerdown = (e)=>{
+        if (!midiEditor?.timeline.armed || e.button !== 0) return;
+        const id = Number(el.dataset.trigger);
+        select(id);
+        el.setPointerCapture(e.pointerId);
+        safely(()=>midiEditor.perform(id, 1, `pointer:${e.pointerId}`, midiEditor.audioTime(e.timeStamp)));
+    };
+    el.onpointerup = (e)=>midiEditor?.release(`pointer:${e.pointerId}`, midiEditor.audioTime(e.timeStamp));
+    el.onpointercancel = (e)=>midiEditor?.release(`pointer:${e.pointerId}`);
+});
+function randomize(id) {
+    checkpoint();
+    Object.assign(pads[id], randomCounts());
+    engine.changed(id);
+    render();
+    message("RND · COUNTS SET UNTIL CHANGED");
+}
+document.querySelectorAll("[data-rnd]").forEach((el)=>el.onclick = ()=>randomize(Number(el.dataset.rnd)));
+$("#lcd-rnd").onclick = ()=>randomize(selected);
+document.querySelectorAll("[data-count]").forEach((el)=>el.onclick = ()=>{
+        select(Number(el.dataset.id));
+        const key = el.dataset.count === "play" ? "play-count" : "rest-count";
+        $("#" + key).focus();
+        $("#" + key).select();
+    });
+for (const key of [
+    "play",
+    "rest"
+]){
+    $("#" + key + "-count").onchange = ()=>{
+        const value = Number($("#" + key + "-count").value);
+        if (!Number.isFinite(value)) {
+            render();
+            return;
+        }
+        checkpoint();
+        pads[selected][key] = Math.max(key === "play" ? 1 : 0, Math.min(99, Math.round(value)));
+        engine.changed(selected);
+        render();
+    };
+}
+$("#loop").onclick = ()=>{
+    checkpoint();
+    const p = pads[selected], modes = [
+        "ONE SHOT",
+        "LOOP",
+        "CYCLE"
+    ];
+    p.mode = modes[(modes.indexOf(modeOf(p)) + 1) % 3];
+    p.loop = p.mode !== "ONE SHOT";
+    if (p.mode === "LOOP" && p.crossfade === undefined) p.crossfade = 0.01;
+    if (!p.loop) {
+        engine.cancel(selected);
+        p.armed = false;
+    }
+    engine.changed(selected);
+    render();
+};
+for (const key of [
+    "start",
+    "end",
+    "speed",
+    "stretch"
+]){
+    $("#" + key).onpointerdown = ()=>checkpoint();
+    $("#" + key).oninput = ()=>{
+        const p = pads[selected], v = Number($("#" + key).value);
+        p[key] = key === "start" ? Math.min(p.end - 0.001, v) : key === "end" ? Math.max(p.start + 0.001, v) : v;
+        engine.changed(selected);
+        render();
+    };
+}
+$("#f0").onclick = ()=>{
+    message("TRIM · START / END SET THE AUDIBLE REGION");
+    $("#start").focus();
+};
+$("#f1").onclick = ()=>{
+    checkpoint();
+    pads[selected].reverse = !pads[selected].reverse;
+    engine.changed(selected);
+    render();
+    message(pads[selected].reverse ? "REVERSE ON" : "REVERSE OFF");
+};
+$("#f2").onclick = ()=>$("#speed").focus();
+$("#f3").onclick = ()=>{
+    $("#stretch").focus();
+    message("GRANULAR STRETCH · EDIT FOR PITCH / FADES");
+};
+$("#f4").onclick = ()=>$("#sr").focus();
+$("#f5").onclick = ()=>$("#delay").focus();
+async function playTransport() {
+    if (engine.clockSource === "dm") return;
+    if (seqMode) {
+        await startSteps();
+        return;
+    }
+    if (v2UI?.song.playing) {
+        if (v2UI.song.paused) await v2UI.song.pause();
+        return;
+    }
+    await midiEditor.play();
+}
+async function pauseTransport() {
+    if (engine.clockSource === "dm") return;
+    if (seqMode) {
+        await toggleStepPause();
+        return;
+    }
+    if (v2UI?.song.playing) {
+        await v2UI.song.pause();
+        return;
+    }
+    if (engine.status === "paused") await midiEditor.play();
+    else await midiEditor.pause();
+}
+async function stopTransport() {
+    seqRunning = false;
+    seqPaused = false;
+    if (v2UI?.song.playing || v2UI?.song.pending) await v2UI.song.stop();
+    else await midiEditor.stop();
+}
+$("#play").onclick = ()=>safely(async ()=>{
+        await ready();
+        await playTransport();
+        message("TRANSPORT · PLAY");
+    });
+$("#pause").onclick = ()=>safely(()=>pauseTransport());
+$("#stop").onclick = ()=>safely(async ()=>{
+        if (v2UI?.inputOwned) await v2UI.finishHeld();
+        else await finishRecording();
+        if (v2UI?.resampling) await v2UI.finishResample();
+        await stopTransport();
+        await engine.stopAndDisarm();
+        render();
+        message("STOP · ALL PADS DISARMED");
+    });
+$("#master").oninput = ()=>{
+    engine.volume(Number($("#master").value));
+    updateKnob("master");
+};
+updateKnob("master");
+$("#pad-level").oninput = ()=>engine.level(selected, Number($("#pad-level").value));
+for (const id of [
+    "sr",
+    "bits"
+])$("#" + id).oninput = ()=>{
+    sr = Number($("#sr").value);
+    bits = Number($("#bits").value);
+    engine.degrade(sr, bits);
+    updateKnob(id);
+};
+for (const [id, rate, depth] of [
+    [
+        "era80",
+        26000,
+        12
+    ],
+    [
+        "era90",
+        44100,
+        16
+    ],
+    [
+        "era00",
+        48000,
+        24
+    ]
+]){
+    $("#" + id).onclick = ()=>{
+        sr = rate;
+        bits = depth;
+        $("#sr").value = String(sr);
+        $("#bits").value = String(bits);
+        Object.assign(studio.fx, {
+            characterBypass: false,
+            bandwidth: id === "era80" ? 10500 : id === "era90" ? 18500 : 22000,
+            saturation: id === "era80" ? 0.18 : id === "era90" ? 0.035 : 0
+        });
+        engine.setFX(studio.fx);
+        engine.degrade(sr, bits);
+        [
+            "era80",
+            "era90",
+            "era00"
+        ].forEach((x)=>$("#" + x).classList.toggle("lit", x === id));
+        updateKnob("sr");
+        updateKnob("bits");
+    };
+}
+for (const kind of [
+    "delay",
+    "reverb"
+]){
+    $("#" + kind + "-on").onclick = ()=>{
+        if (kind === "delay") delayOn = !delayOn;
+        else reverbOn = !reverbOn;
+        const on = kind === "delay" ? delayOn : reverbOn;
+        $("#" + kind + "-on").classList.toggle("lit", on);
+        engine.effects(kind, on, kind === "delay" ? delayAmount : reverbAmount);
+    };
+    $("#" + kind).oninput = ()=>{
+        const value = Number($("#" + kind).value);
+        if (kind === "delay") delayAmount = value;
+        else reverbAmount = value;
+        updateKnob(kind);
+        engine.effects(kind, kind === "delay" ? delayOn : reverbOn, value);
+    };
+}
+$("#copy").onclick = ()=>{
+    clipboard = settings(pads[selected]);
+    message("PAD SETTINGS COPIED · AUDIO RETAINED ON ORIGINAL PAD");
+};
+$("#paste").onclick = ()=>{
+    if (!clipboard) return message("COPY PAD SETTINGS FIRST");
+    checkpoint();
+    const { id, name, ...s } = clipboard;
+    Object.assign(pads[selected], padDefaults, s, {
+        mode: modeOf(clipboard)
+    });
+    engine.changed(selected);
+    render();
+    message("PAD SETTINGS PASTED");
+};
+$("#undo").onclick = ()=>{
+    const previous = history.pop();
+    if (previous) {
+        future.push(pads.map((p)=>({
+                ...p
+            })));
+        apply(previous);
+    }
+};
+$("#redo").onclick = ()=>{
+    const next = future.pop();
+    if (next) {
+        history.push(pads.map((p)=>({
+                ...p
+            })));
+        apply(next);
+    }
+};
+$("#clear").onclick = ()=>{
+    checkpoint();
+    engine.cancel(selected);
+    Object.assign(pads[selected], {
+        buffer: null,
+        name: "Empty Pad",
+        armed: false
+    });
+    render();
+    message("PAD AUDIO CLEARED · CANNOT UNDO AUDIO REMOVAL");
+};
+$("#save").title = "Save complete project + audio. Shift-click exports legacy settings.";
+$("#save").onclick = (event)=>{
+    if (!event.shiftKey) {
+        safely(()=>midiEditor.exportProject());
+        return;
+    }
+    const blob = new Blob([
+        JSON.stringify({
+            product: "GMC-9000",
+            pads: pads.map(settings),
+            sr,
+            bits,
+            delayOn,
+            reverbOn,
+            delayAmount,
+            reverbAmount
+        }, null, 2)
+    ], {
+        type: "application/json"
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "GMC-9000-settings.json";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+    message("SETTINGS EXPORTED · WAV AUDIO NOT INCLUDED");
+};
+$("#menu").onclick = ()=>{
+    $("#menu-dialog").showModal();
+};
+$("#edit").onclick = ()=>message("EDIT · F2 REVERSE / START / END / SPEED");
+$("#left").onclick = ()=>select(selected - 1);
+$("#right").onclick = ()=>select(selected + 1);
+$("#up").onclick = ()=>select(selected + 3);
+$("#down").onclick = ()=>select(selected - 3);
+$("#data-wheel").onclick = ()=>select(selected + 1);
+$("#data-wheel").onwheel = (e)=>{
+    e.preventDefault();
+    checkpoint();
+    pads[selected].play = Math.max(1, Math.min(99, pads[selected].play + (e.deltaY < 0 ? 1 : -1)));
+    engine.changed(selected);
+    render();
+};
+window.addEventListener("keydown", (e)=>{
+    if (v2UI?.exporting || e.repeat || e.ctrlKey || e.altKey || e.metaKey || e.target.matches("input,select,textarea,[contenteditable=true]") || $("#menu-dialog").open || $("#midi-editor")?.open) return;
+    const digit = /^Numpad[1-9]$/.test(e.code) ? e.code.slice(-1) : e.key;
+    if (/^[1-9]$/.test(digit)) {
+        e.preventDefault();
+        select(Number(digit) - 1);
+        safely(async ()=>{
+            await ready();
+            const id = Number(digit) - 1;
+            if (midiEditor.timeline.armed) await midiEditor.perform(id, 1, `key:${e.code}`, midiEditor.audioTime(e.timeStamp));
+            else await engine.trigger(id, e.shiftKey);
+        });
+    }
+    if (e.code === "Space") {
+        e.preventDefault();
+        safely(async ()=>{
+            await ready();
+            if (engine.status === "playing") await pauseTransport();
+            else await playTransport();
+        });
+    }
+});
+window.addEventListener("keyup", (e)=>midiEditor?.release(`key:${e.code}`, midiEditor.audioTime(e.timeStamp)));
+const padPeaks = new WeakMap();
+function drawPadPreview(el, p, position) {
+    let canvas = el.querySelector(".pad-wave");
+    if (!canvas) {
+        canvas = document.createElement("canvas");
+        canvas.className = "pad-wave";
+        canvas.width = 220;
+        canvas.height = 64;
+        canvas.setAttribute("aria-hidden", "true");
+        el.querySelector(".pad-state").before(canvas);
+    }
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.clearRect(0, 0, 220, 64);
+    if (!p.buffer) return;
+    let peaks = padPeaks.get(p.buffer);
+    if (!peaks) {
+        peaks = new Float32Array(220);
+        const data = p.buffer.getChannelData(0);
+        for(let x = 0; x < 220; x++){
+            const a = Math.floor(x * data.length / 220);
+            const b = Math.floor((x + 1) * data.length / 220);
+            for(let j = a; j < b; j += Math.max(1, Math.floor((b - a) / 96)))peaks[x] = Math.max(peaks[x], Math.abs(data[j]));
+        }
+        padPeaks.set(p.buffer, peaks);
+    }
+    ctx.strokeStyle = "#efb94d";
+    ctx.beginPath();
+    for(let x = 0; x < 220; x++){
+        const h = Math.max(1, peaks[p.reverse ? 219 - x : x] * 29);
+        ctx.moveTo(x + .5, 32 - h);
+        ctx.lineTo(x + .5, 32 + h);
+    }
+    ctx.stroke();
+    ctx.fillStyle = "transparent";
+    ctx.fillRect(0, 0, p.start * 220, 64);
+    ctx.fillRect(p.end * 220, 0, (1 - p.end) * 220, 64);
+    if (position !== undefined) {
+        ctx.fillStyle = "#fff1bd";
+        ctx.fillRect(((p.reverse ? 1 - p.end : p.start) + position * (p.end - p.start)) * 220, 0, 2, 64);
+    }
+}
+installViewportFit();
+setInterval(()=>{
+    document.querySelectorAll(".pad").forEach((el)=>{
+        const id = Number(el.dataset.pad), p = pads[id], phase = engine.phase(id);
+        el.classList.toggle("empty", !p.buffer);
+        el.classList.toggle("capturing", audioInput.recording && recordPad === id);
+        drawPadPreview(el, p, engine.playbackPosition(id));
+        el.classList.toggle("playing", engine.playbackPosition(id) !== undefined && engine.context?.state === "running");
+        const modeLabel = el.querySelector(".pad-mode-label") ?? (()=>{
+            const n = document.createElement("span");
+            n.className = "pad-mode-label";
+            el.querySelector(".pad-heading").append(n);
+            return n;
+        })();
+        const modeText = seqMode ? "ONE SHOT" : p.buffer ? p.pingPong ? "PING PONG" : p.reverse && modeOf(p) !== "CYCLE" ? "REVERSE" : modeOf(p) === "CYCLE" ? "SEQUENCE" : modeOf(p) : "";
+        if (modeLabel.textContent !== modeText) modeLabel.textContent = modeText;
+        el.querySelector(".pad-state").textContent = !p.buffer ? audioInput.recording && recordPad === id ? "RECORDING · TAP TO FINISH" : "TAP TO RECORD" : !p.armed ? `${p.buffer.duration.toFixed(2)} SEC · READY` : engine.status === "paused" ? `${p.buffer.duration.toFixed(2)} SEC · PAUSED` : engine.status === "stopped" ? `${p.buffer.duration.toFixed(2)} SEC · READY` : phase?.audible ? `${p.buffer.duration.toFixed(2)} SEC · PLAYING` : `${p.buffer.duration.toFixed(2)} SEC · REST`;
+    });
+    $("#play").classList.toggle("lit", engine.status === "playing");
+    $("#pause").classList.toggle("lit", engine.status === "paused");
+    $("#engine-state").textContent = engine.context ? `AUDIO ${engine.status.toUpperCase()} · ${engine.context.sampleRate / 1000} kHz` : "AUDIO STANDBY";
+    drawWave();
+}, 60);
+for (const id of [
+    "start",
+    "end",
+    "speed",
+    "stretch",
+    "sr",
+    "bits",
+    "delay",
+    "reverb"
+])updateKnob(id);
+render();
+export const transport = {
+    play: ()=>playTransport(),
+    pause: ()=>pauseTransport(),
+    stop: ()=>stopTransport(),
+    trigger: (pad)=>{
+        if (!Number.isInteger(pad) || pad < 0 || pad > 8) throw new RangeError("Pad must be 0–8");
+        return engine.trigger(pad, true);
+    }
+};
+let recordPad = 0, recordBusy = false;
+let overdubSource = null;
+function ioMessage(text) {
+    $("#io-status").textContent = text;
+    message(text);
+}
+async function refreshDevices() {
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    for (const [id, kind] of [
+        [
+            "audio-input",
+            "audioinput"
+        ],
+        [
+            "audio-output",
+            "audiooutput"
+        ]
+    ]){
+        const select = $("#" + id), value = select.value;
+        select.replaceChildren(new Option("System default", ""));
+        devices.filter((d)=>d.kind === kind).forEach((d, i)=>select.add(new Option(d.label || `${kind} ${i + 1}`, d.deviceId)));
+        select.value = Array.from(select.options).some((o)=>o.value === value) ? value : "";
+    }
+    const output = engine.context;
+    $("#audio-output").disabled = true;
+    $("#output-support").textContent = false ? "Choose the output interface above. No input monitoring unless enabled." : "Output selection unavailable: choose your audio interface in Windows Settings → System → Sound.";
+}
+$("#devices").onclick = ()=>safely(async ()=>{
+        await ready();
+        if (!navigator.mediaDevices?.getUserMedia) throw new Error("Audio input requires HTTPS and a supported browser");
+        const stream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+        stream.getTracks().forEach((t)=>t.stop());
+        await refreshDevices();
+    });
+$("#input-connect").onclick = ()=>safely(async ()=>{
+        await ready();
+        await audioInput.connect($("#audio-input").value);
+        $("#monitor").checked = false;
+        await refreshDevices();
+        ioMessage("INPUT CONNECTED · MONITOR OFF · REC TO CAPTURE");
+    });
+$("#input-disconnect").onclick = ()=>safely(()=>{
+        audioInput.disconnect();
+        $("#monitor").checked = false;
+        ioMessage("INPUT DISCONNECTED");
+    });
+$("#monitor").onchange = ()=>{
+    const box = $("#monitor");
+    if (!audioInput.stream) {
+        box.checked = false;
+        ioMessage("Connect an input first");
+        return;
+    }
+    audioInput.monitoring(box.checked);
+};
+$("#audio-output").onchange = ()=>safely(async ()=>{
+        await ready();
+        const c = engine.context;
+        if (!c.setSinkId) throw new Error("Choose your output in Windows sound settings");
+        await c.setSinkId($("#audio-output").value);
+        ioMessage("AUDIO OUTPUT SELECTED");
+    });
+async function finishRecording() {
+    if (!audioInput.recording || recordBusy) return;
+    recordBusy = true;
+    try {
+        let buffer = await audioInput.stop();
+        if (buffer && overdubSource?.buffer) {
+            const old = overdubSource, original = preparedRegion({
+                ...old,
+                fadeIn: Math.max(old.fadeIn ?? 0, 1 / old.buffer.sampleRate)
+            });
+            const c = new OfflineAudioContext(2, Math.ceil(Math.max(buffer.duration, (old.end - old.start) * old.buffer.duration * (old.stretch ?? 1) / old.speed) * buffer.sampleRate), buffer.sampleRate);
+            const source = c.createBufferSource();
+            source.buffer = original;
+            source.playbackRate.value = old.speed;
+            source.connect(c.destination);
+            source.start(0, original === old.buffer ? (old.reverse ? 1 - old.end : old.start) * old.buffer.duration : 0, original === old.buffer ? (old.end - old.start) * old.buffer.duration : original.duration);
+            const mic = c.createBufferSource();
+            mic.buffer = buffer;
+            mic.connect(c.destination);
+            mic.start();
+            buffer = await c.startRendering();
+        }
+        const wasOverdub = !!overdubSource;
+        overdubSource = null;
+        if (buffer) {
+            checkpoint();
+            engine.cancel(recordPad);
+            Object.assign(pads[recordPad], {
+                buffer,
+                name: wasOverdub ? `Overdub ${recordPad + 1}` : `Recording ${recordPad + 1}`,
+                start: 0,
+                end: 1,
+                armed: false,
+                ...wasOverdub ? {
+                    pitch: 0,
+                    stretch: 1,
+                    reverse: false,
+                    fadeIn: 0,
+                    fadeOut: 0,
+                    crossfade: 0.01
+                } : {}
+            });
+            render();
+            ioMessage(`RECORDED ${buffer.duration.toFixed(2)} SEC TO PAD ${recordPad + 1}`);
+        } else ioMessage("No input audio captured");
+    } finally{
+        recordBusy = false;
+        $("#rec").classList.remove("recording");
+    }
+}
+$("#rec").onclick = ()=>safely(async ()=>{
+        if (v2UI?.inputOwned) {
+            await v2UI.finishHeld();
+            return;
+        }
+        if (recordBusy) return;
+        if (audioInput.recording) {
+            await finishRecording();
+            return;
+        }
+        recordBusy = true;
+        try {
+            await ready();
+            recordPad = selected;
+            await stopTransport();
+            if (pads[recordPad].buffer && !overdubSource && !confirm("Replace selected pad audio?")) return;
+            if (!audioInput.source) await audioInput.connect($("#audio-input").value);
+            await audioInput.start();
+            if (overdubSource) await engine.trigger(recordPad, true);
+            $("#rec").classList.add("recording");
+            ioMessage(`RECORDING INPUT TO PAD ${recordPad + 1} · REC / STOP TO FINISH`);
+        } catch (error) {
+            overdubSource = null;
+            throw error;
+        } finally{
+            recordBusy = false;
+        }
+    });
+$("#overdub").onclick = ()=>{
+    if (audioInput.recording) {
+        $("#rec").click();
+        return;
+    }
+    const p = pads[selected];
+    if (!p.buffer) {
+        message("Load or record a sample before overdubbing");
+        return;
+    }
+    overdubSource = {
+        ...p
+    };
+    $("#rec").click();
+};
+const midi = new MidiLearn((target, value, trigger, info)=>{
+    if (v2UI?.exporting) return;
+    safely(async ()=>{
+        if (target.startsWith("pad:")) {
+            if (info?.release) {
+                midiEditor?.release(info.key, midiEditor.audioTime(info.timestamp));
+                return;
+            }
+            if (!trigger) return;
+            const id = Number(target.split(":")[1]);
+            if (!Number.isInteger(id) || id < 0 || id > 8) return;
+            select(id);
+            await ready();
+            if (midiEditor.timeline.armed) await midiEditor.perform(id, value, info?.key ?? `midi:${id}`, info ? midiEditor.audioTime(info.timestamp) : undefined);
+            else await engine.trigger(id, true, value);
+            return;
+        }
+        if (target === "level") {
+            engine.level(selected, value);
+            render();
+            return;
+        }
+        const id = target === "master" ? "master" : target;
+        const input = document.getElementById(id);
+        if (!input || input.type !== "range" && input.type !== "number") return;
+        const min = Number(input.min), max = Number(input.max), step = Number(input.step) || 1;
+        input.value = String(min + Math.round(value * (max - min) / step) * step);
+        input.dispatchEvent(new Event(input.type === "number" ? "change" : "input", {
+            bubbles: true
+        }));
+    });
+}, (text)=>{
+    $("#midi-status").textContent = text;
+});
+$("#midi-connect").onclick = ()=>safely(async ()=>{
+        await ready();
+        await midi.connect();
+    });
+$("#midi-learn").onclick = ()=>{
+    if (!midi.access) {
+        $("#midi-status").textContent = "Connect MIDI first";
+        return;
+    }
+    midi.learning = $("#midi-target").value;
+    $("#midi-status").textContent = `Learning ${midi.learning}: press a note or move a CC controller`;
+};
+$("#midi-clear").onclick = ()=>midi.clear();
+$("#midi-target").onchange = ()=>{
+    midi.learning = null;
+};
+$("#menu-dialog").addEventListener("close", ()=>{
+    midi.learning = null;
+});
+window.addEventListener("pagehide", ()=>{
+    audioInput.stream?.getTracks().forEach((t)=>t.stop());
+});
+midiEditor = new MidiEditor({
+    ready,
+    render,
+    canLoad: ()=>!audioInput.recording && !recordBusy && !v2UI?.resampling && !v2UI?.inputOwned,
+    globals: ()=>({
+            sr,
+            bits,
+            master: Number($("#master").value),
+            delayOn,
+            reverbOn,
+            delayAmount,
+            reverbAmount
+        }),
+    applyGlobals: (g, when = engine.context?.currentTime ?? 0)=>{
+        sr = g.sr;
+        bits = g.bits;
+        delayOn = g.delayOn;
+        reverbOn = g.reverbOn;
+        delayAmount = g.delayAmount;
+        reverbAmount = g.reverbAmount;
+        for (const [id, value] of Object.entries({
+            sr,
+            bits,
+            master: g.master,
+            delay: delayAmount,
+            reverb: reverbAmount
+        })){
+            $("#" + id).value = String(value);
+            updateKnob(id);
+        }
+        $("#delay-on").classList.toggle("lit", delayOn);
+        $("#reverb-on").classList.toggle("lit", reverbOn);
+        engine.degrade(sr, bits, when);
+        engine.volume(g.master, when);
+        engine.effects("delay", delayOn, delayAmount, when);
+        engine.effects("reverb", reverbOn, reverbAmount, when);
+    }
+});
+export const midiSession = midiEditor;
+document.addEventListener("input", ()=>midiEditor?.changed());
+document.addEventListener("change", ()=>midiEditor?.changed());
+export const appUI = {
+    selected: ()=>selected,
+    select,
+    render,
+    checkpoint,
+    ready,
+    finishRecording,
+    midi: midiEditor
+};
+export const v2UI = new StudioUI(appUI);
+if (false && "serviceWorker" in navigator) {
+    window.addEventListener("load", ()=>{
+        void navigator.serviceWorker.register(`${""}sw.js`, {
+            scope: ""
+        }).catch(()=>message("Offline cache unavailable; export a project for backup."));
+    });
+}
+for (const [id, key] of [
+    [
+        "tune",
+        "pitch"
+    ],
+    [
+        "attack",
+        "fadeIn"
+    ],
+    [
+        "release",
+        "fadeOut"
+    ]
+]){
+    $("#" + id).onpointerdown = ()=>checkpoint();
+    $("#" + id).oninput = ()=>{
+        pads[selected][key] = Number($("#" + id).value);
+        engine.changed(selected);
+        updateKnob(id);
+    };
+}
+for (const [id, key] of [
+    [
+        "cutoff",
+        "filter"
+    ],
+    [
+        "resonance",
+        "resonance"
+    ],
+    [
+        "delay-time",
+        "delayTime"
+    ],
+    [
+        "delay-feedback",
+        "delayFeedback"
+    ]
+]){
+    $("#" + id).oninput = ()=>{
+        studio.fx[key] = Number($("#" + id).value);
+        if (key === "filter") studio.fx.filterBypass = false;
+        engine.setFX(studio.fx);
+        updateKnob(id);
+    };
+    updateKnob(id);
+}
+$("#front-record").onclick = ()=>$("#rec").click();
+$("#front-import").onclick = ()=>$("#load").click();
+$("#front-resample").onclick = ()=>$("#quick-resample").click();
+$("#front-export").onclick = ()=>$("#v2-export-pad").click();
+$("#normalise").onclick = ()=>safely(async ()=>{
+        const p = pads[selected], b = p.buffer;
+        if (!b) return message("NO SAMPLE");
+        let peak = 0;
+        for(let c = 0; c < b.numberOfChannels; c++)for (const v of b.getChannelData(c))peak = Math.max(peak, Math.abs(v));
+        if (!peak) return message("SILENT SAMPLE");
+        await ready();
+        checkpoint();
+        const out = engine.context.createBuffer(b.numberOfChannels, b.length, b.sampleRate);
+        for(let c = 0; c < b.numberOfChannels; c++){
+            const a = b.getChannelData(c), d = out.getChannelData(c);
+            for(let i = 0; i < a.length; i++)d[i] = a[i] * .99 / peak;
+        }
+        p.buffer = out;
+        engine.changed(selected);
+        render();
+        message("NORMALISED · UNDO AVAILABLE");
+    });
+$("#silence").onclick = ()=>{
+    const p = pads[selected], b = p.buffer;
+    if (!b) return message("NO SAMPLE");
+    let a = b.length, z = -1;
+    for(let c = 0; c < b.numberOfChannels; c++){
+        const d = b.getChannelData(c);
+        for(let i = 0; i < d.length; i++)if (Math.abs(d[i]) > .003) {
+            a = Math.min(a, i);
+            z = Math.max(z, i);
+        }
+    }
+    if (z <= a) return message("NO AUDIBLE REGION");
+    checkpoint();
+    p.start = a / b.length;
+    p.end = (z + 1) / b.length;
+    engine.changed(selected);
+    render();
+    message("SILENCE TRIMMED · UNDO AVAILABLE");
+};
+$("#chop").onclick = ()=>{
+    const p = pads[selected];
+    if (!p.buffer) return message("NO SAMPLE");
+    const empty = pads.filter((x)=>!x.buffer);
+    if (!empty.length) return message("CLEAR EMPTY DESTINATION PADS FIRST");
+    const n = Math.min(4, empty.length);
+    checkpoint();
+    for(let i = 0; i < n; i++){
+        const dest = empty[i];
+        Object.assign(dest, {
+            ...p,
+            id: dest.id,
+            name: p.name + " " + (i + 1),
+            start: p.start + (p.end - p.start) * i / n,
+            end: p.start + (p.end - p.start) * (i + 1) / n,
+            armed: false
+        });
+        engine.changed(dest.id);
+    }
+    render();
+    message("CHOPPED TO " + n + " EMPTY PADS");
+};
+$("#clear").addEventListener("click", ()=>{}, false);
+const cyclePanel = $(".lcd-counts");
+const cycleButton = document.createElement("button");
+cycleButton.textContent = "CYCLE SETTINGS";
+cycleButton.onclick = ()=>{
+    cyclePanel.classList.toggle("expanded");
+};
+cyclePanel.before(cycleButton);
+cycleButton.className = "cycle-toggle";
+const stopLabel = $("#stop").closest("label");
+stopLabel.firstChild.textContent = "STOP ALL";
+const machine = $(".machine");
+const editDialog = document.createElement("dialog");
+editDialog.id = "sample-editor-dialog";
+editDialog.innerHTML = '<div class="editor-heading">SAMPLE EDITOR <button id="close-sample-editor">DONE</button></div><div class="editor-content"></div>';
+machine.append(editDialog);
+const editorContent = editDialog.querySelector(".editor-content");
+const lcd = $(".lcd-case");
+const lcdHome = document.createElement("div");
+lcd.before(lcdHome);
+for (const selector of [
+    ".sample-edit",
+    ".front-envelope",
+    ".degradation",
+    ".front-filter",
+    ".effects",
+    ".mode-controls"
+])editorContent.append($(selector));
+const editOpen = document.createElement("button");
+editOpen.textContent = "EDIT SAMPLE";
+editOpen.id = "open-sample-editor";
+const toolsBar = document.createElement("div");
+toolsBar.className = "console-tools";
+toolsBar.append(editOpen, $("#front-import"), $("#front-resample"), $("#front-export"));
+machine.append(toolsBar);
+function openSampleEditor() {
+    editorContent.prepend(lcd);
+    editDialog.showModal();
+    drawWave();
+}
+editOpen.onclick = openSampleEditor;
+$("#close-sample-editor").onclick = ()=>editDialog.close();
+editDialog.addEventListener("close", ()=>{
+    lcdHome.after(lcd);
+    drawWave();
+});
+const wave = $("#waveform");
+let fadeDrag = null;
+wave.addEventListener("pointerdown", (e)=>{
+    if (!editDialog.open) {
+        openSampleEditor();
+        return;
+    }
+    const p = pads[selected];
+    if (!p.buffer) return;
+    const x = (e.clientX - wave.getBoundingClientRect().left) / wave.getBoundingClientRect().width;
+    fadeDrag = Math.abs(x - p.start) < .025 ? "start" : Math.abs(x - p.end) < .025 ? "end" : x < (p.start + p.end) / 2 ? "fadeIn" : "fadeOut";
+    checkpoint();
+    wave.setPointerCapture(e.pointerId);
+});
+wave.addEventListener("pointermove", (e)=>{
+    if (!fadeDrag) return;
+    const p = pads[selected];
+    if (!p.buffer) return;
+    const r = wave.getBoundingClientRect(), x = Math.max(p.start, Math.min(p.end, (e.clientX - r.left) / r.width));
+    if (fadeDrag === "start" || fadeDrag === "end") {
+        const raw = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        p[fadeDrag] = fadeDrag === "start" ? Math.min(p.end - .001, raw) : Math.max(p.start + .001, raw);
+    } else p[fadeDrag] = Math.max(0, Math.min((p.end - p.start) * p.buffer.duration / 2, (fadeDrag === "fadeIn" ? x - p.start : p.end - x) * p.buffer.duration));
+    render();
+});
+wave.addEventListener("pointerup", ()=>{
+    if (fadeDrag) engine.changed(selected);
+    fadeDrag = null;
+});
+wave.addEventListener("pointercancel", ()=>{
+    fadeDrag = null;
+});
+const timeline = document.createElement("section");
+timeline.className = "performance-view";
+timeline.innerHTML = '<b>PERFORMANCE TIMELINE</b><canvas width="1000" height="250"></canvas>';
+machine.append(timeline);
+const tc = timeline.querySelector("canvas"), tx = tc.getContext("2d");
+const mixer = document.createElement("section");
+mixer.className = "console-mixer";
+machine.append(mixer);
+const meters = [];
+for(let id = 0; id < 9; id++){
+    const ch = document.createElement("div");
+    ch.className = "mix-channel";
+    ch.innerHTML = '<b>' + String(id + 1).padStart(2, "0") + '</b><label>PAN<input aria-label="Pan" type="range" min="-1" max="1" step=".01" value="0"></label><label>FX<input aria-label="FX send" type="range" min="0" max="1" step=".01" value="0"></label><div class="mix-switches"><button>M</button><button>S</button></div><div class="mix-fader"><input aria-label="Level" type="range" min="0" max="1" step=".01" value=".75"><meter min="0" max="1" value="0"></meter></div>';
+    mixer.append(ch);
+    const [pan, send, level] = Array.from(ch.querySelectorAll("input"));
+    const [mute, solo] = Array.from(ch.querySelectorAll("button"));
+    meters.push(ch.querySelector("meter"));
+    pan.oninput = ()=>{
+        pads[id].pan = Number(pan.value);
+        engine.mix(id);
+    };
+    send.oninput = ()=>{
+        engine.sends[id] = Number(send.value);
+        engine.mix(id);
+    };
+    level.oninput = ()=>engine.level(id, Number(level.value));
+    mute.onclick = ()=>{
+        engine.muted.has(id) ? engine.muted.delete(id) : engine.muted.add(id);
+        mute.classList.toggle("lit", engine.muted.has(id));
+        engine.mix(id);
+    };
+    solo.onclick = ()=>{
+        engine.soloed.has(id) ? engine.soloed.delete(id) : engine.soloed.add(id);
+        solo.classList.toggle("lit", engine.soloed.has(id));
+        pads.forEach((p)=>engine.mix(p.id));
+    };
+}
+const meterData = new Float32Array(256);
+setInterval(()=>{
+    const now = engine.context?.currentTime ?? 0;
+    tx.clearRect(0, 0, 1000, 250);
+    tx.font = "13px monospace";
+    tx.fillStyle = "#d8c49b";
+    tx.fillText("START", 48, 13);
+    tx.fillText("PLAYHEAD", 475, 13);
+    tx.fillText("END", 960, 13);
+    for(let id = 0; id < 9; id++){
+        const y = 20 + id * 25, p = pads[id];
+        tx.fillStyle = "#29271e";
+        tx.fillRect(44, y, 950, 22);
+        tx.fillStyle = "#d8c49b";
+        tx.fillText(String(id + 1).padStart(2, "0"), 8, y + 15);
+        if (p.buffer) {
+            const x = 48, z = 990, w = z - x;
+            if (modeOf(p) === "CYCLE") {
+                const lane = lanes[id], o = engine.origins.get(id), d = engine.stepDuration(id), running = engine.status !== "stopped" && p.armed && o !== undefined && d > 0 && now >= o;
+                const mark = engine.sequenceMarks.get(id)?.filter((m)=>m.time <= now).slice(-1)[0];
+                const elapsed = running && mark ? mark.index + Math.min(.999999, Math.max(0, (now - mark.time) / mark.duration)) : 0;
+                const j = running ? Math.floor(elapsed) % lane.length : -1;
+                for(let k = 0; k < 16; k++){
+                    const a = x + k * w / 16;
+                    tx.fillStyle = lane.steps[k] ? "#b88b39" : "#393326";
+                    tx.fillRect(a, y + 3, w / 16 - 3, 16);
+                    if (k === j) {
+                        tx.fillStyle = "#fff0ba";
+                        tx.fillRect(a + elapsed % 1 * (w / 16 - 3), y + 2, 2, 18);
+                    }
+                }
+            } else {
+                const position = engine.playbackPosition(id);
+                const v = engine.voices.filter((v)=>v.pad === id && v.start <= now && v.end > now).slice(-1)[0];
+                tx.fillStyle = position !== undefined ? "#8b672b" : "#393326";
+                tx.fillRect(x, y + 3, w, 16);
+                tx.strokeStyle = "#a17c3d";
+                tx.lineWidth = 0.75;
+                tx.strokeRect(x, y + 3, w, 16);
+                tx.fillStyle = "#c59a50";
+                tx.fillRect(x, y + 2, 1, 18);
+                tx.fillRect(z - 1, y + 2, 1, 18);
+                if (position !== undefined) {
+                    const ping = !!p.pingPong && !seqMode && v?.owner !== "step16";
+                    const pos = p.reverse && !ping ? 1 - position : position;
+                    const head = x + Math.max(0, Math.min(1, pos)) * w;
+                    tx.fillStyle = "#c69a43";
+                    tx.fillRect(x + 3, y + 5, Math.max(0, head - x - 3), 12);
+                    tx.fillStyle = "#fff0ba";
+                    tx.fillRect(head - 1, y + 2, 2, 18);
+                }
+            }
+        }
+        const ch = engine.channels[id];
+        if (ch) {
+            ch.meter.getFloatTimeDomainData(meterData);
+            let peak = 0;
+            for (const x of meterData)peak = Math.max(peak, Math.abs(x));
+            meters[id].value = Math.min(1, peak);
+        }
+        const el = document.querySelector('[data-pad="' + id + '"] .pad-state');
+    }
+}, 80);
+const actionMenu = document.createElement("details");
+actionMenu.className = "sample-actions";
+actionMenu.innerHTML = "<summary>SAMPLE MENU</summary><div class='sample-action-grid'></div>";
+editorContent.append(actionMenu);
+const actionGrid = actionMenu.querySelector(".sample-action-grid");
+function action(label, fn) {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.onclick = fn;
+    actionGrid.append(b);
+    return b;
+}
+function proxy(label, id) {
+    return action(label, ()=>$("#" + id).click());
+}
+action("LABEL", ()=>{
+    const name = prompt("Sample name", pads[selected].name);
+    if (name?.trim()) {
+        checkpoint();
+        pads[selected].name = name.trim();
+        render();
+    }
+});
+action("CROP", ()=>safely(async ()=>{
+        const p = pads[selected], b = p.buffer;
+        if (!b) return;
+        await engine.init();
+        const a = Math.floor(p.start * b.length), z = Math.max(a + 1, Math.floor(p.end * b.length));
+        const out = engine.context.createBuffer(b.numberOfChannels, z - a, b.sampleRate);
+        for(let c = 0; c < b.numberOfChannels; c++)out.copyToChannel(b.getChannelData(c).slice(a, z), c);
+        checkpoint();
+        p.buffer = out;
+        p.start = 0;
+        p.end = 1;
+        engine.changed(selected);
+        render();
+    }));
+proxy("NORMALISE", "normalise");
+proxy("TRIM SILENCE", "silence");
+proxy("AUTO-CHOP", "chop");
+action("MAKE MONO", ()=>safely(async ()=>{
+        const p = pads[selected], b = p.buffer;
+        if (!b || b.numberOfChannels === 1) return;
+        await engine.init();
+        const out = engine.context.createBuffer(1, b.length, b.sampleRate), d = out.getChannelData(0);
+        for(let c = 0; c < b.numberOfChannels; c++){
+            const src = b.getChannelData(c);
+            for(let i = 0; i < d.length; i++)d[i] += src[i] / b.numberOfChannels;
+        }
+        checkpoint();
+        p.buffer = out;
+        engine.changed(selected);
+        render();
+    }));
+proxy("BOUNCE / RESAMPLE", "front-resample");
+proxy("EXPORT", "front-export");
+proxy("IMPORT", "front-import");
+proxy("COPY", "copy");
+proxy("PASTE", "paste");
+proxy("UNDO", "undo");
+proxy("REDO", "redo");
+proxy("DELETE SAMPLE", "clear");
+proxy("OVERDUB", "overdub");
+const modesBar = document.createElement("div");
+modesBar.className = "sample-modes";
+for (const mode of [
+    "ONE SHOT",
+    "LOOP",
+    "CYCLE"
+]){
+    const b = document.createElement("button");
+    b.textContent = mode === "CYCLE" ? "SEQUENCE" : mode;
+    b.dataset.mode = mode;
+    b.onclick = ()=>{
+        if (mode === "CYCLE") {
+            editDialog.close();
+            openPadSequence(selected);
+            return;
+        }
+        checkpoint();
+        const p = pads[selected];
+        engine.cancel(selected);
+        p.armed = false;
+        p.mode = mode;
+        p.loop = mode !== "ONE SHOT";
+        render();
+        refreshMode();
+    };
+    modesBar.append(b);
+}
+const cross = document.createElement("label");
+cross.className = "crossfade-setting";
+cross.innerHTML = 'X-FADE (s) <input type="number" min="0" max="10" step=".001" value="0">';
+const crossInput = cross.querySelector("input");
+crossInput.onchange = ()=>{
+    checkpoint();
+    pads[selected].crossfade = Math.max(0, Math.min(10, Number(crossInput.value) || 0));
+    engine.changed(selected);
+};
+editorContent.prepend(modesBar, cross);
+function refreshMode() {
+    const p = pads[selected], mode = seqMode ? "ONE SHOT" : modeOf(p);
+    modesBar.querySelectorAll("button").forEach((b)=>b.classList.toggle("lit", b.dataset.mode === mode));
+    cyclePanel.classList.toggle("expanded", false);
+    cross.hidden = mode === "ONE SHOT";
+    if (document.activeElement !== crossInput) crossInput.value = String(p.crossfade ?? .01);
+}
+setInterval(()=>{
+    if (editDialog.open) refreshMode();
+}, 120);
+const nav = document.createElement("div");
+nav.className = "performance-nav";
+machine.append(nav);
+for (const [label, id] of [
+    [
+        "MENU",
+        "menu"
+    ]
+]){
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.onclick = ()=>$("#" + id).click();
+    nav.append(b);
+}
+const globalMenu = document.createElement("dialog");
+globalMenu.className = "global-actions-dialog";
+machine.append(globalMenu);
+const projectButton = document.createElement("button");
+projectButton.textContent = "PROJECT";
+projectButton.onclick = ()=>globalMenu.showModal();
+nav.append(projectButton);
+const closeProject = document.createElement("button");
+closeProject.textContent = "CLOSE";
+closeProject.onclick = ()=>globalMenu.close();
+globalMenu.append(closeProject);
+for (const [label, id] of [
+    [
+        "LOAD",
+        "project-load"
+    ],
+    [
+        "SAVE",
+        "project-export"
+    ],
+    [
+        "MIDI REC",
+        "midi-rec"
+    ],
+    [
+        "PLAY",
+        "play"
+    ],
+    [
+        "PAUSE",
+        "pause"
+    ],
+    [
+        "SCENES",
+        "quick-scene"
+    ],
+    [
+        "FX",
+        "quick-fx"
+    ]
+]){
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.onclick = ()=>{
+        globalMenu.close();
+        $("#" + id).click();
+    };
+    globalMenu.append(b);
+}
+document.querySelectorAll(".pad").forEach((el)=>{
+    const id = Number(el.dataset.pad);
+    el.style.order = String((2 - Math.floor(id / 3)) * 3 + id % 3);
+});
+document.querySelectorAll(".mix-channel label").forEach((label)=>{
+    const input = label.querySelector("input");
+    const dial = document.createElement("span");
+    dial.className = "mix-dial";
+    dial.innerHTML = "<i></i>";
+    label.append(dial);
+    dial.append(input);
+    const update = ()=>dial.style.setProperty("--angle", (Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min)) * 270 - 135 + "deg");
+    input.addEventListener("input", update);
+    update();
+});
+const modeReadout = document.createElement("span");
+modeReadout.className = "console-mode-readout";
+toolsBar.prepend(modeReadout);
+setInterval(()=>{
+    const p = pads[selected];
+    modeReadout.textContent = modeOf(p) === "CYCLE" ? "SEQUENCE" : modeOf(p);
+}, 150);
+lcd.querySelector(".lcd").append(toolsBar);
+$("#stop").textContent = "STOP ALL";
+const playbackPanel = document.createElement("section");
+playbackPanel.className = "physical-playback";
+machine.append(playbackPanel);
+for (const label of [
+    "ONE SHOT",
+    "LOOP",
+    "SEQUENCE",
+    "PING PONG",
+    "REVERSE"
+]){
+    const b = document.createElement("button");
+    b.textContent = label;
+    playbackPanel.append(b);
+    b.onclick = ()=>{
+        if (label === "SEQUENCE") {
+            openPadSequence(selected);
+            return;
+        }
+        checkpoint();
+        const p = pads[selected];
+        if (label === "ONE SHOT" || label === "LOOP") {
+            p.mode = label;
+            p.loop = label === "LOOP";
+            engine.cancel(selected);
+            p.armed = false;
+        } else if (label === "PING PONG") {
+            p.pingPong = !p.pingPong;
+            if (p.pingPong) {
+                p.reverse = false;
+                p.mode = "LOOP";
+                p.loop = true;
+            }
+            engine.changed(selected);
+        } else {
+            p.reverse = !p.reverse;
+            if (p.reverse) p.pingPong = false;
+            engine.changed(selected);
+        }
+        render();
+    };
+}
+setInterval(()=>{
+    const p = pads[selected];
+    Array.from(playbackPanel.querySelectorAll("button")).forEach((b, i)=>b.classList.toggle("lit", [
+            modeOf(p) === "ONE SHOT",
+            modeOf(p) === "LOOP",
+            modeOf(p) === "CYCLE",
+            !!p.pingPong && modeOf(p) !== "CYCLE",
+            p.reverse
+        ][i]));
+}, 100);
+const lanes = Array.from({
+    length: 9
+}, ()=>({
+        steps: Array(16).fill(false),
+        rnd: false,
+        chance: 50,
+        renew: false,
+        length: 16,
+        next: 0,
+        index: 0,
+        marks: []
+    }));
+const seqHeader = document.createElement("div");
+seqHeader.className = "seq-header";
+seqHeader.innerHTML = '<button>PERFORMANCE</button><button>SEQ-16</button><span class="seq-controls"><button>PLAY</button><button>STOP</button><span> SAMPLE TIME</span></span>';
+timeline.prepend(seqHeader);
+const [perfButton, seqButton, seqPlay, seqStop] = Array.from(seqHeader.querySelectorAll("button"));
+const seqControls = seqHeader.querySelector(".seq-controls");
+const seqGrid = document.createElement("div");
+seqGrid.className = "seq-grid";
+timeline.append(seqGrid);
+const laneButtons = [];
+const randomButtons = [];
+function fillLane(id, mode) {
+    const lane = lanes[id];
+    lane.steps.forEach((_, j)=>{
+        lane.steps[j] = j < lane.length && (mode === "all" || mode === "random" && Math.random() * 100 < lane.chance);
+        laneButtons[id][j].classList.toggle("on", lane.steps[j]);
+    });
+}
+function setRandom(id, on) {
+    lanes[id].rnd = on;
+    lanes[id].renew = false;
+    randomButtons[id].classList.toggle("lit", on);
+}
+for(let id = 0; id < 9; id++){
+    const lane = lanes[id], row = document.createElement("div");
+    row.className = "seq-row";
+    seqGrid.append(row);
+    const number = document.createElement("button");
+    number.textContent = String(id + 1).padStart(2, "0");
+    row.append(number);
+    number.onclick = ()=>{
+        const n = prompt("Sequence length (1–16)", String(lane.length));
+        if (n === null) return;
+        lane.length = Math.max(1, Math.min(16, Math.round(Number(n) || 16)));
+        lane.index %= lane.length;
+    };
+    const buttons = [];
+    laneButtons.push(buttons);
+    for(let j = 0; j < 16; j++){
+        const b = document.createElement("button");
+        b.className = "seq-step";
+        b.title = "Pad " + (id + 1) + " step " + (j + 1);
+        b.dataset.lane = String(id);
+        b.dataset.step = String(j);
+        b.onclick = (e)=>{
+            if (e.detail === 0) paintStep(b, !lane.steps[j]);
+        };
+        row.append(b);
+        buttons.push(b);
+    }
+    const all = document.createElement("button");
+    all.textContent = "ALL";
+    all.onclick = ()=>{
+        setRandom(id, false);
+        fillLane(id, "all");
+    };
+    row.append(all);
+    const rnd = document.createElement("button");
+    rnd.textContent = "RND";
+    randomButtons.push(rnd);
+    rnd.onclick = ()=>{
+        setRandom(id, !lane.rnd);
+        if (lane.rnd) fillLane(id, "random");
+    };
+    row.append(rnd);
+    const clr = document.createElement("button");
+    clr.textContent = "CLR";
+    clr.onclick = ()=>{
+        setRandom(id, false);
+        fillLane(id, "clear");
+    };
+    row.append(clr);
+    const dial = document.createElement("label");
+    dial.className = "seq-chance";
+    dial.innerHTML = '<span class="seq-knob"><i></i><input aria-label="Chance" type="range" min="0" max="100" value="50"></span><output>50%</output>';
+    row.append(dial);
+    const input = dial.querySelector("input");
+    input.oninput = ()=>{
+        lane.chance = Number(input.value);
+        dial.querySelector("output").textContent = input.value + "%";
+        dial.style.setProperty("--angle", lane.chance * 2.7 - 135 + "deg");
+    };
+    dial.style.setProperty("--angle", "0deg");
+}
+const sequenceDialog = document.createElement("dialog");
+sequenceDialog.className = "pad-sequence-dialog";
+machine.append(sequenceDialog);
+const sequenceTitle = document.createElement("h3");
+sequenceDialog.append(sequenceTitle);
+const closeSequence = document.createElement("button");
+closeSequence.textContent = "CLOSE";
+closeSequence.onclick = ()=>sequenceDialog.close();
+sequenceDialog.append(closeSequence, seqGrid);
+seqHeader.remove();
+seqGrid.hidden = false;
+function openPadSequence(id) {
+    select(id);
+    const p = pads[id];
+    if (modeOf(p) !== "CYCLE") {
+        checkpoint();
+        engine.cancel(id);
+        p.mode = "CYCLE";
+        p.loop = true;
+        p.pingPong = false;
+        p.armed = false;
+        render();
+    }
+    sequenceTitle.textContent = "PAD " + String(id + 1).padStart(2, "0") + " — SEQUENCE";
+    Array.from(seqGrid.children).forEach((row, i)=>row.hidden = i !== id);
+    if (!sequenceDialog.open) sequenceDialog.showModal();
+}
+engine.sequenceStep = (id, n)=>{
+    const lane = lanes[id], j = n % lane.length;
+    if (n > 0 && j === 0 && lane.rnd) fillLane(id, "random");
+    return lane.steps[j];
+};
+engine.sequenceReset = (id)=>{
+    lanes[id].marks = [];
+};
+function startSteps() {
+    return engine.play();
+}
+function toggleStepPause() {
+    return engine.status === "paused" ? engine.play() : engine.pause();
+}
+setInterval(()=>{
+    if (!engine.context) return;
+    const now = engine.context.currentTime;
+    lanes.forEach((lane, id)=>{
+        const o = engine.origins.get(id), d = engine.stepDuration(id);
+        const running = engine.status !== "stopped" && pads[id].armed && modeOf(pads[id]) === "CYCLE" && o !== undefined && d > 0 && now >= o;
+        const mark = engine.sequenceMarks.get(id)?.filter((m)=>m.time <= now).slice(-1)[0];
+        const elapsed = running && mark ? mark.index + Math.min(.999999, Math.max(0, (now - mark.time) / mark.duration)) : 0;
+        const active = running ? Math.floor(elapsed) % lane.length : -1;
+        laneButtons[id].forEach((b, j)=>{
+            b.classList.toggle("current", j === active);
+            b.style.setProperty("--progress", j === active ? elapsed % 1 * 100 + "%" : "0%");
+            b.classList.toggle("outside", j >= lane.length);
+        });
+    });
+}, 25);
+tc.addEventListener("click", (e)=>{
+    const rect = tc.getBoundingClientRect();
+    const y = (e.clientY - rect.top) / rect.height * 250;
+    const id = Math.floor((y - 20) / 25);
+    if (id >= 0 && id < 9 && modeOf(pads[id]) === "CYCLE") openPadSequence(id);
+});
+function paintStep(b, value) {
+    const lane = lanes[Number(b.dataset.lane)], j = Number(b.dataset.step);
+    if (!lane || j >= lane.length) return;
+    lane.steps[j] = value;
+    b.classList.toggle("on", value);
+}
+let paintPointer = null, paintValue = false;
+seqGrid.addEventListener("pointerdown", (e)=>{
+    const b = e.target.closest(".seq-step");
+    if (!b || e.button !== 0) return;
+    e.preventDefault();
+    paintPointer = e.pointerId;
+    paintValue = !lanes[Number(b.dataset.lane)].steps[Number(b.dataset.step)];
+    paintStep(b, paintValue);
+    seqGrid.setPointerCapture(e.pointerId);
+});
+seqGrid.addEventListener("pointermove", (e)=>{
+    if (e.pointerId !== paintPointer) return;
+    const b = document.elementFromPoint(e.clientX, e.clientY)?.closest(".seq-step");
+    if (b && seqGrid.contains(b)) paintStep(b, paintValue);
+});
+for (const event of [
+    "pointerup",
+    "pointercancel",
+    "lostpointercapture"
+])seqGrid.addEventListener(event, ()=>{
+    paintPointer = null;
+});
+export const gmcHost = {
+    unlock: ()=>ready(),
+    transport: async (command)=>{
+        await engine.receiveHostTransport(command);
+        render();
+    },
+    setClock: async (source)=>{
+        await engine.setClockSource(source);
+        render();
+    },
+    stopAll: async ()=>{
+        await engine.stopAndDisarm();
+        render();
+    }
+};
+const clockButton = document.createElement("button");
+nav.append(clockButton);
+clockButton.onclick = ()=>safely(async ()=>{
+        await gmcHost.setClock(engine.clockSource === "internal" ? "dm" : "internal");
+    });
+const clockStatus = document.createElement("small");
+clockStatus.className = "gmc-clock-status";
+nav.append(clockStatus);
+setInterval(()=>{
+    clockButton.textContent = engine.clockSource === "internal" ? "INTERNAL" : "DM CLOCK";
+    clockButton.classList.toggle("lit", engine.clockSource === "dm");
+    clockStatus.textContent = engine.clockSource === "dm" ? "DM · " + engine.hostTransport.toUpperCase() : engine.status.toUpperCase();
+}, 100);
+const oldDegradation = $(".degradation");
+oldDegradation.style.display = "none";
+const characterPanel = document.createElement("section");
+characterPanel.className = "character-panel";
+characterPanel.innerHTML = '<b>CHARACTER</b><div class="character-medium"></div><div class="character-era"></div><label class="character-fidelity">FIDELITY <input type="range" min="0" max="100" step="1"><output></output></label>';
+oldDegradation.after(characterPanel);
+const characterReadout = document.createElement("span");
+characterReadout.className = "character-readout";
+lcd.querySelector(".lcd").append(characterReadout);
+for (const medium of [
+    "VINYL",
+    "TAPE",
+    "DIGITAL"
+]){
+    const b = document.createElement("button");
+    b.textContent = medium;
+    characterPanel.querySelector(".character-medium").append(b);
+    b.onclick = ()=>{
+        checkpoint();
+        pads[selected].character = medium;
+        engine.changed(selected);
+        refreshCharacter();
+    };
+}
+for (const era of [
+    "80s",
+    "90s",
+    "00s"
+]){
+    const b = document.createElement("button");
+    b.textContent = era;
+    characterPanel.querySelector(".character-era").append(b);
+    b.onclick = ()=>{
+        checkpoint();
+        pads[selected].characterEra = era;
+        engine.changed(selected);
+        refreshCharacter();
+    };
+}
+const fidelityInput = characterPanel.querySelector("input");
+fidelityInput.oninput = ()=>{
+    pads[selected].fidelity = Number(fidelityInput.value);
+    refreshCharacter();
+};
+fidelityInput.onchange = ()=>engine.changed(selected);
+function refreshCharacter() {
+    const p = pads[selected], medium = p.character ?? "DIGITAL", era = p.characterEra ?? "00s", f = p.fidelity ?? 50;
+    characterReadout.textContent = "CHARACTER: " + medium + " • " + era + " • " + f + "%";
+    characterPanel.querySelectorAll("button").forEach((b)=>b.classList.toggle("lit", b.textContent === medium || b.textContent === era));
+    if (document.activeElement !== fidelityInput) fidelityInput.value = String(f);
+    characterPanel.querySelector("output").textContent = f + "%";
+}
+refreshCharacter();
+setInterval(refreshCharacter, 100);
+window.addEventListener("keydown", (e)=>{
+    if (e.key === "Escape" && !document.querySelector("dialog[open]")) parent.sfAudio.leaveSampler();
+});
+parent.sfAudio.samplerLoaded(gmcHost);
