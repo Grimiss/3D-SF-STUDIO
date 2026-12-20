@@ -1,6 +1,6 @@
 # Sound Factory 3D Studio
 
-Build 16, 20 December 2026. The complete static application lives in dist. No build step is required.
+Build 17, 20 December 2026. The complete static application lives in dist. No build step is required.
 
 From this directory run `python -m http.server 8080 --directory dist` and open http://localhost:8080/ in a browser. On Windows use `py` if needed. Allow audio and MIDI access when prompted. Internet access is needed for live instrument updates.
 
@@ -17,3 +17,7 @@ Open the Hi-Fi view. Click the platter or a tape well to start or stop it. Vinyl
 Click SYNC above FX Lab or use MC-01 in the toolbar. Choose the DSM9 sequencer and/or Poly 12 arpeggiator after those instruments load. Christmas also offers sleigh bells. Set the tempo and press Start. The clock uses 24 pulses per quarter note. Connect MIDI lists external clock input and output ports in browsers with Web MIDI. MIDI settings opens the existing Poly 12 device and channel panel. Avoid routing the same clock output back to its input.
 
 Build 15 remains in Git history at f0ce3fd4ca5110de2ec85c5430390de620576edb.
+
+## Build 17
+
+Central Station is the main view. Turning away from the desk smoothly blends to the seated camera. The front Drone Machine is 4.85 m wide with a ceiling gap. Each speaker moves in 5.5 cm and turns towards the seat once on layout migration. Lighting closes via ×, Escape or an outside press. Build 16 remains available at c548572c874930895378a030e8a047db49f8ea84.
