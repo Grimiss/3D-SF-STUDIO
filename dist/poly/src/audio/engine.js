@@ -245,10 +245,10 @@ export class SynthEngine {
         break;
       case "syncPulse":
         if(Number.isFinite(e.bpm) && e.bpm>=15 && e.bpm<=300){
+          const reset=e.reset || this.frame>=this.arpSyncUntil;
           this.param("arpRate",e.bpm/15,false);
           this.arpSyncUntil=this.frame+Math.round(this.sr*2.5);
-          this.nextArp=this.frame;
-          this.arpStep=0;
+          if(reset){this.nextArp=this.frame+Math.round(this.sr*Math.max(0,Math.min(.5,e.delay||0)));this.arpStep=0;}
         }
         break;
       case "syncStop":

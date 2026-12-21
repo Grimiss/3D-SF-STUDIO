@@ -315,11 +315,11 @@ function worldGear(g,p,tilt,supportTier){let a=g.a-g.originA,c=Math.cos(a),si=Ma
 function adjustPoint(p,c){if(!c)return p;let a=c.t[3]||0,delta=c.value-c.initial,dx=p[0]-c.anchor[0],dz=p[2]-c.anchor[2],lx=dx*Math.cos(a)-dz*Math.sin(a),lz=dx*Math.sin(a)+dz*Math.cos(a),ly=p[1]-c.anchor[1]+lz*(c.t[4]||0);
  if(c.t[7]==='rotary'){
   const sn=c.t[4],cs=c.t[5],h=p[1]-c.anchor[1],v=dz*cs-h*sn,n=h*cs+dz*sn;
-  const r=delta*Math.PI*1.5,w=v*Math.cos(r)-dx*Math.sin(r);
+  const r=-delta*Math.PI*1.5,w=v*Math.cos(r)-dx*Math.sin(r);
   return [c.anchor[0]+dx*Math.cos(r)+v*Math.sin(r),c.anchor[1]+n*cs-w*sn,c.anchor[2]+n*sn+w*cs]
  }
  if(c.type==='fader')lz-=delta*(c.panel==="mix"?.594*.90:.20);
- if(c.type==='knob'){let r=delta*Math.PI*1.5,cs=Math.cos(r),sn=Math.sin(r);if(c.axis==='z'){let x=lx;lx=x*cs-ly*sn;ly=x*sn+ly*cs}else{let x=lx;lx=x*cs+lz*sn;lz=-x*sn+lz*cs}}
+ if(c.type==='knob'){let r=-delta*Math.PI*1.5,cs=Math.cos(r),sn=Math.sin(r);if(c.axis==='z'){let x=lx;lx=x*cs-ly*sn;ly=x*sn+ly*cs}else{let x=lx;lx=x*cs+lz*sn;lz=-x*sn+lz*cs}}
  return [c.anchor[0]+lx*Math.cos(a)+lz*Math.sin(a),c.anchor[1]+ly-lz*(c.t[4]||0),c.anchor[2]-lx*Math.sin(a)+lz*Math.cos(a)]}
 function moveGeometry(g){
 for(const o of g.items){o.p=o.base.map(p=>worldGear(g,o.controlMarker?adjustPoint(p,o.control):p,o.tilt,o.supportTier));if(o.control?.type==='button')o.c=o.control.value?(o.control.onColor||'#f3a5cc'):o.initialColor}for(const c of g.controls)c.world=worldGear(g,c.type==='fader'?adjustPoint(c.anchor,c):c.anchor,c.tilt);g.h=g.baseHeight+Math.max(0,g.heightOffset,g.id==='synth'?g.topHeightOffset:0)+.35;geometryRevision++}
@@ -1354,6 +1354,7 @@ function focusStation(id){
  document.querySelector('#modeLabel').textContent='STATION VIEW';activeNav(id)
 }
 function focusPanel(id,g){if(!g)return;
+ window.sfChannelStrip?.focus(id);
  if(typeof immersive!=='undefined')immersive.exit(true);
  const side=['synth','microseq','drums','sampler'].includes(id);
  if(side||id==='mix'||id==='drone'){
@@ -1459,7 +1460,7 @@ function sweepRadio(zone,x){
  tuneFM.value=88+20*u;refreshFX()
 }
 function listenClose(id){window.midiFocus?.select(id);panelFX.hidden=true;
- let unit=gear.find(g=>g.id===id);currentPanel=null;activeNav('sofa');
+ let unit=gear.find(g=>g.id===id);currentPanel=id==='hifi'?'hifi':null;window.sfChannelStrip?.focus(currentPanel);activeNav('sofa');
  frameEquipment(unit.items.flatMap(o=>o.p),id==='coffee'?Math.PI:-unit.a,id==='coffee'?-1.03:-.38,49);
  document.querySelector('#view').textContent=id==='coffee'?(look===6?'Coffee table':'Walkman'):'Hi-Fi'
 }
@@ -1540,4 +1541,4 @@ let wasMoving=false;function scopeTick(t){studioTick(t);if(t-scopeLast>45){scope
 <button id="sampleStop" disabled>Stop all</button>
 <button onclick="closeSampler();openPoly()">Poly 12</button><button onclick="closeSampler();openDrums()">DS-9</button>
 </nav><iframe id="sampleFrame" title="GMC-9000 sampler" allow="autoplay; midi; microphone"></iframe></section>
-<script src="live.js"></script><script>hardware.init()</script><script src="studio-fx.js"></script><script src="immersive.js"></script><script src="midi-focus.js"></script><script src="edge-menus.js"></script><script src="windows.js"></script><script type="module" src="sync.js"></script></body></html>
+<script src="live.js"></script><script>hardware.init()</script><script src="studio-fx.js"></script><script src="immersive.js"></script><script src="midi-focus.js"></script><script src="edge-menus.js"></script><script src="windows.js"></script><script src="channel-strip.js"></script><script type="module" src="sync.js"></script></body></html>

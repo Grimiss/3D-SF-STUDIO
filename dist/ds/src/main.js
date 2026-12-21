@@ -1054,24 +1054,34 @@ $("pattern-file").onchange = async (e)=>{
 render();
 controls();
 mountHardwareViewport(root);
-let lastBeat = 0, pulses = 0;
+let lastBeat = 0, pulses = 0, pendingClock = [], starting = false, epoch = 0;
 window.parent.sfAudio.drumLoaded({
     pad: (id)=>{const p=Array.from(document.querySelectorAll(".trigger-pad")).find(p=>Number(p.dataset.pad)===id);if(p)return hitPad(p);},
     stop: ()=>$("stop").click(),
     sync (enabled) {
         $("stop").click();
         seq.external = enabled;
-        lastBeat = pulses = 0;
+        lastBeat = pulses = 0; pendingClock = []; starting = false; epoch++;
     },
-    midi (code, time) {
+    midi (code, time, masterBpm) {
         if (!seq.external) return;
         if (code === 250 || code === 251) {
             if (code === 250) $("stop").click();
             lastBeat = pulses = 0;
+            pendingClock = []; starting = true;
+            const token = ++epoch, startedAt = performance.now();
             $("play").click();
-        } else if (code === 252) $("pause").click();
+            const check = () => {
+                if(token !== epoch || !starting) return;
+                if(seq.timer) { starting = false; for(const [t,b] of pendingClock) seq.clock(t,b); pendingClock = []; }
+                else if(performance.now()-startedAt<6000) setTimeout(check, 10); else {starting=false;pendingClock=[];}
+            };
+            check();
+        } else if (code === 252) { epoch++; starting = false; pendingClock = []; $("pause").click(); }
         else if (code === 248) {
-            if (pulses++ % 24 === 0) {
+            if (Number.isFinite(masterBpm)) {
+                if(seq.bpm!==masterBpm) {seq.bpm = masterBpm; $("bpm").value = String(masterBpm);}
+            } else if (pulses++ % 24 === 0) {
                 const bpm = 60000 / (time - lastBeat);
                 if (lastBeat && bpm >= 30 && bpm <= 300) {
                     seq.bpm = bpm;
@@ -1079,7 +1089,7 @@ window.parent.sfAudio.drumLoaded({
                 }
                 lastBeat = time;
             }
-            seq.clock();
+            if(starting) { if(pendingClock.length<192) pendingClock.push([time,masterBpm]); } else seq.clock(time, masterBpm);
         }
     }
 });

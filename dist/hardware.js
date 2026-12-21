@@ -219,30 +219,38 @@ function initClock(api,digits){
   digits.txt=q('output').textContent=String(Math.round(n)).padStart(3,'0');dirty=true;
   if(bells.checked){winter.speed.value=n;winter.speed.oninput()}
  }
- function pulse(code,time){
-  if(api.ownsDrums)drumApi?.midi(code,time);
-  if(api.ownsPoly)liveSynth?.studioPulse?.({data:[code],timeStamp:time});
-  if(output?.state==='connected')output.send([code]);
+ const tempo=()=>+bpm.value;
+ let scheduledTempo=tempo(),lastTick=0,lastPump=0,horizon=140;
+ function pulse(code,time,targets={drums:api.ownsDrums,poly:api.ownsPoly,out:true}){
+  const n=input?undefined:tempo();
+  if(targets.drums)drumApi?.midi(code,time,n);
+  if(targets.poly)liveSynth?.studioPulse?.({data:[code],timeStamp:time,studioBpm:n});
+  if(targets.out&&output?.state==='connected'&&(code!==248||time>=performance.now()-50))output.send([code],Math.max(performance.now(),time));
   if(code===248&&input&&beats++%24===0){
    if(stamp&&time>stamp)display(60000/(time-stamp));stamp=time
   }
  }
  function pump(){
   if(!running||input)return;
-  const now=performance.now(),period=2500/+bpm.value;
-  if(now-deadline>period*4)deadline=now;
-  while(deadline<=now){pulse(248,deadline);deadline+=period}
-  timer=setTimeout(pump,Math.max(1,deadline-performance.now()-.6))
+  const now=performance.now(),period=2500/tempo();
+  if(lastPump)horizon=Math.max(140,Math.min(750,Math.max(horizon*.94,(now-lastPump)*1.5+30)));lastPump=now;
+  if(scheduledTempo!==tempo()){scheduledTempo=tempo();deadline=Math.max(now,lastTick+period)}
+  // Do not discard clock ticks when rendering is delayed. Schedule ahead on the audio timeline.
+  if(now-deadline>5000)deadline+=Math.floor((now-deadline)/period/24)*24*period;
+  while(deadline<=now+horizon){pulse(248,deadline);lastTick=deadline;deadline+=period}
+  timer=setTimeout(pump,20)
  }
  function stop(){
   clearTimeout(timer);
-  if(running){pulse(252,performance.now());if(bells.checked)winter.stop()}
-  running=false;run.textContent='Start'
+  if(running){output?.clear?.();pulse(252,performance.now());if(bells.checked)winter.stop()}
+  running=false;run.textContent='Start';state.textContent='Clock stopped'
  }
  function start(code=250){
   stop();bootAudio();running=true;run.textContent='Stop';beats=stamp=0;
-  deadline=performance.now();pulse(code,deadline);
+  scheduledTempo=tempo();lastPump=0;horizon=140;deadline=performance.now()+(input?0:100);lastTick=deadline;
+  pulse(code,deadline);
   if(bells.checked){winter.stop();winter.play()}
+  state.textContent=input?'Following external MIDI clock':'MC-01 internal clock running · '+tempo()+' BPM';
   if(!input)pump()
  }
  function message(e){
@@ -269,16 +277,22 @@ function initClock(api,digits){
  q('#close').onclick=()=>dialog.close();
  q('#setup').onclick=()=>{dialog.close();document.querySelector('.midiLink').click()};
  dialog.onkeydown=e=>e.stopPropagation();
- bpm.oninput=()=>display(+bpm.value);
+ bpm.oninput=()=>{display(tempo());if(running&&!input){state.textContent='MC-01 internal clock running · '+tempo()+' BPM';clearTimeout(timer);pump()}};
  ds.onchange=()=>{
-  stop();api.ownsDrums=ds.checked;
+  if(!ds.checked&&running)pulse(252,performance.now(),{drums:true});
+  api.ownsDrums=ds.checked;
   if(ds.checked)oldSync=drumSync.getAttribute('aria-pressed')==='true';
   const synced=ds.checked||oldSync;
   drumApi.sync(synced);drumSync.disabled=ds.checked;
-  drumSync.setAttribute('aria-pressed',String(synced));drumSync.textContent=ds.checked?'Clock · MC-01':synced?'Clock · MIDI':'Clock · Internal'
+  drumSync.setAttribute('aria-pressed',String(synced));drumSync.textContent=ds.checked?'Clock · MC-01':synced?'Clock · MIDI':'Clock · Internal';
+  if(ds.checked&&running)pulse(250,input?performance.now():deadline,{drums:true})
  };
- arp.onchange=()=>{stop();api.ownsPoly=arp.checked;liveSynth.studioClock(arp.checked)};
- bells.onchange=()=>{stop();winter.stop();display(+bpm.value)};
+ arp.onchange=()=>{
+  if(!arp.checked&&running)pulse(252,performance.now(),{poly:true});
+  api.ownsPoly=arp.checked;liveSynth.studioClock(arp.checked);
+  if(arp.checked&&running)pulse(250,input?performance.now():deadline,{poly:true})
+ };
+ bells.onchange=()=>{winter.stop();display(tempo());if(bells.checked&&running)winter.play()};
  run.onclick=()=>running?stop():start();
  q('#link').onclick=async()=>{
   try{

@@ -30,10 +30,15 @@ export class Sequencer {
     external = false;
     pulses = 0;
     transportId = 0;
-    clock() {
-        if (!this.external || !this.timer) return;
+    clock(time, bpm) {
+        if (!this.external) return;
+        if (Number.isFinite(bpm)) this.bpm = bpm;
+        if (!this.timer) return;
         if (this.pulses++ % 6 === 0) {
-            this.next = this.engine.context.currentTime + .006 + (this.tick % 2 ? 15 * this.swing / this.bpm : 0);
+            const now = this.engine.context.currentTime;
+            const delay = Number.isFinite(time) ? (time - window.parent.performance.now()) / 1000 : 0;
+            this.next = now + Math.max(.006, delay) + (this.tick % 2 ? 15 * this.swing / this.bpm : 0);
+            if (delay < -.12) { this.tick++; return; }
             this.schedule();
         }
     }

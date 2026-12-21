@@ -1,6 +1,6 @@
 # Sound Factory 3D Studio
 
-Build 23, 20 December 2026. The complete static application lives in dist. No build step is required.
+Build 24, 20 December 2026. The complete static application lives in dist. No build step is required.
 
 From this directory run `python -m http.server 8080 --directory dist` and open http://localhost:8080/ in a browser. On Windows use `py` if needed. Allow audio and MIDI access when prompted. Internet access is needed for live instrument updates.
 
@@ -50,3 +50,9 @@ Optional media-stream output, direct WAV speaker check, peak-hold diagnostics an
 
 ### Build 23 — optional High Realism graphics
 Separate material and lighting shader plus enhanced Canvas fallback, persistent graphics quality, FPS/render timing, adaptive resolution. Basic retains its rendering and geometry. No audio, MIDI, camera, or instrument source modifications. Both shaders compiled/linked in GLES2; in Canvas browser preview DSM9 master output remained active during repeated switching, and reported browser latency estimate remained 42 ms. Physical-device audio latency and GPU performance still need real-device testing. No Space Mix implementation exists in Build 22 checkout, so no changes to Space Mix.
+
+### Build 24 — MC-01 clock, rotary direction, focused mixer and sticky menus
+- Timestamped MIDI clock lookahead and direct master BPM for linked Poly 12/DSM9; independent target linking; Poly arp phase no longer resets on each heartbeat.
+- Correct clockwise 3D rotary markers; focused instrument strip mirrors existing desk pan, tone, send/return parameter, mute, solo, level and stereo meters.
+- Top and bottom menus stay open after edge reveal until closed with ×.
+- Verified live instrument preview at 60 and 180 BPM; DSP/scheduling checks at 60/120/180 BPM. Physical audio/MIDI hardware not tested.

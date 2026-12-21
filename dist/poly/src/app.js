@@ -598,6 +598,17 @@ function paintArp(v=music.arp.rate){
 }
 function receiveArpMidiClock(event){
  const code=event.data?.[0];
+ if(Number.isFinite(event.studioBpm) && (code===0xFA||code===0xFB||code===0xF8)){
+  const now=performance.now(), bpm=event.studioBpm;
+  if(code!==0xF8||bpm!==midiClockBpm||now-midiClockLast>500){
+   midiClockBpm=bpm;midiClockLast=now;midiClockStopped=false;
+   if(music.arp.clock==="midi"){
+    const hz=bpm/15;music.arp.rate=hz;params.arpRate=hz;update("arpRate");
+    send({type:"syncPulse",bpm,reset:code!==0xF8,delay:Math.max(0,(event.timeStamp-parent.performance.now())/1000)});paintArp(hz);
+   }
+  }
+  return true;
+ }
  if(code===0xFA||code===0xFB){midiClockTicks=0;midiClockTime=0;midiClockLast=0;midiClockStopped=false;return true;}
  if(code===0xFC){midiClockTicks=0;midiClockTime=0;midiClockBpm=0;midiClockStopped=true;
   if(music.arp.clock==="midi"){send({type:"syncStop"});updateArpMonitor();}
@@ -608,7 +619,7 @@ function receiveArpMidiClock(event){
  const now=event.timeStamp||performance.now();
  if(midiClockLast&&now-midiClockLast>500){midiClockTicks=0;midiClockTime=0;midiClockBpm=0;}
  midiClockLast=now;
- if(!midiClockTime)midiClockTime=now;
+ if(!midiClockTime){midiClockTime=now;midiClockTicks=0;return true;}
  if(++midiClockTicks>=24){
   const elapsed=now-midiClockTime;
   midiClockTime=now;midiClockTicks=0;
@@ -1285,7 +1296,7 @@ let midiSerial = 0;
 function midiMessage(port, event) {
   if(midiControllerId!=="all"&&port.id!==midiControllerId)return;
   // System real-time clock is channel-less: filter it by device, not channel.
-  if(parent.sfAudio.mcPoly?.()&&[248,250,251,252].includes(event.data?.[0]))return;if(receiveArpMidiClock(event)){parent.sfAudio.drumClock?.(event.data[0],event.timeStamp);return;}
+  if(parent.sfAudio.mcPoly?.()&&[248,250,251,252].includes(event.data?.[0]))return;if(receiveArpMidiClock(event)){parent.sfAudio.drumClock?.(event.data[0],event.timeStamp+performance.timeOrigin-parent.performance.timeOrigin);return;}
   if(!event.data?.length)return;
   if(event.data[0]<0xF0&&midiChannel!==0&&((event.data[0]&15)+1)!==midiChannel)return;
   parent.sfAudio.received(event.data);

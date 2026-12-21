@@ -11,3 +11,7 @@
 .edgeMenus .hint{display:none}
 .edgeMenus body:has(>header.revealed) .lights{top:85px;max-height:calc(100% - 92px)}
 @media(prefers-reduced-motion:reduce){.edgeMenus body>header,.edgeMenus body>footer{transition:none}}
+.edgeMenus body>header,.edgeMenus body>footer{padding-right:50px}
+.edgeMenus .edgeClose{position:absolute;right:8px;top:8px;width:32px;height:32px;padding:0;font:22px/1 system-ui;border:1px solid #5b575f;background:#25242b;color:#eee;border-radius:5px}
+
+.edgeMenus body:has(>header.revealed) #immersiveTools{top:calc(var(--sf-menu-height,120px) + 8px)}
