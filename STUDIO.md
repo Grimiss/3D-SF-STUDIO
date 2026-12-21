@@ -1,6 +1,6 @@
 # Sound Factory 3D Studio
 
-Build 21, 20 December 2026. The complete static application lives in dist. No build step is required.
+Build 22, 20 December 2026. The complete static application lives in dist. No build step is required.
 
 From this directory run `python -m http.server 8080 --directory dist` and open http://localhost:8080/ in a browser. On Windows use `py` if needed. Allow audio and MIDI access when prompted. Internet access is needed for live instrument updates.
 
@@ -44,3 +44,6 @@ Central Station is the main view. Turning away from the desk smoothly blends to 
 
 ### Build 21 — audio recovery
 Adds shared audio context startup and resume handling, audio status, sound check and explicit output restoration. Tested the Hi-Fi sound check and DSM9 playback at the master output in the preview. Build 20 retained in history.
+
+### Build 22 — tablet audio and close controls
+Optional media-stream output, direct WAV speaker check, peak-hold diagnostics and consistent close controls on studio windows and same-origin native instrument dialogs. Preview validated output switching, signal peak of -29 dB, X and backdrop dismiss. Tablet speaker playback requires device validation.

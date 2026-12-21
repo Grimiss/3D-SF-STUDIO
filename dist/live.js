@@ -91,7 +91,7 @@ const peakText=document.querySelector('#audioPeak');
 const audioStatusButton=document.querySelector('#audioStatus');
 const audioDialog=document.createElement('dialog');
 audioDialog.id='studioAudioDialog';
-audioDialog.innerHTML='<h2>Studio audio</h2><p id="audioContextState" role="status"></p><p id="audioRoutingState"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="enableAudio">Enable audio</button><button id="checkAudio">Sound check</button><button id="recoverAudio">Restore output</button><button id="closeAudio">Close</button></div><p style="font-size:12px;opacity:.85">Restore output clears mute/solo, restores the master and amplifier, and raises silent instrument faders. Other settings are kept.</p>';
+audioDialog.innerHTML=`<h2>Studio audio</h2><p id="audioContextState" role="status"></p><p id="audioRoutingState"></p><p id="outputMode" role="status">Output: Standard</p><div class="audioActions"><button id="enableAudio">Enable audio</button><button id="checkAudio">Sound check</button><button id="recoverAudio">Restore output</button></div><p id="checkResult" role="status">Sound check measures the studio mixer signal.</p><hr><h3>Tablet playback</h3><div class="audioActions"><button id="speakerTest">Test tablet speakers</button><button id="tabletOutput">Use tablet output</button><button id="normalOutput">Standard output</button></div><p id="speakerResult" role="status">If the mixer shows a signal but you cannot hear it, try tablet output, then Sound check again.</p><p class="audioHint">Restore output clears mute/solo and restores master and amplifier levels. Other settings are kept.</p>`;
 document.body.append(audioDialog);
 function refreshStudioAudioStatus(){
  const state=audioGraphReady?audio?.state:'not started';
@@ -118,9 +118,54 @@ function bindFrameWake(iframe){
 for(const iframe of document.querySelectorAll('iframe')){iframe.addEventListener('load',()=>bindFrameWake(iframe));bindFrameWake(iframe)}
 function openAudioDialog(){refreshStudioAudioStatus();if(!audioDialog.open)audioDialog.showModal()}
 audioStatusButton.onclick=openAudioDialog;peakText.onclick=openAudioDialog;
-audioDialog.querySelector('#closeAudio').onclick=()=>audioDialog.close();
-audioDialog.querySelector('#enableAudio').onclick=()=>{wakeStudioAudio();refreshStudioAudioStatus()};
-audioDialog.querySelector('#checkAudio').onclick=()=>{wakeStudioAudio();if(audioGraphReady)document.querySelector('#testFX').click();refreshStudioAudioStatus()};
+audioDialog.querySelector('#enableAudio').onclick=()=>{wakeStudioAudio();if(tabletActive)tabletPlayer.play().catch(e=>speakerResult.textContent=e.message);refreshStudioAudioStatus()};
+let checkUntil=0,checkPeak=0,tabletStream=null,tabletActive=false,tabletPending=false,routeSerial=0;
+const tabletPlayer=document.createElement('audio');
+tabletPlayer.id='studioTabletPlayer';tabletPlayer.autoplay=false;tabletPlayer.playsInline=true;tabletPlayer.setAttribute('playsinline','');tabletPlayer.hidden=true;document.body.append(tabletPlayer);
+const speakerTestPlayer=document.createElement('audio');speakerTestPlayer.preload='auto';speakerTestPlayer.hidden=true;document.body.append(speakerTestPlayer);
+// A short, quiet PCM test bypasses Web Audio and the mixer entirely.
+function speakerWave(){
+ const rate=22050,n=rate*2,b=new ArrayBuffer(44+n*2),v=new DataView(b);
+ const tag=(i,s)=>{for(let k=0;k<s.length;k++)v.setUint8(i+k,s.charCodeAt(k))};
+ tag(0,'RIFF');v.setUint32(4,b.byteLength-8,true);tag(8,'WAVE');tag(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);tag(36,'data');v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++){const t=i/rate,env=Math.min(1,t/.09,(2-t)/.15);v.setInt16(44+2*i,Math.round(32767*.16*env*Math.sin(2*Math.PI*440*t)),true)}
+ return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))
+}
+speakerTestPlayer.src=speakerWave();
+const speakerResult=audioDialog.querySelector('#speakerResult'),outputMode=audioDialog.querySelector('#outputMode');
+speakerTestPlayer.onended=()=>speakerResult.textContent='Speaker test finished. If you heard nothing, check site/media volume and try tablet output.';
+audioDialog.querySelector('#speakerTest').onclick=()=>{
+ speakerTestPlayer.currentTime=0;
+ speakerTestPlayer.play().then(()=>speakerResult.textContent='Playing a two-second tone directly through the browser.').catch(e=>speakerResult.textContent='Speaker test could not start: '+e.message)
+};
+function standardOutput(){
+ routeSerial++;tabletPending=false;
+ if(tabletActive){analyser.connect(audio.destination);tabletActive=false}
+ tabletPlayer.pause();tabletPlayer.srcObject=null;
+ if(tabletStream){try{analyser.disconnect(tabletStream)}catch{}tabletStream.stream.getTracks().forEach(t=>t.stop());tabletStream=null}
+ outputMode.textContent='Output: Standard';speakerResult.textContent='Standard Web Audio output selected.'
+}
+audioDialog.querySelector('#normalOutput').onclick=standardOutput;
+audioDialog.querySelector('#tabletOutput').onclick=()=>{
+ wakeStudioAudio();if(!audioGraphReady)return;
+ if(tabletActive){tabletPlayer.play().then(()=>speakerResult.textContent='Tablet output playing. Try Sound check.').catch(e=>speakerResult.textContent=e.message);return}
+ if(tabletPending)return;
+ const token=++routeSerial;tabletPending=true;
+ try{
+  tabletStream=audio.createMediaStreamDestination();analyser.connect(tabletStream);
+  tabletPlayer.srcObject=tabletStream.stream;tabletPlayer.muted=false;tabletPlayer.volume=1;
+  outputMode.textContent='Output: Starting tablet mode…';
+  // Invoke play in the initiating tap, not after an asynchronous resume.
+  tabletPlayer.play().then(()=>{
+   if(token!==routeSerial)return;
+   analyser.disconnect(audio.destination);tabletActive=true;tabletPending=false;
+   outputMode.textContent='Output: Tablet media';speakerResult.textContent='Tablet output enabled. Press Sound check, or play an instrument.'
+  }).catch(e=>{if(token!==routeSerial)return;standardOutput();speakerResult.textContent='Tablet output unavailable: '+e.message})
+ }catch(e){if(token!==routeSerial)return;standardOutput();speakerResult.textContent='Tablet output unavailable: '+e.message}
+};
+audioDialog.querySelector('#checkAudio').onclick=()=>{
+ wakeStudioAudio();if(audioGraphReady){previewEnd=0;document.querySelector('#testFX').click();checkPeak=0;checkUntil=performance.now()+4100;audioDialog.querySelector('#checkResult').textContent='Measuring mixer output…'}refreshStudioAudioStatus()
+};
 audioDialog.querySelector('#recoverAudio').onclick=()=>{
  wakeStudioAudio();
  const m=meterRows[9];
@@ -137,6 +182,7 @@ setInterval(()=>{
  const amplitude=Math.max(...meterRows[9].readers.map(read=>read()));
  const level=amplitude>.0001?Math.round(20*Math.log10(amplitude)):'−∞';
  peakText.textContent='OUT '+level+' dB';
+ if(checkUntil){checkPeak=Math.max(checkPeak,amplitude);if(performance.now()>=checkUntil){checkUntil=0;audioDialog.querySelector('#checkResult').textContent=checkPeak>.0001?'Sound check peak: '+Math.round(20*Math.log10(checkPeak))+' dB. Mixer signal confirmed.':'Sound check detected no mixer signal.'}}
  if(audioDialog.open)refreshStudioAudioStatus();
 },180);
 
