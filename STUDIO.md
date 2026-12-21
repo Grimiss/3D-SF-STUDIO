@@ -1,6 +1,6 @@
 # Sound Factory 3D Studio
 
-Build 26, 21 December 2026. The complete static application lives in dist. No build step is required.
+Build 27, 21 December 2026. The complete static application lives in dist. No build step is required.
 
 From this directory run `python -m http.server 8080 --directory dist` and open http://localhost:8080/ in a browser. On Windows use `py` if needed. Allow audio and MIDI access when prompted. Internet access is needed for live instrument updates.
 
@@ -67,3 +67,7 @@ Separate material and lighting shader plus enhanced Canvas fallback, persistent 
 - Suppress heavy ambient room redraws while audio is running and renderer is slow or an instrument editor is focused; adaptive resolution and frame cap. Functional audio/automation kept active.
 - DSM9 and Poly 12 follow MC-01 by default; opt-out persists. Local playback can start a free-running clock without launching other transports. Christmas bells remain opt-in.
 - Preview verified default links, output signal and graphics mode switching; physical audio still needs device testing.
+
+### Build 27 — FX Lab gain correction
+- Active FX Lab uses unity return trim, linear send up to unity, and existing desk return fader; no obsolete tape-echo attenuation. Legacy fallback unchanged.
+- Gain logic and JavaScript syntax verified. Actual listening and tablet validation remain outstanding.

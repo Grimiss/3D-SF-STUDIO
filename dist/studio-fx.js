@@ -118,7 +118,7 @@ function switchLab(state){
  if(!labRack||active===labActive)return;
  if(active){echo.disconnect(wet);labRack.output.connect(wet)}
  else{labRack.output.disconnect(wet);echo.connect(wet)}
- labActive=active;
+ labActive=active;updateStrip();
 }
 function openLab(){
  window.midiFocus?.select("fx");

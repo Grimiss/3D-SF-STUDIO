@@ -44,13 +44,16 @@ function updateStrip(){
  set(masterFX.pre.gain,(1+5*mixParam('MST RTN','Drive'))*2*rackValue('TAPE COLOR','Input'));
  set(masterFX.eq.gain,(rackValue('TONE EQ','Tone')-.5)*24);
  set(masterFX.output.gain,2*rackValue('TAPE COLOR','Output'));
- set(wet.gain,.6*rackValue('TAPE ECHO','Output'));
+ // The FX Lab already has a rack-level control and per-effect mix. Do
+ // not pass its output through the old placeholder tape-echo attenuation.
+ const fxLabOn=typeof labActive!=='undefined'&&labActive;
+ set(wet.gain,fxLabOn?1:.6*rackValue('TAPE ECHO','Output'));
  set(echo.delayTime,.04+.28*(mixParam('FX RTN','Time')+rackValue('TAPE ECHO','Time')));
  strips.forEach(({level,pan,tone,dry,send},i)=>{
   let v=amount(i)*2;
   if(i<5||i===8){
    if(sourceSolo&&!solo(i))v=0;
-   set(dry.gain,solo(5)?0:1);set(send.gain,mixParam(ch[i],'FX Send')**2*.8)
+   set(dry.gain,solo(5)?0:1);set(send.gain,fxLabOn?mixParam(ch[i],'FX Send'):mixParam(ch[i],'FX Send')**2*.8)
   }else if(i===6){set(strips[6].wetTrim.gain,modeFX?Math.min(1,2*mixParam('HI-FI','Depth')):0);v=amount(6)}
   else if(i===7)v=sat;
   set(level.gain,v);set(pan.pan,2*mixParam(ch[i],'Pan')-1);
