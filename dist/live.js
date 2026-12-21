@@ -85,11 +85,59 @@ document.querySelector('#polyStop').onclick=()=>{drumApi?.stop();liveSynth?.pani
 document.querySelector('#polyReset').onclick=()=>{drumApi?.stop();liveSynth?.panic();polyMessage('Notes and transport stopped')};
 document.addEventListener('keydown',e=>{if(!midiBox.open&&e.key==='Escape'&&shell.classList.contains('open')){e.stopImmediatePropagation();closePoly()}},true);
 const peakText=document.querySelector('#audioPeak');
+// Audio can be suspended after a page is backgrounded, or before an iframe's
+// asynchronous engine loads. Unlock within the user's actual gesture, and
+// provide a non-destructive recovery panel instead of silently failing.
+const audioStatusButton=document.querySelector('#audioStatus');
+const audioDialog=document.createElement('dialog');
+audioDialog.id='studioAudioDialog';
+audioDialog.innerHTML='<h2>Studio audio</h2><p id="audioContextState" role="status"></p><p id="audioRoutingState"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="enableAudio">Enable audio</button><button id="checkAudio">Sound check</button><button id="recoverAudio">Restore output</button><button id="closeAudio">Close</button></div><p style="font-size:12px;opacity:.85">Restore output clears mute/solo, restores the master and amplifier, and raises silent instrument faders. Other settings are kept.</p>';
+document.body.append(audioDialog);
+function refreshStudioAudioStatus(){
+ const state=audioGraphReady?audio?.state:'not started';
+ const message=state==='running'?'Running':state==='closed'?'Closed — reload the page':state==='not started'?'Tap Enable audio':state==='interrupted'?'Interrupted — tap Enable audio':'Suspended — tap Enable audio';
+ audioStatusButton.textContent='Audio · '+(state==='running'?'On':state==='not started'?'Start':'Resume');
+ audioStatusButton.style.color=state==='running'?'#86e0b2':'#f3bf85';
+ audioDialog.querySelector('#audioContextState').textContent=message+(audioError?' · '+audioError:'');
+ const m=meterRows[9],amp=Number(document.querySelector('#ampLevel').value);
+ const muted=meterRows.filter(r=>r.mute.value).length,solos=meterRows.filter(r=>r.solo.value).length;
+ audioDialog.querySelector('#audioRoutingState').textContent='Master '+Math.round(m.level.value*100)+'%'+(m.mute.value?' · MUTED':'')+' · Amplifier '+amp+'% · '+muted+' muted / '+solos+' soloed · '+peakText.textContent;
+}
+window.refreshStudioAudioStatus=refreshStudioAudioStatus;
+function wakeStudioAudio(){
+ try{if(!audioGraphReady||!audio||audio.state!=='running')bootAudio()}
+ catch(err){audioError=err.message;console.warn('Studio audio startup',err);refreshStudioAudioStatus()}
+}
+function unlockGesture(event){if(!event.isTrusted||exited||document.querySelector('#exitDlg')?.open)return;wakeStudioAudio()}
+for(const event of ['pointerup','click','keydown'])document.addEventListener(event,unlockGesture,true);
+function bindFrameWake(iframe){
+ try{const doc=iframe.contentDocument;if(!doc||doc.sfAudioWakeBound)return;doc.sfAudioWakeBound=true;
+ for(const event of ['pointerup','click','keydown'])doc.addEventListener(event,unlockGesture,true)
+ }catch{}
+}
+for(const iframe of document.querySelectorAll('iframe')){iframe.addEventListener('load',()=>bindFrameWake(iframe));bindFrameWake(iframe)}
+function openAudioDialog(){refreshStudioAudioStatus();if(!audioDialog.open)audioDialog.showModal()}
+audioStatusButton.onclick=openAudioDialog;peakText.onclick=openAudioDialog;
+audioDialog.querySelector('#closeAudio').onclick=()=>audioDialog.close();
+audioDialog.querySelector('#enableAudio').onclick=()=>{wakeStudioAudio();refreshStudioAudioStatus()};
+audioDialog.querySelector('#checkAudio').onclick=()=>{wakeStudioAudio();if(audioGraphReady)document.querySelector('#testFX').click();refreshStudioAudioStatus()};
+audioDialog.querySelector('#recoverAudio').onclick=()=>{
+ wakeStudioAudio();
+ const m=meterRows[9];
+ for(const row of meterRows){row.mute.value=0;row.solo.value=0}
+ for(const i of [0,1,2,3,4,6,8])if(meterRows[i].level.value<.005)meterRows[i].level.value=.5;
+ m.level.value=.5;document.querySelector('#ampLevel').value=100;
+ moveGeometry(gear.find(g=>g.id==='mix'));if(audioGraphReady){refreshFX();updateStrip()}
+ dirty=true;saveControls();refreshStudioAudioStatus()
+};
+refreshStudioAudioStatus();
+
 setInterval(()=>{
  if(!studioOutput||!meterRows[9].readers)return;
  const amplitude=Math.max(...meterRows[9].readers.map(read=>read()));
  const level=amplitude>.0001?Math.round(20*Math.log10(amplitude)):'−∞';
  peakText.textContent='OUT '+level+' dB';
+ if(audioDialog.open)refreshStudioAudioStatus();
 },180);
 
 const midiBox=document.querySelector('#midiBox'),device=document.querySelector('#inputDevice'),channel=document.querySelector('#inputChannel'),info=document.querySelector('#inputState'),activity=document.querySelector('#inputActivity'),links=[...document.querySelectorAll('.midiLink')];

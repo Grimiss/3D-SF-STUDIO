@@ -1,6 +1,6 @@
 # Sound Factory 3D Studio
 
-Build 20, 20 December 2026. The complete static application lives in dist. No build step is required.
+Build 21, 20 December 2026. The complete static application lives in dist. No build step is required.
 
 From this directory run `python -m http.server 8080 --directory dist` and open http://localhost:8080/ in a browser. On Windows use `py` if needed. Allow audio and MIDI access when prompted. Internet access is needed for live instrument updates.
 
@@ -41,3 +41,6 @@ Central Station is the main view. Turning away from the desk smoothly blends to 
 - Widen room shell by 0.8 m; move acoustic treatment, wall instruments, lighting and Christmas decorations with the walls. Reposition monitors and racks for unobstructed central sightlines; preserve previous room layout in separate local storage.
 - Extrude the user’s GA reel silhouette into real coplanar aluminium flange geometry with concentric hub and tape packs; preserve independent reel rotation and Canvas fallback.
 - Validate central and mastering views, reel play/stop and syntax before deployment. Build 19 remains the parent commit.
+
+### Build 21 — audio recovery
+Adds shared audio context startup and resume handling, audio status, sound check and explicit output restoration. Tested the Hi-Fi sound check and DSM9 playback at the master output in the preview. Build 20 retained in history.
