@@ -1,6 +1,6 @@
 # Sound Factory 3D Studio
 
-Build 24, 20 December 2026. The complete static application lives in dist. No build step is required.
+Build 25, 20 December 2026. The complete static application lives in dist. No build step is required.
 
 From this directory run `python -m http.server 8080 --directory dist` and open http://localhost:8080/ in a browser. On Windows use `py` if needed. Allow audio and MIDI access when prompted. Internet access is needed for live instrument updates.
 
@@ -56,3 +56,9 @@ Separate material and lighting shader plus enhanced Canvas fallback, persistent 
 - Correct clockwise 3D rotary markers; focused instrument strip mirrors existing desk pan, tone, send/return parameter, mute, solo, level and stereo meters.
 - Top and bottom menus stay open after edge reveal until closed with ×.
 - Verified live instrument preview at 60 and 180 BPM; DSP/scheduling checks at 60/120/180 BPM. Physical audio/MIDI hardware not tested.
+
+### Build 25 — Restore live instrument updates
+- Local bundled TypeScript transformer removes CDN dependency for DSM9 and GMC-9000.
+- Fix duplicated tick statement during DSM9 clock bridge injection. Preserve MIDI clock routing.
+- Focused channel strip displays loaded GitHub revision or explicit local backup.
+- Verified live DSM9 eea95ea with factory presets, Next, and mixer signal; sampler live source also loaded. Existing backup retained.

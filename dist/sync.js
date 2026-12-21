@@ -22,6 +22,7 @@ function integrate(path,code){
     code+='\n'+transport;
   }
   if(path==='src/sequencer.ts'){
+    edit('this.tick++;','this.tick++;if(this.external)break;');
     edit('async play() {',`external=false; pulses=0; transportId=0;
     clock(time, bpm) {
         if (!this.external) return;
@@ -39,7 +40,6 @@ function integrate(path,code){
     edit('if (this.timer) return;', 'if(this.timer||id!==this.transportId)return;this.pulses=0;');
     edit('() => this.schedule()', '()=>{if(!this.external)this.schedule()}');
     edit('while (this.next <','while (this.external || this.next <');
-    edit('this.tick++;','this.tick++;if(this.external)break;');
     edit('pause() {','pause() {this.transportId++;');
   }
   return code;
@@ -58,12 +58,8 @@ async function prepare(repo,branch,ds,signal){
   const read=async path=>(await (await get(root+path)).text()).replaceAll('\r\n','\n');
   const doc=new DOMParser().parseFromString(await read('index.html'),'text/html');
   const sampler=ds==="sampler";
-  const compiler=ds?compilerPromise??=new Promise((resolve,reject)=>{
-    const script=document.createElement('script');
-    script.src='https://cdn.jsdelivr.net/npm/typescript@5.7.3/lib/typescript.js';
-    script.onload=()=>resolve(window.ts);script.onerror=()=>reject(Error('TypeScript unavailable'));
-    document.head.append(script);
-  }):null;
+  // Ship the compiler with the studio: a CDN error must not strand instruments on old copies.
+  const compiler=ds?compilerPromise??=import('./vendor/typescript-transform.js'):null;
   compiler?.catch(()=>{});
   const urls=new Map();
   function resolvePath(ref,path){
@@ -88,8 +84,8 @@ async function prepare(repo,branch,ds,signal){
         'url("'+root+resolvePath(ref,path)+'")');
     }else{
       if(path.endsWith('.ts')){
-        const ts=await compiler;
-        body=ts.transpileModule(body,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
+        const {transform}=await compiler;
+        body=transform(body,{transforms:['typescript'],filePath:path}).code;
       }
       if(path==='src/audio/client.js'){
         const worklet=await file('src/audio/worklet.js');
@@ -124,13 +120,13 @@ async function sync(frame,folder,repo,branch,ds){
   function show(msg){frame.dataset.source=msg;button.textContent=msg}
   show('Checking GitHub…');
   const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),15000);
+  const timer=setTimeout(()=>controller.abort(),45000);
   try{
     const {html,sha}=await prepare(repo,branch,ds,controller.signal);
     clearTimeout(timer);
     const key=ds==='sampler'?'samplerLoaded':ds?'drumLoaded':'loaded',old=window.sfAudio[key];
     await new Promise((resolve,reject)=>{
-      const timeout=setTimeout(()=>{window.sfAudio[key]=old;reject(Error('Startup timeout'))},6000);
+      const timeout=setTimeout(()=>{window.sfAudio[key]=old;reject(Error('Startup timeout'))},15000);
       window.sfAudio[key]=function(api){
         old.call(this,api);clearTimeout(timeout);window.sfAudio[key]=old;resolve();
       };
@@ -141,7 +137,7 @@ async function sync(frame,folder,repo,branch,ds){
   }catch(e){
     clearTimeout(timer);controller.abort();
     console.warn(repo+' using bundled copy',e);
-    show('Local backup');button.title=String(e);
+    show('Local backup');button.title=String(e);frame.dataset.sourceError=String(e);
     frame.src=folder+'/index.html';frame.removeAttribute('srcdoc');
   }
 }

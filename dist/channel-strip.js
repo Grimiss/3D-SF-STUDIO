@@ -46,6 +46,12 @@
   el.replaceChildren();
   const head=document.createElement('header'),title=document.createElement('strong'),close=document.createElement('button');
   title.textContent=names[i];close.textContent='×';close.title='Hide channel strip';close.setAttribute('aria-label','Hide channel strip');close.onclick=()=>{dismissed=true;visibility(false)};head.append(title,close);el.append(head);
+  const sourceFrame=({1:document.getElementById('polyFrame'),2:document.getElementById('sampleFrame'),4:document.getElementById('drumFrame')})[i];
+  if(sourceFrame){
+   const status=document.createElement('small');status.style.cssText='display:block;margin:5px 0 0;font:10px system-ui;color:#b9c9b9;overflow-wrap:anywhere';
+   el.append(status);
+   bind.push(()=>{status.textContent=sourceFrame.dataset.source||'Checking GitHub…';status.title=sourceFrame.dataset.sourceError||status.textContent;status.style.color=status.textContent==='Local backup'?'#ffc18a':'#b9c9b9'});
+  }
   const meters=document.createElement('div');meters.className='meters';meters.setAttribute('aria-label','Stereo level meter');
   for(let side=0;side<2;side++){const m=document.createElement('div');m.className='meter';const leds=Array.from({length:8},()=>document.createElement('i'));m.append(...leds);meters.append(m);meter.push(leds)}el.append(meters);
   const rot=document.createElement('div');rot.className='rotaries';el.append(rot);
