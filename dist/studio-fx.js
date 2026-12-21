@@ -69,14 +69,14 @@ function drawFaceDOM(c,doc){
   }
  }
 }
-function updateRackScopes(){
+function updateRackScopes(ambient=false){
  const c=labTexture.pic.getContext('2d');
  c.drawImage(labBase,0,0);
  for(const {canvas,x,y,w,h} of scopeCopies){
   if(!canvas.isConnected||!canvas.width||!canvas.height)continue;
   c.drawImage(canvas,x,y,w,h)
  }
- labTexture.revision++;dirty=true
+ labTexture.revision++;if(ambient)studioGraphics.markAmbient();else dirty=true
 }
 async function captureRack(epoch){
  if(!labRack||labFull||epoch!==captureSerial)return;
@@ -108,9 +108,9 @@ function queueRackCapture(){
 labBase.getContext('2d').drawImage(paintCase(['MULTI-DELAY','DELOMETER','CHORUS','FLANGER'].map(algorithm=>({algorithm}))),0,0);
 updateRackScopes();
 setInterval(()=>{
- if(!labFull&&!document.hidden&&scopeCopies.length&&visiblePanel(labTexture.p.map(view)).length>=3){
+ if(!labFull&&!document.hidden&&studioGraphics.ambientAllowed()&&scopeCopies.length&&visiblePanel(labTexture.p.map(view)).length>=3){
   const pts=labTexture.p.map(view);
-  if(pts.every(p=>p[2]>.1)&&pts.map(project).some(([x,y])=>x>=0&&x<=W&&y>=0&&y<=H))updateRackScopes()
+  if(pts.every(p=>p[2]>.1)&&pts.map(project).some(([x,y])=>x>=0&&x<=W&&y>=0&&y<=H))updateRackScopes(true)
  }
 },150);
 function switchLab(state){

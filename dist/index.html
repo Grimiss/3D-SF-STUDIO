@@ -1111,7 +1111,7 @@ gl_FragColor=vec4(c,1.);}}`;
  function rgb(s){return (s.startsWith('#')?color(s):s.match(/\d+/g).map(Number)).map(x=>x/255)}
  function draw(){
   const enhanced=studioGraphics.high&&highProgram(),active=enhanced||basic,{prog,u}=active;
-  const scale=enhanced?studioGraphics.resolution:1, cw=Math.max(1,Math.round(cv.width*scale)),chh=Math.max(1,Math.round(cv.height*scale));
+  const scale=studioGraphics.resolution, cw=Math.max(1,Math.round(cv.width*scale)),chh=Math.max(1,Math.round(cv.height*scale));
   if(canvas.width!==cw||canvas.height!==chh){canvas.width=cw;canvas.height=chh}
   gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.07,.07,.095,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.useProgram(prog);['upL','upR','lamp','spotsRGB','led'].forEach((n,j)=>gl.uniform3fv(u[n],color(lightColors[j+3]).map(v=>v*intensity[j+3]/255)));gl.uniform1f(u.festive,look===6?1:0);gl.uniform3fv(u.eye,camera);gl.uniform1f(u.yaw,yaw);gl.uniform1f(u.pitch,pitch);gl.uniform2f(u.scale,2*focal/W,2*focal/H);
   if(enhanced){
@@ -1136,7 +1136,7 @@ gl_FragColor=vec4(c,1.);}}`;
 }
 try{gpu=new URLSearchParams(location.search).has('canvas')?null:setupGPU()}catch(e){document.querySelector('#glScene')?.remove();console.warn('Canvas fallback',e)}
 if(!gpu)studioGraphics.canvasMode('WebGL unavailable. Enhanced Canvas rendering available.');
-let editMode=false,planMode=true,selected=null,editDrag=null,history=[];let dirty=true;function render(){if(!gpu){const ratio=Math.min(devicePixelRatio||1,2)*(studioGraphics.high?studioGraphics.resolution:1);if(Math.abs(ratio-dpr)>.001){dpr=ratio;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}}if(editMode&&planMode){drawPlan();return}focal=Math.min(W,H*1.68)/(2*Math.tan(fov*Math.PI/360));ctx.clearRect(0,0,W,H);if(gpu){gpu.draw()}else{if(studioGraphics.high)studioGraphics.prepareCanvas();ctx.fillStyle='#171821';ctx.fillRect(0,0,W,H);drawObjects(scene.slice(0,shellEnd));
+let editMode=false,planMode=true,selected=null,editDrag=null,history=[];let dirty=true;function render(){if(!gpu){const ratio=Math.min(devicePixelRatio||1,2)*studioGraphics.resolution;if(Math.abs(ratio-dpr)>.001){dpr=ratio;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}}if(editMode&&planMode){drawPlan();return}focal=Math.min(W,H*1.68)/(2*Math.tan(fov*Math.PI/360));ctx.clearRect(0,0,W,H);if(gpu){gpu.draw()}else{if(studioGraphics.high)studioGraphics.prepareCanvas();ctx.fillStyle='#171821';ctx.fillRect(0,0,W,H);drawObjects(scene.slice(0,shellEnd));
 for(let i=-18;i<=18;i++){let p=clip([[i*.2,0,-1.77],[i*.2+.198,0,-1.77],[i*.2+.198,0,9.96],[i*.2,0,9.96]].map(view));if(p.length<3)continue;
 ctx.beginPath();p.map(project).forEach(([x,y])=>ctx.lineTo(x,y));if(studioGraphics.high)studioGraphics.canvasFloor(ctx,i,p.map(project));else{ctx.fillStyle=i%3?'#443338':'#503b39';ctx.fill()}}
 function glow(point,i,r,power){
@@ -1157,14 +1157,14 @@ meterButton.onclick=()=>{demoMeters=!demoMeters;meterButton.textContent='Meters 
 function meterTap(ctx,source,row){
  const splitter=ctx.createChannelSplitter(2);source.connect(splitter);
  row.readers=[0,1].map(side=>{
-  const node=ctx.createAnalyser();node.fftSize=4096;splitter.connect(node,side);
+  const node=ctx.createAnalyser();node.fftSize=2048;splitter.connect(node,side);
   const buffer=new Float32Array(node.fftSize);
   return ()=>{node.getFloatTimeDomainData(buffer);let peak=0;for(let i=0;i<buffer.length;i++)peak=Math.max(peak,Math.abs(buffer[i]));return peak}
  })
 }
 function previewBus(ctx,strip){return inputBus(ch.indexOf(strip))}
-function tickMeters(t){if(window.sfAudio)updateStrip();
- if(t-meterLast<65)return;
+function tickMeters(t){
+ if(t-meterLast<85)return;
  const elapsed=Math.min(1,(t-meterLast)/1000);meterLast=t;
  const solo=meterRows.some(r=>!r.master&&r.solo.value),sum=[0,0];
  meterRows.forEach((r,i)=>{
@@ -1184,7 +1184,7 @@ function tickMeters(t){if(window.sfAudio)updateStrip();
    const db=20*Math.log10(Math.max(1e-6,env));
    for(let j=0;j<8;j++){
     const lamp=r.lamps[side*8+j],next=db>=[-48,-36,-27,-20,-14,-8,-4,-.5][j]?lamp.lit:lamp.off;
-    if(next!==lamp.c){lamp.c=next;dirty=true}
+    if(next!==lamp.c){lamp.c=next;studioGraphics.markAmbient()}
    }
   }
  })
@@ -1194,6 +1194,7 @@ const tapeKeys=controlList.filter(c=>c.strip==='Stereo deck');
 let reelFrame=0;
 function turnReels(t){
  if(!tapeKeys.some(c=>c.name==='Play'&&c.value)){reelFrame=0;return}
+ if(!studioGraphics.ambientAllowed()){reelFrame=t;return}
  if(t-reelFrame<60)return;
  const dt=reelFrame?Math.min(.15,(t-reelFrame)/1000):0;reelFrame=t;
  for(const reel of reels){
@@ -1207,9 +1208,9 @@ function turnReels(t){
    o.p=o.base.map(v=>worldGear(o.gear,v,o.tilt))
   }
  }
- geometryRevision++;dirty=true
+ geometryRevision++;studioGraphics.markAmbient()
 }
-function loop(t){syncMainView();hardware.tick(t);turnReels(t);tickMeters(t);const dt=Math.min(250,t-(loop.frame||t-16));loop.frame=t;const ease=1-Math.exp(-dt/190);let move=Math.abs(yaw-targetYaw)+Math.abs(pitch-targetPitch)+Math.abs(fov-targetFov)+camera.reduce((sum,v,i)=>sum+Math.abs(v-targetCamera[i]),0);if(move>.0003){yaw+=(targetYaw-yaw)*ease;pitch+=(targetPitch-pitch)*ease;fov+=(targetFov-fov)*ease;for(let i=0;i<3;i++)camera[i]+=(targetCamera[i]-camera[i])*ease;dirty=true}if(sweep&&(!loop.last||t-loop.last>110)){loop.last=t;lightColors=[0,1,2].map((j)=>{let h=t*.006+j*100;return '#'+[0,1,2].map(i=>Math.round(115+100*Math.sin(h*Math.PI/180+i*2.094)).toString(16).padStart(2,'0')).join('')}).concat(lightColors.slice(3));dirty=true}studioGraphics.sample(t);if(dirty&&studioGraphics.canDraw(t)){const start=performance.now();render();dirty=false;studioGraphics.drawn(t,performance.now()-start)}if(typeof immersive!=='undefined')immersive.update();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function loop(t){if(window.sfAudio&&(!loop.strip||t-loop.strip>=32)){loop.strip=t;updateStrip()}syncMainView();hardware.tick(t);turnReels(t);tickMeters(t);const dt=Math.min(250,t-(loop.frame||t-16));loop.frame=t;const ease=1-Math.exp(-dt/190);let move=Math.abs(yaw-targetYaw)+Math.abs(pitch-targetPitch)+Math.abs(fov-targetFov)+camera.reduce((sum,v,i)=>sum+Math.abs(v-targetCamera[i]),0);if(move>.0003){yaw+=(targetYaw-yaw)*ease;pitch+=(targetPitch-pitch)*ease;fov+=(targetFov-fov)*ease;for(let i=0;i<3;i++)camera[i]+=(targetCamera[i]-camera[i])*ease;dirty=true}if(sweep&&(!loop.last||t-loop.last>110)){loop.last=t;lightColors=[0,1,2].map((j)=>{let h=t*.006+j*100;return '#'+[0,1,2].map(i=>Math.round(115+100*Math.sin(h*Math.PI/180+i*2.094)).toString(16).padStart(2,'0')).join('')}).concat(lightColors.slice(3));studioGraphics.markAmbient()}studioGraphics.sample(t);if((dirty||studioGraphics.wantsAmbient(t))&&studioGraphics.canDraw(t)){const start=performance.now();render();dirty=false;studioGraphics.drawn(t,performance.now()-start)}if(typeof immersive!=='undefined'&&immersive.active&&(!loop.overlay||t-loop.overlay>=75)){loop.overlay=t;immersive.update()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
 // The main view moves smoothly towards the seated camera as the user turns.
 let mainOrbit=false,orbitZoom=0,orbitPitch=0;
@@ -1521,7 +1522,7 @@ function studioTick(t){if(studioMix.mode==='idle')return;if(studioMix.mode==='re
  if(changed.size)dirty=true;
 }
 try{let s=JSON.parse(localStorage.getItem('sf-controls-v6')||'{}');if(Array.isArray(s.drumPatterns)&&s.drumPatterns.length===4){for(let i=0;i<4;i++)if(s.drumPatterns[i]?.length===9)for(let j=0;j<9;j++)if(s.drumPatterns[i][j]?.length===16)drumPatterns[i][j]=s.drumPatterns[i][j].map(Boolean)}drumPattern=Number.isInteger(s.drumPattern)?clamp(s.drumPattern,0,3):0;refreshDrum();Object.assign(synthState.synth,s.state?.synth||{});Object.assign(synthState.microseq,s.state?.microseq||{});for(const [id,slot,n] of s.macros||[]){const c=macroSlots.find(c=>c.panel===id&&c.slot===slot);if(c&&synthParams.includes(n)){c.name=n;c.scribble.txt=n;c.value=synthState[id][n]??.5}}for(const [id,v] of s.values||[]){let c=controlList.find(c=>c.id===id);if(c)c.value=clamp(v,0,1)}for(let i=0;i<xyPads.length;i++)if(s.pads?.[i])Object.assign(xyPads[i],s.pads[i]);gear.forEach(moveGeometry);xyPads.forEach(p=>setXY(p,p.x,p.y));}catch(e){console.warn(e)}
-let wasMoving=false;function scopeTick(t){studioTick(t);if(t-scopeLast>45){scopeLast=t;if(analyser&&audio.state==='running'){let a=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(a);let amp=Math.min(1,(a[1]+a[2]+a[3])/400);if(amp>.005||wasMoving){for(const group of wooferParts)for(const o of group){let g=o.gear,offset=amp*.003*Math.sin(t*.07);o.p=o.base.map(v=>worldGear(g,[v[0]+offset*Math.sin(g.originA),v[1],v[2]+offset*Math.cos(g.originA)]))}geometryRevision++;dirty=true}wasMoving=amp>.005}for(const p of xyPads){if(!p.playing||p.gesture.length<2)continue;let speed=controlList.find(c=>c.strip==='Gesture scopes'&&c.name==='Speed')?.value??.5,soft=controlList.find(c=>c.strip==='Gesture scopes'&&c.name==='Soften')?.value??.5,period=Math.max(200,p.gesture.at(-1)[2]);let pos=((t-p.start)*(.25+speed*3.5))%period;let j=p.gesture.findIndex(v=>v[2]>=pos);j=Math.max(1,j);let a=p.gesture[j-1],b=p.gesture[j],r=clamp((pos-a[2])/Math.max(1,b[2]-a[2]),0,1);let x=a[0]+(b[0]-a[0])*r,y=a[1]+(b[1]-a[1])*r;setXY(p,p.x+(x-p.x)*(1-soft*.85),p.y+(y-p.y)*(1-soft*.85))}}requestAnimationFrame(scopeTick)}requestAnimationFrame(scopeTick);
+let wasMoving=false;function scopeTick(t){studioTick(t);if(t-scopeLast>45){scopeLast=t;if(analyser&&audio.state==='running'&&studioGraphics.ambientAllowed()){let a=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(a);let amp=Math.min(1,(a[1]+a[2]+a[3])/400);if(amp>.005||wasMoving){for(const group of wooferParts)for(const o of group){let g=o.gear,offset=amp*.003*Math.sin(t*.07);o.p=o.base.map(v=>worldGear(g,[v[0]+offset*Math.sin(g.originA),v[1],v[2]+offset*Math.cos(g.originA)]))}geometryRevision++;studioGraphics.markAmbient()}wasMoving=amp>.005}for(const p of xyPads){if(!p.playing||p.gesture.length<2)continue;let speed=controlList.find(c=>c.strip==='Gesture scopes'&&c.name==='Speed')?.value??.5,soft=controlList.find(c=>c.strip==='Gesture scopes'&&c.name==='Soften')?.value??.5,period=Math.max(200,p.gesture.at(-1)[2]);let pos=((t-p.start)*(.25+speed*3.5))%period;let j=p.gesture.findIndex(v=>v[2]>=pos);j=Math.max(1,j);let a=p.gesture[j-1],b=p.gesture[j],r=clamp((pos-a[2])/Math.max(1,b[2]-a[2]),0,1);let x=a[0]+(b[0]-a[0])*r,y=a[1]+(b[1]-a[1])*r;setXY(p,p.x+(x-p.x)*(1-soft*.85),p.y+(y-p.y)*(1-soft*.85))}}requestAnimationFrame(scopeTick)}requestAnimationFrame(scopeTick);
 </script><section id="polyRoom" inert><nav><button id="returnPoly">‹ Studio</button><span id="liveState">Loading SF Poly 12…</span><button class="midiLink">MIDI</button><button onclick="closePoly();openDrums()">DS-9</button><button id="polyMixer">Mixer</button><button id="polyStop">Panic</button></nav><iframe id="polyFrame" title="SF Poly 12 synthesizer" allow="autoplay; midi"></iframe></section><dialog id="liveBox"><h2>Live input · Channel 9</h2><p>Use headphones before monitoring to avoid feedback. Choose a stereo interface or a microphone.</p><select id="liveDevice" aria-label="Audio input"><option value="">Default audio input</option></select><p id="liveStatus" role="status">Disconnected</p><button id="liveConnect">Connect</button> <button id="listenLive" disabled>Monitor off</button> <button id="doneLive">Done</button></dialog><dialog id="midiBox" aria-labelledby="inputTitle"><h2 id="inputTitle">Studio MIDI routing</h2>
 <label>Controller<select id="inputDevice"></select></label>
 <label>Receive channel<select id="inputChannel"></select></label>

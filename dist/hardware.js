@@ -13,12 +13,12 @@ const hardware=(()=>{
    return top?[X,y,Y]:[X,Y,z]
   }
  }
- function update(){
+ function update(ambient=false){
   for(const {o,local,transform} of moving){
    o.base=local.map(p=>map(...transform(p),hi));
    o.p=o.base.map(p=>worldGear(o.gear,p))
   }
-  dirty=true
+  if(ambient)studioGraphics.markAmbient();else dirty=true
  }
  const api={
  down:false,ownsDrums:false,
@@ -133,12 +133,13 @@ const hardware=(()=>{
  tick(t){
   if(!player||t-last<40)return;
   const dt=Math.min(.09,(t-last)/1000);last=t;
+  const oldArm=arm;
   if(modeFX===1||arm>0){
    angle+=dt*3.49;arm=clamp(arm+(modeFX===1?dt:-dt)/1.35,0,1);
    if(api.down!==(arm===1)){api.down=arm===1;refreshFX()}
   }else if(modeFX===2||modeFX===3)tape[modeFX]+=dt*2.7;
   else return;
-  update()
+  if(studioGraphics.ambientAllowed()||oldArm!==arm)update(true)
  },
  control(id){return el(id==='tune16'?'fmDial':id)},
  drag(d,e){
@@ -215,6 +216,16 @@ function initClock(api,digits){
  document.body.append(dialog);
  const q=s=>dialog.querySelector(s), bpm=q('#tempo'),src=q('#source'),dest=q('#dest'),ds=q('#ds'),arp=q('#poly'),bells=q('#bells'),run=q('#run'),state=q('#state');
  let midi,input,output,running=false,timer,deadline,beats=0,stamp=0,oldSync=false;
+ const syncKey='sf-mc01-follow-v1';
+ let prefs={drums:true,poly:true};
+ try{prefs={...prefs,...JSON.parse(localStorage.getItem(syncKey)||'{}')}}catch{}
+ ds.checked=api.ownsDrums=!!prefs.drums;arp.checked=api.ownsPoly=!!prefs.poly;
+ function remember(){try{localStorage.setItem(syncKey,JSON.stringify({drums:ds.checked,poly:arp.checked}))}catch{}}
+ api.drumReady=()=>{if(api.ownsDrums){drumApi.sync(true);drumSync.disabled=true;drumSync.setAttribute('aria-pressed','true');drumSync.textContent='Clock · MC-01'}};
+ api.polyReady=()=>{if(api.ownsPoly)liveSynth.studioClock(true)};
+ // Instrument play starts a free-running clock, not all other transports.
+ api.ensureClock=()=>{if(!running&&!input)start(250,true)};
+
  function display(n){
   digits.txt=q('output').textContent=String(Math.round(n)).padStart(3,'0');dirty=true;
   if(bells.checked){winter.speed.value=n;winter.speed.oninput()}
@@ -245,11 +256,11 @@ function initClock(api,digits){
   if(running){output?.clear?.();pulse(252,performance.now());if(bells.checked)winter.stop()}
   running=false;run.textContent='Start';state.textContent='Clock stopped'
  }
- function start(code=250){
+ function start(code=250,freeRun=false){
   stop();bootAudio();running=true;run.textContent='Stop';beats=stamp=0;
   scheduledTempo=tempo();lastPump=0;horizon=140;deadline=performance.now()+(input?0:100);lastTick=deadline;
-  pulse(code,deadline);
-  if(bells.checked){winter.stop();winter.play()}
+  if(freeRun)pulse(code,deadline,{drums:false,poly:api.ownsPoly,out:false});else pulse(code,deadline);
+  if(!freeRun&&bells.checked){winter.stop();winter.play()}
   state.textContent=input?'Following external MIDI clock':'MC-01 internal clock running · '+tempo()+' BPM';
   if(!input)pump()
  }
@@ -280,7 +291,7 @@ function initClock(api,digits){
  bpm.oninput=()=>{display(tempo());if(running&&!input){state.textContent='MC-01 internal clock running · '+tempo()+' BPM';clearTimeout(timer);pump()}};
  ds.onchange=()=>{
   if(!ds.checked&&running)pulse(252,performance.now(),{drums:true});
-  api.ownsDrums=ds.checked;
+  api.ownsDrums=ds.checked;remember();
   if(ds.checked)oldSync=drumSync.getAttribute('aria-pressed')==='true';
   const synced=ds.checked||oldSync;
   drumApi.sync(synced);drumSync.disabled=ds.checked;
@@ -289,7 +300,7 @@ function initClock(api,digits){
  };
  arp.onchange=()=>{
   if(!arp.checked&&running)pulse(252,performance.now(),{poly:true});
-  api.ownsPoly=arp.checked;liveSynth.studioClock(arp.checked);
+  api.ownsPoly=arp.checked;remember();liveSynth.studioClock(arp.checked);
   if(arp.checked&&running)pulse(250,input?performance.now():deadline,{poly:true})
  };
  bells.onchange=()=>{winter.stop();display(tempo());if(bells.checked&&running)winter.play()};
@@ -312,5 +323,5 @@ function initClock(api,digits){
  };
  for(const id of ['polyReset','polyStop'])document.getElementById(id).addEventListener('click',()=>{stop();document.getElementById('local16').pause();selectFX(0);panelFX.hidden=true});
  window.addEventListener('pagehide',stop);
- display(120);dialog.addEventListener('focusin',ready)
+ display(120);if(drumApi)api.drumReady();if(liveSynth)api.polyReady();dialog.addEventListener('focusin',ready)
 }

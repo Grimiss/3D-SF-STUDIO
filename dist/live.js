@@ -64,7 +64,7 @@ function polyMessage(msg){
 }
 function wakePoly(){
  if(!liveSynth){polyMessage('Loading instrument…');return}
- liveSynth.ready().then(()=>{statusLine.textContent='SF Poly 12 · Audio on'}).catch(err=>{
+ liveSynth.ready().then(()=>{statusLine.textContent='SF Poly 12 · Audio on';if(hardware.ownsPoly)hardware.ensureClock?.()}).catch(err=>{
  statusLine.textContent='Audio unavailable';statusLine.title=err.message;polyMessage(err.message)})
 }
 function openPoly(){
@@ -76,7 +76,7 @@ function closePoly(){
  liveSynth?.releaseInputs();shell.classList.remove('open');shell.setAttribute('inert','');frame.blur();dirty=true
 }
 window.sfAudio={mcPoly:()=>hardware.ownsPoly,context:bootAudio,route:connectPoly,back:closePoly,loaded(api){
- liveSynth=api;statusLine.textContent='SF Poly 12 · Ready';if(shell.classList.contains('open'))wakePoly()
+ liveSynth=api;hardware.polyReady?.();statusLine.textContent='SF Poly 12 · Ready';if(shell.classList.contains('open'))wakePoly()
 }};
 
 document.querySelector('#returnPoly').onclick=closePoly;
@@ -268,8 +268,9 @@ function closeDrums(){
 Object.assign(window.sfAudio,{
  drums:()=>inputBus(4),
  leaveDrums:closeDrums,
- drumLoaded(api){drumApi=api;drumSync.disabled=false;this.drumState('ready')},
+ drumLoaded(api){drumApi=api;drumSync.disabled=false;hardware.drumReady?.();this.drumState('ready')},
  drumState(state){
+   if(state==='start'&&hardware.ownsDrums)hardware.ensureClock?.();
    drumStatus.textContent='DS-9 · Ch 5 · '+({start:'Playing',pause:'Paused',stop:'Stopped',end:'Ended',ready:'Ready'}[state]||state);
  },
  drumClock(code,time){if(!hardware.ownsDrums)drumApi?.midi(code,time)}

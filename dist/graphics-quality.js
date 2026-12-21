@@ -3,13 +3,13 @@
  */
 const studioGraphics=(()=>{
  const key='sf-graphics-quality-v1';
- let backend='webgl',quality='basic',resolution=1,available=true,reason='',fps=0,renderFPS=0,renderMs=0,interval=0,frames=0,renders=0,slow=0,lastDraw=-Infinity;
+ let backend='webgl',quality='basic',resolution=1,available=true,reason='',fps=0,renderFPS=0,renderMs=0,interval=0,frames=0,renders=0,slow=0,lastDraw=-Infinity,lastCost=0,ambientDirty=false,protectedBefore=false,reduced=false;
  try{quality=localStorage.getItem(key)==='high'?'high':'basic'}catch{}
  const choice=document.getElementById('graphicsQuality'),stats=document.getElementById('graphicsStats');
  choice.value=quality;
  function set(value,why=''){
   quality=value==='high'&&available?'high':'basic';
-  choice.value=quality;resolution=1;slow=0;lastDraw=-Infinity;reason=why;
+  choice.value=quality;resolution=1;slow=0;reduced=false;lastDraw=-Infinity;reason=why;
   try{localStorage.setItem(key,quality)}catch{}
   try{dirty=true}catch{}
   stats.title=why||'Display FPS, rendered frames per second, frame CPU time and graphics resolution.';
@@ -17,7 +17,19 @@ const studioGraphics=(()=>{
  choice.addEventListener('change',()=>set(choice.value));
  function canvasMode(message){backend='canvas';reason=message;stats.title=message}
  function unsupported(message){available=false;set('basic',message);choice.querySelector('[value=high]').disabled=true}
+ // The audio clock runs independently; visual-only animations must never
+ // force a full room rebuild while an audio session is competing for CPU.
+ function audioPriority(){return typeof audio!=='undefined'&&audio?.state==='running'}
+ function focused(){return typeof immersive!=='undefined'&&!!immersive.active}
+ function expensive(){return lastCost>22||renderMs>20||backend==='canvas'&&lastCost>12}
+ function ambientAllowed(){return !audioPriority()||(!focused()&&!expensive())}
+ function markAmbient(){ambientDirty=true}
+ function wantsAmbient(t){return ambientDirty&&ambientAllowed()&&t-lastDraw>=(audioPriority()?125:60)}
+ function scale(){if(audioPriority()&&expensive())reduced=true;return Math.min(quality==='high'?resolution:1,audioPriority()&&reduced?.65:1)}
  function sample(t){
+  const protectedNow=audioPriority();
+  if(protectedNow!==protectedBefore){protectedBefore=protectedNow;if(!protectedNow)reduced=false;dirty=true}
+
   if(!interval){interval=t;return}
   frames++;
   if(t-interval<1500)return;
@@ -29,12 +41,15 @@ const studioGraphics=(()=>{
   if(typeof audio!=='undefined'&&audio?.state==='running'){
    let n=(audio.baseLatency||0)+(audio.outputLatency||0);if(n)latency=' · audio '+Math.round(n*1000)+' ms est.'
   }
-  stats.textContent=fps+' FPS · '+renderFPS+' rendered · '+Math.round(renderMs)+' ms'+(quality==='high'?' · '+Math.round(resolution*100)+'% · '+(backend==='canvas'?'Canvas':'GPU'):'');
+  stats.textContent=fps+' FPS · '+renderFPS+' rendered · '+Math.round(renderMs)+' ms'+(quality==='high'?' · '+Math.round(scale()*100)+'% · '+(backend==='canvas'?'Canvas':'GPU'):'')+(audioPriority()?' · Audio priority'+(!ambientAllowed()?' (ambient paused)':''):'');
   stats.title=(reason?reason+' · ':'')+'Display FPS / actual scene draws / CPU submission time'+latency;
   interval=t;frames=renders=0
  }
- function canDraw(t){return quality==='basic'||t-lastDraw>=1000/(backend==='canvas'?20:30)-1}
- function drawn(t,ms){lastDraw=t;renders++;renderMs=renderMs*.72+ms*.28}
+ function canDraw(t){
+  if(audioPriority())return t-lastDraw>=Math.max(1000/(focused()?15:30),Math.min(250,lastCost*3))-1;
+  return quality==='basic'||t-lastDraw>=1000/(backend==='canvas'?20:30)-1
+ }
+ function drawn(t,ms){lastDraw=t;renders++;lastCost=ms;ambientDirty=false;renderMs=renderMs*.72+ms*.28}
  // Map original surface tags and colours to material families without changing geometry.
  const materialCache=new WeakMap();
  function material(o){
@@ -225,5 +240,5 @@ void main(){
  outc=outc/(1.+max(outc-vec3(.86),vec3(0.))*.45);
  gl_FragColor=vec4(clamp(outc,0.,1.),1.);
 }`;}
- return {get high(){return quality==='high'},get resolution(){return resolution},get quality(){return quality},set,unsupported,canvasMode,sample,canDraw,drawn,material,highFragment,prepareCanvas,canvasPaint,canvasPanel,canvasFloor,canvasShadows};
+ return {get high(){return quality==='high'},get resolution(){return scale()},get quality(){return quality},set,unsupported,canvasMode,sample,canDraw,drawn,markAmbient,wantsAmbient,ambientAllowed,audioPriority,material,highFragment,prepareCanvas,canvasPaint,canvasPanel,canvasFloor,canvasShadows};
 })();
