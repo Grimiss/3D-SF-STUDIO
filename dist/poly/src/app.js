@@ -41,10 +41,12 @@ const bindings = new Map(),
   computerHeld = new Map();
 const status = (t) => ($("#status").textContent = t);
 const audio = new AudioClient((state) => {
+  const show=parent.sfPerformance?.visible('synth')!==false;
   for (const [k, v] of Object.entries(state.params)) {
     params[k] = v;
-    update(k);
+    if(show)update(k);
   }
+  if(!show)return;
   refreshSwitches();
   document.querySelectorAll(".voice-light").forEach((led,i) => {
     const value = state.voiceActivity?.[i] || 0;

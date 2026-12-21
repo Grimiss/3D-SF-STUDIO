@@ -2,10 +2,11 @@
 // A projective CSS transform maps its controls to the instrument face.
 const immersive=(()=>{
  const live={
+  microseq:{room:mikroRoom,frame:mikroFrame,open:openMikro,close:closeMikro,w:1440,h:660},
   synth:{room:shell,frame,open:openPoly,close:closePoly,w:1600,h:750},
   drums:{room:drumRoom,frame:drumFrame,open:openDrums,close:closeDrums,w:1440,h:730},
   sampler:{room:sampleRoom,frame:sampleFrame,open:openSampler,close:closeSampler,w:1440,h:760},
-  fx:{room:labPlane,frame:labFrame,open:openLab,close:closeLab,w:880,h:1840}
+  fx:{room:labPlane,frame:labFrame,open:openLab,close:closeLab,w:1240,h:1840}
  };
  let active=null,entry=null,prevMatrix='';
  const style=document.createElement('style');style.textContent=`
@@ -45,7 +46,7 @@ const immersive=(()=>{
    css=doc.createElement('style');css.id='sfImmersiveRack';
    css.textContent=`
     #sfInsertRackDialog.sfi-rack:not(.sfi-single){position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;padding:9px!important;display:flex;flex-direction:column;overflow:auto!important}
-    #sfInsertRackDialog.sfi-rack:not(.sfi-single) #sfi-slots{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:8px!important;flex:1;min-height:0;overflow:auto!important}
+    #sfInsertRackDialog.sfi-rack:not(.sfi-single) #sfi-slots:not(:has(.sfi-slot[data-detail])){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:8px!important;flex:1;min-height:0;overflow:auto!important}
     #sfInsertRackDialog.sfi-rack:not(.sfi-single) .sfi-slot{min-height:0!important;height:100%!important;overflow:auto!important}
    `;doc.head.append(css)
   }

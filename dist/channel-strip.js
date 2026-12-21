@@ -34,7 +34,7 @@
  #sfChannelStrip .level output{color:#f5d5a5;font-variant-numeric:tabular-nums}
  body.sfStripOpen .stage{width:calc(100% - var(--sf-strip-width))}
  body.sfStripOpen #immersiveTools{right:calc(var(--sf-strip-width) + 10px)}
- body.sfStripOpen :is(#polyRoom,#drumRoom,#sampleRoom).open:not(.immersiveSurface){right:var(--sf-strip-width)}
+ body.sfStripOpen :is(#polyRoom,#drumRoom,#sampleRoom,#mikroRoom).open:not(.immersiveSurface){right:var(--sf-strip-width)}
  body.sfStripFull #sfChannelStrip{z-index:10001}
  @media(max-height:500px){#sfChannelStrip{max-height:calc(100dvh - 24px);top:12px;transform:none}.edgeMenus body:has(>header.revealed) #sfChannelStrip{z-index:6}}
  `;document.head.append(style);document.body.append(el);
@@ -46,11 +46,11 @@
   el.replaceChildren();
   const head=document.createElement('header'),title=document.createElement('strong'),close=document.createElement('button');
   title.textContent=names[i];close.textContent='×';close.title='Hide channel strip';close.setAttribute('aria-label','Hide channel strip');close.onclick=()=>{dismissed=true;visibility(false)};head.append(title,close);el.append(head);
-  const sourceFrame=({1:document.getElementById('polyFrame'),2:document.getElementById('sampleFrame'),4:document.getElementById('drumFrame')})[i];
+  const sourceFrame=({1:document.getElementById('polyFrame'),2:document.getElementById('sampleFrame'),3:document.getElementById('mikroFrame'),4:document.getElementById('drumFrame')})[i];
   if(sourceFrame){
    const status=document.createElement('small');status.style.cssText='display:block;margin:5px 0 0;font:10px system-ui;color:#b9c9b9;overflow-wrap:anywhere';
    el.append(status);
-   bind.push(()=>{status.textContent=sourceFrame.dataset.source||'Checking GitHub…';status.title=sourceFrame.dataset.sourceError||status.textContent;status.style.color=status.textContent==='Local backup'?'#ffc18a':'#b9c9b9'});
+   bind.push(()=>{status.textContent=sourceFrame.dataset.source||'Checking GitHub…';status.title=sourceFrame.dataset.sourceError||status.textContent;status.style.color=status.textContent.startsWith('Local backup')?'#ffc18a':'#b9c9b9'});
   }
   const meters=document.createElement('div');meters.className='meters';meters.setAttribute('aria-label','Stereo level meter');
   for(let side=0;side<2;side++){const m=document.createElement('div');m.className='meter';const leds=Array.from({length:8},()=>document.createElement('i'));m.append(...leds);meters.append(m);meter.push(leds)}el.append(meters);
@@ -74,7 +74,7 @@
  function focus(id){if(!Object.hasOwn(mapping,id)){lastId=null;visibility(false);return}dismissed=false;lastId=id;if(index!==mapping[id])draw(mapping[id]);visibility(true)}
  window.sfChannelStrip={focus};
  function tick(){
-  const fullId=shell.classList.contains('open')&&!shell.classList.contains('immersiveSurface')?'synth':drumRoom.classList.contains('open')&&!drumRoom.classList.contains('immersiveSurface')?'drums':sampleRoom.classList.contains('open')&&!sampleRoom.classList.contains('immersiveSurface')?'sampler':labFull&&immersive.active!=='fx'?'fx':!panelOverlay.hidden?openPanelId:null;
+  const fullId=mikroRoom.classList.contains('open')&&!mikroRoom.classList.contains('immersiveSurface')?'microseq':shell.classList.contains('open')&&!shell.classList.contains('immersiveSurface')?'synth':drumRoom.classList.contains('open')&&!drumRoom.classList.contains('immersiveSurface')?'drums':sampleRoom.classList.contains('open')&&!sampleRoom.classList.contains('immersiveSurface')?'sampler':labFull&&immersive.active!=='fx'?'fx':!panelOverlay.hidden?openPanelId:null;
   const id=fullId||immersive.active||currentPanel||(!panelFX.hidden?'hifi':null);
   if(id!==lastId){lastId=id;dismissed=false}
   if(!editMode&&Object.hasOwn(mapping,id)&&!dismissed){if(index!==mapping[id])draw(mapping[id]);visibility(true,!!fullId);for(const f of bind)f();const row=meterRows[index];meter.forEach((leds,side)=>leds.forEach((led,j)=>led.classList.toggle('on',20*Math.log10(Math.max(1e-6,row.envelope?.[side]||0))>=[-48,-36,-27,-20,-14,-8,-4,-.5][j])))}

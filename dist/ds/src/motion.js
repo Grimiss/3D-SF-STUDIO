@@ -185,7 +185,7 @@ export class Motion {
         }
         this.effective = out;
         this.e.motionValues = out;
-        this.e.applyMotion();
+        this.e.applyMotion();if(parent.sfPerformance?.visible("drums")===false){requestAnimationFrame(this.tick);return;}
         const p = this.panel;
         p.querySelector(".motion-reel").style.transform = "translate(" + (this.pos[0] - .5) * 210 + "px," + (this.pos[1] - .5) * 130 + "px) rotate(" + this.phase * 90 + "deg)";
         p.querySelectorAll(".motion-lanes button").forEach((b, i)=>b.classList.toggle("lit", this.state.lanes[i]));

@@ -1,3 +1,4 @@
+const sfVisualInterval=(fn,ms)=>setInterval(()=>{if(parent.sfPerformance?.visible('sampler')!==false)fn()},ms);
 let seqMode = false, seqRunning = false, seqPaused = false;
 import { preparedRegion } from "./audio/region.js";
 import { modeOf, studio, padDefaults } from "./v2/model.js";
@@ -557,7 +558,7 @@ function drawPadPreview(el, p, position) {
     }
 }
 installViewportFit();
-setInterval(()=>{
+sfVisualInterval(()=>{
     document.querySelectorAll(".pad").forEach((el)=>{
         const id = Number(el.dataset.pad), p = pads[id], phase = engine.phase(id);
         el.classList.toggle("empty", !p.buffer);
@@ -1096,7 +1097,7 @@ for(let id = 0; id < 9; id++){
     };
 }
 const meterData = new Float32Array(256);
-setInterval(()=>{
+sfVisualInterval(()=>{
     const now = engine.context?.currentTime ?? 0;
     tx.clearRect(0, 0, 1000, 250);
     tx.font = "13px monospace";
@@ -1265,7 +1266,7 @@ function refreshMode() {
     cross.hidden = mode === "ONE SHOT";
     if (document.activeElement !== crossInput) crossInput.value = String(p.crossfade ?? .01);
 }
-setInterval(()=>{
+sfVisualInterval(()=>{
     if (editDialog.open) refreshMode();
 }, 120);
 const nav = document.createElement("div");
@@ -1349,7 +1350,7 @@ document.querySelectorAll(".mix-channel label").forEach((label)=>{
 const modeReadout = document.createElement("span");
 modeReadout.className = "console-mode-readout";
 toolsBar.prepend(modeReadout);
-setInterval(()=>{
+sfVisualInterval(()=>{
     const p = pads[selected];
     modeReadout.textContent = modeOf(p) === "CYCLE" ? "SEQUENCE" : modeOf(p);
 }, 150);
@@ -1396,7 +1397,7 @@ for (const label of [
         render();
     };
 }
-setInterval(()=>{
+sfVisualInterval(()=>{
     const p = pads[selected];
     Array.from(playbackPanel.querySelectorAll("button")).forEach((b, i)=>b.classList.toggle("lit", [
             modeOf(p) === "ONE SHOT",
@@ -1409,7 +1410,7 @@ setInterval(()=>{
 const lanes = Array.from({
     length: 9
 }, ()=>({
-        steps: Array(16).fill(false),
+        steps: Array(16).fill(true),
         rnd: false,
         chance: 50,
         renew: false,
@@ -1459,6 +1460,7 @@ for(let id = 0; id < 9; id++){
     for(let j = 0; j < 16; j++){
         const b = document.createElement("button");
         b.className = "seq-step";
+        b.classList.toggle("on", lane.steps[j]);
         b.title = "Pad " + (id + 1) + " step " + (j + 1);
         b.dataset.lane = String(id);
         b.dataset.step = String(j);
@@ -1543,7 +1545,7 @@ function startSteps() {
 function toggleStepPause() {
     return engine.status === "paused" ? engine.play() : engine.pause();
 }
-setInterval(()=>{
+sfVisualInterval(()=>{
     if (!engine.context) return;
     const now = engine.context.currentTime;
     lanes.forEach((lane, id)=>{
@@ -1616,7 +1618,7 @@ clockButton.onclick = ()=>safely(async ()=>{
 const clockStatus = document.createElement("small");
 clockStatus.className = "gmc-clock-status";
 nav.append(clockStatus);
-setInterval(()=>{
+sfVisualInterval(()=>{
     clockButton.textContent = engine.clockSource === "internal" ? "INTERNAL" : "DM CLOCK";
     clockButton.classList.toggle("lit", engine.clockSource === "dm");
     clockStatus.textContent = engine.clockSource === "dm" ? "DM · " + engine.hostTransport.toUpperCase() : engine.status.toUpperCase();
@@ -1674,7 +1676,7 @@ function refreshCharacter() {
     characterPanel.querySelector("output").textContent = f + "%";
 }
 refreshCharacter();
-setInterval(refreshCharacter, 100);
+sfVisualInterval(refreshCharacter, 100);
 window.addEventListener("keydown", (e)=>{
     if (e.key === "Escape" && !document.querySelector("dialog[open]")) parent.sfAudio.leaveSampler();
 });

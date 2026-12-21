@@ -83,7 +83,7 @@ export class Sampler {
             try {
                 await this.initializing;
             } catch (e) {
-                await this.context?.close();
+                /* shared Studio context remains open */
                 this.context = undefined;
                 throw e;
             } finally{
@@ -93,12 +93,12 @@ export class Sampler {
         if (this.context.state === "suspended" && this.status !== "paused") await this.context.resume();
     }
     async createGraph() {
-        this.context = new AudioContext();
-        await this.context.audioWorklet.addModule("./crusher.js");
+        this.context = parent.sfAudio.context();
+        await parent.sfAudio.samplerWorklet(new URL("./crusher.js", document.baseURI).href);
         const c = this.context;
         this.master = c.createGain();
         this.master.gain.value = 0.7;
-        this.crusher = new AudioWorkletNode(c, "gmc-crusher");
+        this.crusher = new parent.AudioWorkletNode(c, "gmc-crusher");
         this.characterFilter = c.createBiquadFilter();
         this.characterFilter.type = "lowpass";
         this.characterFilter.frequency.value = 22000;
@@ -132,9 +132,7 @@ export class Sampler {
         this.output = c.createGain();
         this.master.connect(this.limiter);
         this.limiter.connect(this.output);
-        const feed = c.createMediaStreamDestination();
-        this.output.connect(feed);
-        parent.sfAudio.samplerFeed(feed.stream);
+        this.output.connect(parent.sfAudio.samplerBus());
         Object.assign(this, createEffects(c, this.filter, this.master));
         this.channels = pads.map((p)=>{
             const gain = c.createGain(), pan = c.createStereoPanner(), meter = c.createAnalyser(), send = c.createGain();
@@ -207,11 +205,7 @@ export class Sampler {
     }
     async play(autoArm = true) {
         await this.init();
-        if (this.status === "paused") {
-            await this.context.resume();
-            this.status = "playing";
-            return;
-        }
+        if (this.status === "paused") { await this.resumeStudioPause(); return; }
         if (this.status === "playing") return;
         this.status = "playing";
         this.epoch = this.context.currentTime;
@@ -221,10 +215,26 @@ export class Sampler {
         for (const p of loaded.filter((p)=>p.armed))this.resetPad(p.id);
         this.schedule();
     }
+    pausedAt = 0;
     async pause() {
         if (this.status !== "playing") return;
-        await this.context.suspend();
+        this.pausedAt = this.context.currentTime;
         this.status = "paused";
+        for (const p of pads) this.cancel(p.id);
+    }
+    async resumeStudioPause() {
+        if (this.status !== "paused") return 0;
+        await this.context.resume();
+        const dt = this.context.currentTime - this.pausedAt;
+        this.epoch += dt;
+        if (Number.isFinite(this.songEnd)) this.songEnd += dt;
+        for (const [id, at] of this.origins) this.origins.set(id, at + dt);
+        for (const clock of this.overlapClock.values()) clock.time += dt;
+        this.sequenceMarks.clear();
+        // Recreate loop sources at the paused phase on the next schedule.
+        this.status = "playing";
+        this.schedule();
+        return dt;
     }
     async stop() {
         if (!this.context) return;
@@ -376,8 +386,7 @@ export class Sampler {
             }
             prepared = out;
         }
-        source.buffer = prepared ?? (p.reverse !== studio.fx.reverse ? this.reversed(p.buffer) : p.buffer);
-        source.buffer = this.colour(source.buffer, id);
+        source.buffer = this.colour(prepared ?? (p.reverse !== studio.fx.reverse ? this.reversed(p.buffer) : p.buffer), id);
         source.playbackRate.value = p.speed * 2 ** (studio.fx.pitch / 12);
         const gain = c.createGain();
         gain.gain.value = velocity;
@@ -525,7 +534,7 @@ export class Sampler {
                     return clock.decisions.get(n);
                 };
                 let guard = 0;
-                while(clock.time < now + .12 && guard++ < 128){
+                while(clock.time < now + .22 && guard++ < 128){
                     const n = clock.index, on = active(n), next = active(n + 1), overlap = on && next ? x : 0, span = d - overlap, t = clock.time;
                     const marks = this.sequenceMarks.get(p.id) ?? [];
                     marks.push({
@@ -558,7 +567,7 @@ export class Sampler {
             let n = this.next.get(p.id) ?? 0;
             if (origin + n * d < now - 0.1) n = Math.floor((now - origin) / d);
             let guard = 0;
-            while(origin + n * d < now + 0.12 && guard++ < 256){
+            while(origin + n * d < now + 0.22 && guard++ < 256){
                 const t = origin + n * d;
                 const cycle = Math.floor(n / (p.play + p.rest)), key = `${p.id}/${cycle}`;
                 if (!this.decisions.has(key)) this.decisions.set(key, cycleAllowed(p, cycle, this.random));

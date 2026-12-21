@@ -174,7 +174,7 @@ function winterPoster(c,o){
   for(let i=0;i<5;i++){c.save();c.translate(256,110);c.rotate(i*2*Math.PI/5);shape(snow,[0,-42],[-12,8],[12,8]);c.restore()}
  }
  c.fillStyle=paper;c.fillRect(0,460,w,180);c.strokeStyle=gold;c.strokeRect(21,21,w-42,598);
- c.fillStyle=snow;c.textAlign='center';c.textBaseline='middle';c.font='bold 62px Georgia';c.fillText(['Silent Night','Deck the Halls','O Tannenbaum'][k],w/2,519,w-75);
+ c.fillStyle=snow;c.textAlign='center';c.textBaseline='middle';c.font=k===2?'bold 49px Arial':'bold 62px Georgia';c.fillText(['Silent Night','Deck the Halls','CHRISTMAS TREE'][k],w/2,519,w-75);
  c.font='bold 19px monospace';c.fillStyle=gold;c.fillText('G R I M I S S   /   N O Ë L',w/2,584);c.restore()
 }
 Object.assign(winter,{

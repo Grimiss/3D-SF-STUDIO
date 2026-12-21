@@ -582,9 +582,11 @@ export class SynthEngine {
       lw===3?(2*this.lfoPhase-1):
       lw===4?(1-2*this.lfoPhase):this.lfoHold;
     const noise = this.random() * 2 - 1;
-    const levels = [p.levelP5, p.levelP6, p.levelJuno];
-    const enabled = [p.enableP5, p.enableP6, p.enableJuno];
-    const total = enabled.reduce((sum,on,i)=>sum+(on>=0.5?levels[i]*levels[i]:0),0);
+    const levels = this._sfLevels ||= new Float64Array(3);
+    const enabled = this._sfEnabled ||= new Float64Array(3);
+    levels[0]=p.levelP5;levels[1]=p.levelP6;levels[2]=p.levelJuno;
+    enabled[0]=p.enableP5;enabled[1]=p.enableP6;enabled[2]=p.enableJuno;
+    const total=(enabled[0]>=.5?levels[0]*levels[0]:0)+(enabled[1]>=.5?levels[1]*levels[1]:0)+(enabled[2]>=.5?levels[2]*levels[2]:0);
     const gain = total > 1 ? 1/Math.sqrt(total) : 1;
     let l = 0, r = 0;
     for (const v of this.voices) {

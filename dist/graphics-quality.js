@@ -4,11 +4,11 @@
 const studioGraphics=(()=>{
  const key='sf-graphics-quality-v1';
  let backend='webgl',quality='basic',resolution=1,available=true,reason='',fps=0,renderFPS=0,renderMs=0,interval=0,frames=0,renders=0,slow=0,lastDraw=-Infinity,lastCost=0,ambientDirty=false,protectedBefore=false,reduced=false;
- try{quality=localStorage.getItem(key)==='high'?'high':'basic'}catch{}
+ try{quality=['high','audio'].includes(localStorage.getItem(key))?localStorage.getItem(key):'basic'}catch{}
  const choice=document.getElementById('graphicsQuality'),stats=document.getElementById('graphicsStats');
  choice.value=quality;
  function set(value,why=''){
-  quality=value==='high'&&available?'high':'basic';
+  quality=value==='audio'?'audio':value==='high'&&available?'high':'basic';window.sfPerformance?.mode(quality);
   choice.value=quality;resolution=1;slow=0;reduced=false;lastDraw=-Infinity;reason=why;
   try{localStorage.setItem(key,quality)}catch{}
   try{dirty=true}catch{}
@@ -16,16 +16,16 @@ const studioGraphics=(()=>{
  }
  choice.addEventListener('change',()=>set(choice.value));
  function canvasMode(message){backend='canvas';reason=message;stats.title=message}
- function unsupported(message){available=false;set('basic',message);choice.querySelector('[value=high]').disabled=true}
+ function unsupported(message){available=false;if(quality!=='audio')set('basic',message);choice.querySelector('[value=high]').disabled=true}
  // The audio clock runs independently; visual-only animations must never
  // force a full room rebuild while an audio session is competing for CPU.
  function audioPriority(){return typeof audio!=='undefined'&&audio?.state==='running'}
  function focused(){return typeof immersive!=='undefined'&&!!immersive.active}
  function expensive(){return lastCost>22||renderMs>20||backend==='canvas'&&lastCost>12}
- function ambientAllowed(){return !audioPriority()||(!focused()&&!expensive())}
+ function ambientAllowed(){return quality!=='audio'&&(!audioPriority()||(!focused()&&!expensive()))}
  function markAmbient(){ambientDirty=true}
  function wantsAmbient(t){return ambientDirty&&ambientAllowed()&&t-lastDraw>=(audioPriority()?125:60)}
- function scale(){if(audioPriority()&&expensive())reduced=true;return Math.min(quality==='high'?resolution:1,audioPriority()&&reduced?.65:1)}
+ function scale(){if(audioPriority()&&expensive())reduced=true;return Math.min(quality==='high'?resolution:.72,audioPriority()&&reduced?.65:1)}
  function sample(t){
   const protectedNow=audioPriority();
   if(protectedNow!==protectedBefore){protectedBefore=protectedNow;if(!protectedNow)reduced=false;dirty=true}
@@ -46,13 +46,14 @@ const studioGraphics=(()=>{
   interval=t;frames=renders=0
  }
  function canDraw(t){
-  if(audioPriority())return t-lastDraw>=Math.max(1000/(focused()?15:30),Math.min(250,lastCost*3))-1;
-  return quality==='basic'||t-lastDraw>=1000/(backend==='canvas'?20:30)-1
+  if(quality==='audio')return false;if(audioPriority())return t-lastDraw>=Math.max(1000/(focused()?15:quality==='basic'?20:30),Math.min(250,lastCost*3))-1;
+  return t-lastDraw>=1000/(quality==='basic'?24:backend==='canvas'?20:60)-1
  }
  function drawn(t,ms){lastDraw=t;renders++;lastCost=ms;ambientDirty=false;renderMs=renderMs*.72+ms*.28}
  // Map original surface tags and colours to material families without changing geometry.
  const materialCache=new WeakMap();
  function material(o){
+  if(o.pedalRing)return o.em?4:0;
   if(materialCache.has(o))return materialCache.get(o);
   const c=o.initialColor||o.c, g=o.gear?.id||'',r=parseInt(c.slice(1,3),16), green=parseInt(c.slice(3,5),16),b=parseInt(c.slice(5,7),16),max=Math.max(r,green,b),min=Math.min(r,green,b);
   let m=0;

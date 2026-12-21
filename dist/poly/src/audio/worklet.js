@@ -20,7 +20,7 @@ class SFPolyProcessor extends AudioWorkletProcessor {
     const out = outputs[0];
     if (out.length < 2) return true;
     this.engine.render(out[0], out[1]);
-    if (++this.blocks % 16 === 0) {
+    if (++this.blocks % 32 === 0) {
       const e = this.engine;
       this.port.postMessage({
         type: "state",

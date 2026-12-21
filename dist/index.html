@@ -4,15 +4,15 @@
 .ergonomics{display:flex;justify-content:center;gap:16px;margin-top:8px;flex-wrap:wrap}.ergonomics label{display:flex;align-items:center;gap:8px;color:#ded6e2;font-size:13px}.ergonomics input{accent-color:#e494ce;width:105px}.ergonomics output{min-width:40px;color:#c7a6bf;font-variant-numeric:tabular-nums}.panel2d[hidden],.controlReadout[hidden]{display:none}.panel2d{position:fixed;inset:0;z-index:10;background:#16171e;padding:22px;overflow:auto}.panelTop{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #44404e;padding-bottom:15px;position:sticky;top:0;background:#16171e;z-index:2}.panelTop h2{margin:5px 0 0;font-size:24px}.panelControls{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;padding:20px 0}.panelStrip{background:#242630;border:1px solid #44414e;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:12px}.panelStrip h3{margin:0;color:#e5b3ce;font-size:14px}.panelParam{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#ccc7d2}.panelParam output{color:#f3d9e8}.panelParam input{width:100%;accent-color:#c981b0}.panelParam button.on{background:#5e3654;border-color:#dfa5ca}.controlReadout{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);border:1px solid #bc819e;background:#211e2aef;color:#f5e1ed;border-radius:8px;padding:12px 18px;font-size:16px;pointer-events:none;z-index:3;white-space:nowrap}.hint{max-width:95%;white-space:normal;text-align:center}@media(max-width:620px){.panel2d{padding:10px}.panelControls{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}}
 .ergonomics #tierField[hidden]{display:none}.ergonomics select{background:#24232c;color:#dedbe6;border:1px solid #3b3948;border-radius:5px;padding:5px;font:inherit}.dialogShade{position:fixed;inset:0;z-index:20;background:#090a10bb;display:grid;place-items:center;padding:20px}.dialogShade[hidden]{display:none}.dialogCard{width:min(440px,100%);background:#23212c;border:1px solid #62536a;border-radius:12px;padding:24px;box-shadow:0 12px 50px #0008}.dialogCard h2{margin:0 0 12px}.dialogCard select{width:100%;padding:12px;background:#15191e;color:#b9f1d6;border:1px solid #5b7369;font:inherit}.dialogActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.scopeEditor{background:#242730;border:1px solid #494b52;border-radius:8px;padding:12px;min-width:0}.scopeEditor canvas{height:160px;background:#10291e;border:1px solid #426b4c;border-radius:8px;touch-action:none}.scopeEditor select{display:block;width:100%;min-height:84px;background:#171c22;color:#e1e9e3;border:1px solid #49534d}.scopeEditor label{display:block;margin:10px 0}.scopeEditor button{margin:4px 4px 0 0}.scopeEditor h3{margin:0 0 8px}.drumEditor{grid-column:1/-1;background:#181b19;border:1px solid #494b44;padding:14px;border-radius:8px;overflow:auto}.drumPatternBar{display:flex;align-items:center;gap:6px;margin-bottom:12px}.drumPatternBar h3{margin:0 auto 0 0;color:#e9dfc6;font-size:14px}.drumGrid{display:grid;grid-template-columns:100px repeat(16,minmax(23px,1fr));gap:4px;min-width:550px;align-items:center}.drumGrid span{text-align:center;font-size:11px;color:#c7c3b4}.drumGrid .drumLane{text-align:left;color:#e86557;font-size:11px}.drumGrid button{min-width:0;height:26px;padding:0;border-radius:4px;background:#30332e}.drumGrid button:nth-child(4n){border-right-color:#a04a3f}.drumGrid button.on,.drumPatternBar button.on{background:#d64b38;color:white;border-color:#ff8b6a;box-shadow:inset 0 0 9px #f7a08288}.instrumentNav{gap:5px}.instrumentNav button{padding:7px 10px;font-size:12px;max-width:180px}.instrumentNav button.panelButton{border-color:#79516e}.edit-on .instrumentNav{display:none}.nav button{min-width:0}.nav button:focus-visible{outline:2px solid #e8a9cf}.footer{gap:6px;padding-top:8px;padding-bottom:10px}@media(max-width:850px){.nav{flex-wrap:wrap}.nav button{flex:1 0 auto;padding:7px 8px;font-size:12px}.instrumentNav button{flex:1 0 auto;font-size:11px;padding:5px 7px}}.shelfAdjust{display:flex;align-items:center;gap:8px;color:#e5dbe4;font-size:13px;font-weight:500;white-space:nowrap}.shelfAdjust input{width:128px;accent-color:#e494ce;cursor:pointer}.shelfAdjust output{min-width:32px;text-align:right;font-variant-numeric:tabular-nums;color:#f1b1d5}.edit-on .shelfAdjust{display:none}@media(max-width:620px){.shelfAdjust input{width:95px}}.referencePanel{grid-column:1/-1;display:grid;place-items:center;min-height:0}.referencePanel img{display:block;width:100%;height:auto;max-height:calc(100dvh - 150px);object-fit:contain;object-position:center;filter:drop-shadow(0 8px 26px #0008)}.referencePanel p{color:#aaa4b0;font-size:13px;margin:12px 0;text-align:center}#looks{background:#24232c;color:#f1d7e8;border:1px solid #73536a;border-radius:6px;padding:0 10px;font:inherit;max-width:29vw}#looks option{background:#23222a;color:white}@media(max-width:650px){#looks{padding:0 2px;font-size:12px}.headerActions{flex-wrap:wrap;justify-content:flex-end}}
 #listen{position:absolute;left:12px;bottom:10px;width:min(295px,92vw);max-height:85%;overflow:auto;background:#18181df5;color:#eee9df;padding:14px;box-shadow:0 6px 24px #0007;border:1px solid #49454d;border-radius:9px;z-index:6;font-size:13px}#listen button{padding:7px;font-size:12px}#sources{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0}#listen label{display:flex;align-items:center;justify-content:space-between;margin:9px 0}#listen [hidden],.edit-on #listen{display:none}#listen input{accent-color:#e4ac73;width:54%}#listen b{letter-spacing:2px;color:#edc492}#closeFX{float:right}#listen button.active{background:#63482c;border-color:#dfa060}
-:is(#polyRoom,#drumRoom,#sampleRoom){position:fixed;inset:0;z-index:9999;background:#0e1013;visibility:hidden;display:flex;flex-direction:column}
-:is(#polyRoom,#drumRoom,#sampleRoom).open{visibility:visible}
-:is(#polyRoom,#drumRoom,#sampleRoom) nav{display:flex;gap:8px;align-items:center;padding:6px 12px;border-bottom:1px solid #364553;background:#15191f}
-:is(#polyRoom,#drumRoom,#sampleRoom) button{font-size:13px;padding:7px 13px}
-:is(#liveState,#drumState){flex:1;color:#8bd5ff;font:12px system-ui}
-:is(#polyFrame,#drumFrame,#sampleFrame){flex:1;width:100%;border:0;min-height:0}
+:is(#polyRoom,#drumRoom,#sampleRoom,#mikroRoom){position:fixed;inset:0;z-index:9999;background:#0e1013;visibility:hidden;display:flex;flex-direction:column}
+:is(#polyRoom,#drumRoom,#sampleRoom,#mikroRoom).open{visibility:visible}
+:is(#polyRoom,#drumRoom,#sampleRoom,#mikroRoom) nav{display:flex;gap:8px;align-items:center;padding:6px 12px;border-bottom:1px solid #364553;background:#15191f}
+:is(#polyRoom,#drumRoom,#sampleRoom,#mikroRoom) button{font-size:13px;padding:7px 13px}
+:is(#liveState,#drumState,#mikroState){flex:1;color:#8bd5ff;font:12px system-ui}
+:is(#polyFrame,#drumFrame,#sampleFrame,#mikroFrame){flex:1;width:100%;border:0;min-height:0}
 #polyStop{color:#ffb6b3}
 #instNav button:first-child,#instrumentNav button:first-child{color:#a7dbff}
-@media(max-width:550px){:is(#polyRoom,#drumRoom,#sampleRoom) nav{gap:4px;padding:4px}:is(#polyRoom,#drumRoom,#sampleRoom) button{padding:6px}:is(#liveState,#drumState){font-size:10px}}
+@media(max-width:550px){:is(#polyRoom,#drumRoom,#sampleRoom,#mikroRoom) nav{gap:4px;padding:4px}:is(#polyRoom,#drumRoom,#sampleRoom,#mikroRoom) button{padding:6px}:is(#liveState,#drumState,#mikroState){font-size:10px}}
 :is(#liveBox,#midiBox){background:#151a21;border:1px solid #465767;color:#e1edf6;padding:22px;border-radius:12px;width:min(410px,94vw);box-shadow:0 12px 70px #000b}
 :is(#liveBox,#midiBox)::backdrop{background:#03040899}
 #midiBox h2{margin:0 0 16px;font-size:19px}
@@ -48,13 +48,13 @@
 .graphicsSetting select{font:inherit;font-weight:600;min-height:36px}
 #graphicsStats{font:11px monospace;color:#a6c8bc;white-space:nowrap;min-width:100px}
 .headerActions{flex-wrap:wrap;justify-content:flex-end}
-</style><link rel="stylesheet" href="edge-menus.css"></head><body><header><div><div class="brand">THE SOUND <b>FACTORY</b></div><div class="sub">VIRTUAL STUDIO · AUDIO INTEGRATION V3</div></div><div class="headerActions"><select id="looks" aria-label="Studio scene"></select><label class="graphicsSetting">Graphics Quality <select id="graphicsQuality" aria-label="Graphics Quality"><option value="basic">BASIC</option><option value="high">HIGH REALISM</option></select><output id="graphicsStats" aria-label="Graphics performance">— FPS</output></label><button id="audioStatus" title="Audio status and recovery">Audio · Start</button><button id="inputLive">Live in</button><button class="midiLink" title="MIDI input for SF Poly 12">MIDI</button><button id="editBtn">Edit studio</button><button id="lightBtn">◉ Lighting</button></div></header><main class="stage"><canvas id="scene" aria-label="Interactive three dimensional music studio. Drag to turn around."></canvas><div class="hud"><span id="modeLabel">SEATED VIEW</span><strong id="view">Studio</strong></div><div class="zoom"><button class="small" id="minus" aria-label="Zoom out">−</button><button class="small" id="plus" aria-label="Zoom in">+</button><button class="small" id="reset">Home</button></div><div class="lights" id="lights" hidden><div class="lightingHeading"><h3>Studio lighting</h3><button type="button" id="closeLights" aria-label="Close lighting">×</button></div><label id="fairyRow" hidden>Fairy lights <select id="fairyMode"><option value="amber">Warm amber</option><option value="four">4 colour</option></select></label><div id="lightControls"></div><label class="switch">Gentle colour sweep<input id="sweep" type="checkbox"></label><button id="lightReset" class="small">Restore lighting</button></div><section id="listen" hidden><button id="closeFX" aria-label="Close hi-fi">×</button><b>GA AUDIO</b>　Master output<div id="sources"></div><label id="fmRow" hidden><output id="frequency">98.6 MHz</output><input type="range" min="88" max="108" step=".1" value="98.6" id="fmDial" aria-label="Simulated FM tuning"></label><label>Amplifier<input id="ampLevel" type="range" min="0" max="100" value="100"></label><button id="testFX">Sound check</button> <button onclick="listenClose('hifi')">Rack</button> <button onclick="listenClose('coffee')">Walkman</button></section><div class="hint" id="hint">Select Poly 12 to play · Left station for the 3D keyboard</div><div class="panel2d" id="panel2d" hidden><div class="panelTop"><div><div class="sub">FULL-SCREEN INSTRUMENT VIEW</div><h2 id="panelName"></h2></div><button id="closePanel">Return to studio</button></div><div id="panelControls" class="panelControls"></div></div><div class="controlReadout" id="controlReadout" hidden></div><div class="dialogShade" id="assignDlg" hidden><div class="dialogCard"><h2 id="assignTitle">Assign macro</h2><select id="assignSelect" aria-label="Parameter"></select><div class="dialogActions"><button id="assignOK">Assign</button><button id="assignCancel">Cancel</button></div></div></div><div class="dialogShade" id="exitDlg" hidden><div class="dialogCard"><h2 id="exitTitle">Leave the studio?</h2><p id="exitText">Save your current layout and control assignments before leaving.</p><div class="dialogActions"><button id="saveExit">Save and exit</button><button id="cancelExit">Stay in studio</button></div></div></div><section id="sleigh" aria-label="Sleigh bells" hidden><button id="bellClose" aria-label="Close sleigh bells">×</button><small>GA AUDIO · HI-FI 07</small><h3>SLEIGH BELLS</h3>
+</style><link rel="stylesheet" href="edge-menus.css"></head><body><header><div><div class="brand">THE SOUND <b>FACTORY</b></div><div class="sub">VIRTUAL STUDIO · PERFORMANCE &amp; STABILITY</div></div><div class="headerActions"><select id="looks" aria-label="Studio scene"></select><label class="graphicsSetting">Graphics Quality <select id="graphicsQuality" aria-label="Graphics Quality"><option value="basic">AUDIO PRIORITY · BASIC</option><option value="high">HIGH REALISM</option><option value="audio">AUDIO ONLY</option></select><output id="graphicsStats" aria-label="Graphics performance">— FPS</output></label><button id="audioStatus" title="Audio status and recovery">Audio · Start</button><button id="inputLive">Live in</button><button class="midiLink" title="MIDI input for SF Poly 12">MIDI</button><button id="editBtn">Edit studio</button><button id="lightBtn">◉ Lighting</button></div></header><main class="stage"><canvas id="scene" aria-label="Interactive three dimensional music studio. Drag to turn around."></canvas><div class="hud"><span id="modeLabel">SEATED VIEW</span><strong id="view">Studio</strong></div><div class="zoom"><button class="small" id="minus" aria-label="Zoom out">−</button><button class="small" id="plus" aria-label="Zoom in">+</button><button class="small" id="reset">Home</button></div><div class="lights" id="lights" hidden><div class="lightingHeading"><h3>Studio lighting</h3><button type="button" id="closeLights" aria-label="Close lighting">×</button></div><label id="fairyRow" hidden>Fairy lights <select id="fairyMode"><option value="amber">Warm amber</option><option value="four">4 colour</option></select></label><div id="lightControls"></div><label class="switch">Gentle colour sweep<input id="sweep" type="checkbox"></label><button id="lightReset" class="small">Restore lighting</button></div><section id="listen" hidden><button id="closeFX" aria-label="Close hi-fi">×</button><b>GA AUDIO</b>　Master output<div id="sources"></div><small>Toggle sources independently. Clean switches off the listening effects.</small><label id="fmRow" hidden><output id="frequency">98.6 MHz</output><input type="range" min="88" max="108" step=".1" value="98.6" id="fmDial" aria-label="Simulated FM tuning"></label><label>Amplifier<input id="ampLevel" type="range" min="0" max="100" value="100"></label><button id="testFX">Sound check</button> <button onclick="listenClose('hifi')">Rack</button> <button onclick="listenClose('coffee')">Walkman</button></section><div class="hint" id="hint">Select Poly 12 to play · Left station for the 3D keyboard</div><div class="panel2d" id="panel2d" hidden><div class="panelTop"><div><div class="sub">FULL-SCREEN INSTRUMENT VIEW</div><h2 id="panelName"></h2></div><button id="closePanel">Return to studio</button></div><div id="panelControls" class="panelControls"></div></div><div class="controlReadout" id="controlReadout" hidden></div><div class="dialogShade" id="assignDlg" hidden><div class="dialogCard"><h2 id="assignTitle">Assign macro</h2><select id="assignSelect" aria-label="Parameter"></select><div class="dialogActions"><button id="assignOK">Assign</button><button id="assignCancel">Cancel</button></div></div></div><div class="dialogShade" id="exitDlg" hidden><div class="dialogCard"><h2 id="exitTitle">Leave the studio?</h2><p id="exitText">Save your current layout and control assignments before leaving.</p><div class="dialogActions"><button id="saveExit">Save and exit</button><button id="cancelExit">Stay in studio</button></div></div></div><section id="sleigh" aria-label="Sleigh bells" hidden><button id="bellClose" aria-label="Close sleigh bells">×</button><small>GA AUDIO · HI-FI 07</small><h3>SLEIGH BELLS</h3>
 <label>Rhythm<select id="bellPattern"><option value="0">01 · Sleigh ride</option><option value="1">02 · Snowfall</option><option value="2">03 · Triplet swing</option><option value="3">04 · Fireside</option><option value="4">05 · Reindeer gallop</option></select></label>
 <label>Volume<output id="bellVolText">35%</output><input type="range" min="0" max="100" value="35" id="bellVolume"></label>
 <label>Speed<output id="bellSpeedText">96 BPM</output><input type="range" min="40" max="190" value="96" id="bellSpeed"></label><button id="bellPlay">Play</button></section></main><footer class="footer"><div class="editBar" id="editBar" hidden><div class="editActions"><button id="planBtn" class="active">Floor plan</button><button id="threeBtn">3D arrange</button><select id="gearSelect" aria-label="Select equipment"></select><button id="rotL" title="Rotate 15 degrees anticlockwise">↶ 15°</button><button id="rotR" title="Rotate 15 degrees clockwise">15° ↷</button><button id="undoBtn">Undo</button><button id="resetLayout">Reset layout</button><button id="exportLayout">Export layout</button><button id="doneBtn">Done</button></div><div class="ergonomics" id="ergonomics"><label id="tierField" hidden>Synth tier <select id="tierSelect"><option value="bottom">Lower · Poly 12</option><option value="top">Upper · microSEQ</option></select></label><label>Height <input type="range" id="heightSlider" min="-30" max="35" value="0"><output id="heightValue">0 cm</output></label><label>Tilt <input type="range" id="tiltSlider" min="15" max="65" value="35"><output id="tiltValue">35°</output></label></div><div class="editStatus" id="editStatus" aria-live="polite">Drag a piece of equipment to move it. Layout saves on this device.</div></div><div class="nav" id="nav"></div><div class="nav instrumentNav" id="instrumentNav"></div><div class="row"><label class="shelfAdjust" id="shelfAdjust" for="shelfAngle">Shelf angle <input id="shelfAngle" aria-label="All four instrument shelf angles" type="range" min="15" max="80" step="1" value="70"><output id="shelfAngleValue" for="shelfAngle">70°</output></label><button class="small" id="fxOpen">Hi-Fi · Clean</button><button class="small" id="meterMode">Meters · Live</button><span><button id="audioPeak" class="small" title="Audio status and sound check" style="font:11px monospace;color:#8ce4bb">OUT −∞ dB</button><button class="small" id="polyReset">Panic</button></span><span>·</span><span>Keyboard: ← → to turn</span></div></footer>
-<script src="graphics-quality.js"></script><script src="hardware.js"></script><script src="winter.js?v=15"></script><script>
+<script src="performance.js"></script><script src="graphics-quality.js"></script><script src="hardware.js"></script><script src="winter.js?v=15"></script><script>
 const cv=document.querySelector('#scene'),ctx=cv.getContext('2d');let W,H,dpr=1,yaw=0,pitch=.015,fov=90,targetYaw=0,targetPitch=.015,targetFov=90,drag=false,prev,pts=new Map(),pinch=0;const seat=[0,1.64,3.45],camera=seat.slice(),targetCamera=seat.slice(),scene=[];let lightColors=['#7943bf','#285dc5','#ce4f7c','#ff9457','#ffc276','#ffce99','#ffe3bd','#ffcb94','#ffbd75'], intensity=[.63,.65,.52,.85,.85,.95,.8,.82,.65], sweep=false;
-const controlList=[];let stableControlIndex=0,extraControlMode=false;let activePanel=null,activeStrip='Main',activeTilt=null,activeSupportTier=null;const panelTitles={mix:'Studio Mixer',drone:'DM-1649 Drone Machine',synth:'SF Poly 12',microseq:'microSEQ',fx:'Effects Lab',master:'Mastering Suite',drums:'DSM9 Drum Machine',sampler:'GMC-9000 Sampler'};
+const controlList=[];let stableControlIndex=0,extraControlMode=false;let activePanel=null,activeStrip='Main',activeTilt=null,activeSupportTier=null;const panelTitles={pedalA:'Pedalboard A',pedalB:'Pedalboard B',mix:'Studio Mixer',drone:'DM-1649 Drone Machine',synth:'SF Poly 12',microseq:'microSEQ',fx:'Effects Lab',master:'Mastering Suite',drums:'DSM9 Drum Machine',sampler:'GMC-9000 Sampler'};
 const palette={black:'#181a21',panel:'#242731',dark:'#101218',edge:'#42434e',silver:'#a0a0a5',wood:'#49313a',pink:'#ff73c0',blue:'#6ccaff',amber:'#e5ad61',green:'#74e1bc'};
 function color(c){return c.match(/\w\w/g).map(v=>parseInt(v,16))}
 let drawLayer=0;function poly(p,c,em=false){scene.push({p,c,em,tilt:activeTilt,supportTier:activeSupportTier,layer:drawLayer})}
@@ -220,7 +220,12 @@ function posterSeries(c,o){
  c.textAlign='center';c.textBaseline='middle';c.fillStyle=ink;c.font='bold 43px Arial';c.fillText(looks[look][0].toUpperCase(),W/2,562,W-44);c.font='20px monospace';c.fillText('GRIMISS AMBIENT   /   0'+(k+1),W/2,606);c.restore()
 }
 
-function printArt(c,o){if(look===6)return winterPoster(c,o);if(look)return posterSeries(c,o);
+let posterRevision=0;
+function printArt(c,o){if(o.customPoster?.complete&&o.customPoster.naturalWidth){
+ const im=o.customPoster, ratio=Math.hypot(...o.p[1].map((v,i)=>v-o.p[0][i]))/Math.hypot(...o.p[2].map((v,i)=>v-o.p[0][i]));
+ const r=im.naturalWidth/im.naturalHeight, w=r>ratio?512:512*r/ratio,h=r>ratio?640*ratio/r:640;
+ c.fillStyle='#141416';c.fillRect(0,0,512,640);c.drawImage(im,(512-w)/2,(640-h)/2,w,h);return
+ }if(look===6)return winterPoster(c,o);if(look)return posterSeries(c,o);
  if(o.txt==='SILKEN STRINGS'||o.txt==='CHORUS WARMTH'){
  c.save();c.scale(.5,1.6);c.fillStyle='#101523';c.fillRect(0,0,1024,400);
  let a=o.txt==='SILKEN STRINGS';c.fillStyle=a?'#eba476':'#f1d191';c.beginPath();c.arc(a?760:270,175,114,0,7);c.fill()
@@ -318,7 +323,7 @@ function adjustPoint(p,c){if(!c)return p;let a=c.t[3]||0,delta=c.value-c.initial
   const r=-delta*Math.PI*1.5,w=v*Math.cos(r)-dx*Math.sin(r);
   return [c.anchor[0]+dx*Math.cos(r)+v*Math.sin(r),c.anchor[1]+n*cs-w*sn,c.anchor[2]+n*sn+w*cs]
  }
- if(c.type==='fader')lz-=delta*(c.panel==="mix"?.594*.90:.20);
+ if(c.type==='fader')lz-=delta*(c.panel==="mix"?.594*.82:.20);
  if(c.type==='knob'){let r=-delta*Math.PI*1.5,cs=Math.cos(r),sn=Math.sin(r);if(c.axis==='z'){let x=lx;lx=x*cs-ly*sn;ly=x*sn+ly*cs}else{let x=lx;lx=x*cs+lz*sn;lz=-x*sn+lz*cs}}
  return [c.anchor[0]+lx*Math.cos(a)+lz*Math.sin(a),c.anchor[1]+ly-lz*(c.t[4]||0),c.anchor[2]-lx*Math.sin(a)+lz*Math.cos(a)]}
 function moveGeometry(g){
@@ -373,7 +378,7 @@ for(const x of [-1.205,1.205]){
 }
 // Keep the internal brace behind the entire inclined control panel.
 box(consoleT,0,.88,-.76,2.44,.46,.30,'#191b1d');
-for(const o of scene.slice(g.start)){o.p=o.p.map(p=>[p[0]*1.15,p[1],p[2]])}
+for(const o of scene.slice(g.start)){o.p=o.p.map(p=>[p[0]*1.15,p[1],p[2]]);o.stand=true;o.layer=0}
 const oldDroneStart=scene.length;activePanel='drone';const drone=[0,0,-.29,0];const dw=2.48,dh=dw*9/16,dy=1.76+dh/2;
 box(drone,0,dy,0,dw,dh,.17,'#171819');box(drone,0,dy,.092,dw-.045,dh-.045,.02,'#292a29');box(drone,0,dy,.108,dw-.09,dh-.09,.019,'#111313');
 label(drone,'DRONE MACHINE',-.72,dy+.59,.125,.88,.092,'front','#e9e4d3');label(drone,'D8M4  /  4-TRACK TAPE LOOP MACHINE',.40,dy+.59,.125,1.22,.047,'front','#a8aba5');
@@ -388,14 +393,18 @@ box(drone,.74,dy-.31,.133,.73,.265,.012,'#1c201f');label(drone,'TAPE MONITOR',.7
 scene.slice(oldDroneStart).forEach(o=>o.hidden=true);
 activePanel='mix';
 // Hold the meter bridge fixed. Derive the lower hinge from the available rise.
-const rake=80*Math.PI/180,hingeY=.912-.055*.90*.305;
+const rake=80*Math.PI/180,hingeY=1.025;
 const upper=[0,1.50,-.119,0,Math.sin(rake),Math.cos(rake),(1.50-hingeY)/(.545*Math.sin(rake)),'rotary'];
 const hinge=map(0,1.08,.055,upper);
-const mix=[0,-.168,hinge[2]-.055*.90,0,.305,1,.90];
+// A distinct switch bank joins the rotary plane to the more inclined fader deck.
+const switchSlope=.88, switchEnd=.276, deckSlope=.43, deckDepth=.82;
+const muteT=[0,hinge[1]-1.08+switchSlope*.055*deckDepth,hinge[2]-.055*deckDepth,0,switchSlope,1,deckDepth];
+const switchJoin=map(0,1.08,switchEnd,muteT);
+const mix=[0,switchJoin[1]-1.08+deckSlope*switchEnd*deckDepth,hinge[2]-.055*deckDepth,0,deckSlope,1,deckDepth];
 const lowerTilt={base:35,pivot:hinge[2]-.44},upperTilt=null;
 // One continuous console: shallow fader bed, inclined knob bed, and rounded sweep into the vertical tape section.
 function consoleSkin(t,z1,z2,y,color){let A=map(-1.24,y,z1,t),B=map(1.24,y,z1,t),C=map(1.24,y,z2,t),D=map(-1.24,y,z2,t);poly([A,B,C,D],color);let lo=[A,B,C,D].map(p=>[p[0],.36,p[2]]);for(let i=0;i<4;i++){let j=(i+1)%4;poly([[A,B,C,D][i],[A,B,C,D][j],lo[j],lo[i]],'#26282b')}}
-activeTilt=lowerTilt;consoleSkin(mix,.055,1.12,1.08,'#191b1d');activeTilt=upperTilt;consoleSkin(upper,-.49,.055,1.08,'#191b1d');
+activeTilt=lowerTilt;consoleSkin(mix,switchEnd,1.12,1.08,'#191b1d');consoleSkin(muteT,.055,switchEnd,1.08,'#222528');activeTilt=upperTilt;consoleSkin(upper,-.49,.055,1.08,'#191b1d');
 activeTilt=null;
 const deskStart=scene.length;
 const deskBlack='#303235',edgeBlack='#191b1d';
@@ -435,7 +444,7 @@ function deskFader(x,col){
  box(mix,x,1.159,.648,.119,.022,.081,col);
  for(let j of [-1,1])box(mix,x,1.174,.648+j*.03,.119,.012,.017,col);
  box(mix,x,1.173,.648,.116,.005,.009,'#1c1e20');
- registerControl(start,mix,x,1.147,.648,'fader','Level',.08,'y',.5)
+ registerControl(start,mix,x,1.147,.648,'fader','Level',.08,'y',.5);scene.slice(start).forEach(o=>o.layer=4)
 }
 g.leds=[];const bridge=[0,0,-.165,0];
 // One uninterrupted faceplate from the curved return to the meter cap.
@@ -452,7 +461,7 @@ box(mix,0,1.062,1.144,2.49,.013,.024,'#777b80');
 box(mix,0,1.102,1.157,2.5,.073,.098,'#17191b');
 box(mix,0,1.136,1.153,2.48,.012,.076,'#3b3d40');
 for(let s of [-1,1]){
- for(const [t,tilt,z,d] of [[mix,lowerTilt,.582,1.054],[upper,upperTilt,-.217,.545]]){
+ for(const [t,tilt,z,d] of [[mix,lowerTilt,.698,.844],[muteT,lowerTilt,.1655,.221],[upper,upperTilt,-.217,.545]]){
   activeTilt=tilt;box(t,s*1.229,1.10,z,.042,.062,d,'#191b1d');
   for(let end of [-1,1])cyl(t,s*1.229,1.134,z+end*(d/2-.034),.011,.006,'#85898e')
  }
@@ -489,15 +498,15 @@ for(let i=0;i<ch.length;i++){
  });
  if(master){label(upper,'SF',x,1.117,-.385,.15,.094,'top','#e2c89b');label(upper,'STEREO',x,1.117,-.055,.20,.052,'top','#d4bc92')}
  activeTilt=lowerTilt;
- box(mix,x,1.092,.58,.247,.02,1.044,paint);
- const muteT=[mix[0],mix[1]+(1.70-.305)*.226*.90+.052,mix[2],mix[3],1.70,1,.90];
- box(muteT,x,1.095,.226,.238,.042,.088,'#202326');
+ box(mix,x,1.092,.696,.247,.02,.840,paint);
+ box(muteT,x,1.092,.1655,.247,.018,.213,'#292c2e');
+ box(muteT,x,1.104,.263,.247,.006,.008,'#505357');
  for(let j=0;j<2;j++){
   const X=x+(j?.060:-.060);
-  box(muteT,X,1.11,.226,.109,.016,.077,'#101214');
-  button3(muteT,X,1.132,.226,.100,.027,.067,j?'#82714c':'#864738',j?'Solo':'Mute');
+  box(muteT,X,1.108,.163,.108,.010,.123,'#101214');
+  button3(muteT,X,1.119,.163,.098,.014,.111,j?'#82714c':'#864738',j?'Solo':'Mute');
   controlList.at(-1).onColor=j?'#ffd053':'#ff533d';
-  label(muteT,j?'S':'M',X,1.152,.226,.085,.054,'top','#fff3dc',true);scene.at(-1).compact=true
+  label(muteT,j?'S':'M',X,1.128,.163,.083,.073,'top','#fff3dc',true);scene.at(-1).compact=true
  }
  box(mix,x,1.111,.648,.025,.009,.639,'#07090b');
  for(let j=0;j<=16;j++){
@@ -597,18 +606,18 @@ function speakerStand(x,z,a,id,name){
 }
 speakerStand(-1.57,-.40,.25,'speakerL','Left monitor');speakerStand(1.57,-.40,-.25,'speakerR','Right monitor');
 // effects, keyboards on left, tilted toward seated camera
-g=startGear("fx","Effects Lab",-1.93,1.15,.27,1.12,.70,2.32);activePanel="fx";let fx=[-1.93,0,1.15,.27];// One deep graphite enclosure, sculpted cheek rails and rubber feet.
-box(fx,0,1.025,0,1.10,1.99,.64,'#26272b');
+g=startGear("fx","Effects Lab",-1.93,1.15,.27,1.45,.70,2.32);activePanel="fx";let fx=[-1.93,0,1.15,.27];// One deep graphite enclosure, sculpted cheek rails and rubber feet.
+box(fx,0,1.025,0,1.43,1.99,.64,'#26272b');
 for(const side of [-1,1]){
- box(fx,side*.54,1.03,0,.044,2.01,.68,'#383940');
- box(fx,side*.529,1.03,.342,.009,1.986,.008,'#73747a');
- box(fx,side*.405,.022,0,.19,.044,.54,'#111113');
+ box(fx,side*.705,1.03,0,.044,2.01,.68,'#383940');
+ box(fx,side*.694,1.03,.342,.009,1.986,.008,'#73747a');
+ box(fx,side*.56,.022,0,.19,.044,.54,'#111113');
 }
 // One depth-tested face for both the GPU and Canvas room renderers.
-label(fx,' ',0,1.0325,.344,1.028,1.979,'front');
+label(fx,' ',0,1.0325,.344,1.36,1.979,'front');
 const labTexture=scene.at(-1);
 Object.assign(labTexture,{image:'fx',layer:4,pic:document.createElement('canvas'),revision:0});
-labTexture.pic.width=800;labTexture.pic.height=1760;
+labTexture.pic.width=1200;labTexture.pic.height=1760;
 stableControlIndex+=32; // Reserve retired knob IDs for saved layouts and automation.
 const xyPads=[],scopeTargets=[],listeningZones=[];
 hardware.clock(fx);
@@ -886,6 +895,85 @@ function rhythm(pos,id,name,drum){
 }
 rhythm([2.8,0,4.68],'drums','DSM9 drum machine',true);
 rhythm([-2.8,0,4.68],'sampler','GMC-9000 sampler',false);
+// Two low-profile floor trays. Each pedal is a separate raised, bevelled
+// die-cast enclosure with a live face texture; no side/top jack plugs.
+const pedalFaces={};
+// Hardware is a mesh above the printed plate, not part of its image. All
+// dimensions are in studio-world metres; the cylinders are perpendicular to
+// the sloping enclosure face, even after moving/rotating the pedalboard.
+function pedalHardware(top,isSwitch=false){
+ const parts=[],N=isSwitch?24:12;
+ const add=(pts,c,tag='')=>{
+  poly(pts.map(()=>top.p[0].slice()),c);
+  const o=scene.at(-1);Object.assign(o,{pedalControl:true,layer:5,pedalRing:tag==='led'});
+  parts.push({o,pts,tag});return o
+ };
+ const ring=(r,h)=>Array.from({length:N},(_,i)=>{const a=i*2*Math.PI/N;return [r*Math.cos(a),r*Math.sin(a),h]});
+ const sleeve=(r0,r1,h0,h1,c,tag='')=>{
+  const A=ring(r0,h0),B=ring(r1,h1);
+  for(let i=0;i<N;i++){const j=(i+1)%N;add([A[i],A[j],B[j],B[i]],typeof c==='function'?c(i):c,tag)}
+ };
+ const disc=(r,h,colour)=>{const A=ring(r,h);for(let i=0;i<N;i++)add([[0,0,h],A[i],A[(i+1)%N]],typeof colour==='function'?colour(i):colour)};
+ const annulus=(r1,r2,h,c,tag='')=>{const A=ring(r1,h),B=ring(r2,h);for(let i=0;i<N;i++)add([A[i],A[(i+1)%N],B[(i+1)%N],B[i]],c,tag)};
+ const silver=i=>['#bcbfba','#cdd0c9','#e0e1da','#d5d8d1','#b5bab5','#9a9f99','#858a84','#777e79','#888e88','#a3a9a2','#c6c9c1','#d9dbd4','#e2e4dd','#d0d3ca','#b3bab1','#9ea59e'][i%16];
+ if(isSwitch){
+  // Dark gasket, metal bezel, a continuous coloured LED ring at the base,
+  // then the raised metal plunger and domed/bevelled cap.
+  sleeve(.025,.025,.001,.005,'#303634');annulus(.025,.022,.005,'#9b9f99');
+  sleeve(.022,.022,.005,.008,'#66716b');annulus(.022,.0177,.008,'#252b29','led');
+  sleeve(.0177,.0177,.005,.008,'#545a55');annulus(.0177,.012,.008,'#8e938d');
+  sleeve(.012,.012,.008,.019,'#767b76');sleeve(.016,.016,.018,.023,silver);sleeve(.016,.0138,.023,.027,silver);disc(.0138,.027,silver);
+ }else{
+  sleeve(.017,.017,.001,.004,'#292e2b');annulus(.017,.0155,.004,'#4d524e');
+  sleeve(.0155,.0155,.004,.018,i=>i%2?'#555c57':'#363d39');
+  sleeve(.0155,.0136,.018,.022,silver);disc(.0136,.022,silver);
+  // Real rotating high-contrast pointer on the very top of the knob.
+  add([[-.0015,-.004,.0223],[.0015,-.004,.0223],[.0015,-.0125,.0223],[-.0015,-.0125,.0223]],'#292e2b','pointer');
+ }
+ return {parts,items:parts.map(p=>p.o),top,hidden:false,px:150,py:409,kind:isSwitch?'switch':'knob'};
+}
+function buildPedalBoard(id,x,a){
+ const z=4.78,t=[x,.145,z,a,.29],w=1.79,d=.69;
+ const g=startGear(id,panelTitles[id],x,z,a,w+.04,d+.045,.66);
+ const face=(cx,y,cz,fw,fd,pw,ph)=>{
+  label(t,' ',cx,y,cz,fw,fd,'top');const o=scene.at(-1),pic=document.createElement('canvas');
+  pic.width=pw;pic.height=ph;Object.assign(o,{image:id,pic,revision:0,layer:4});return o
+ };
+ box(t,0,.012,0,w,.036,d,'#181a1b');
+ box(t,0,.032,0,w-.032,.012,d-.034,'#2b2d2e');
+ const feet=[];
+ for(const side of [-1,1]){
+  box(t,side*(w/2-.012),.034,0,.023,.020,d,'#3b3d3f');
+  // Small feet instead of the earlier large braces.
+  const footStart=scene.length;
+  box([x,0,z,a],side*.69,.042,.21,.10,.084,.105,'#131516');
+  box([x,0,z,a],side*.69,.103,-.21,.10,.206,.105,'#181a1b');
+  feet.push(...scene.slice(footStart));
+ }
+ const tray=scene.slice(g.start).filter(o=>!feet.includes(o));
+ const patchStart=scene.length;
+ box(t,0,.073,-.264,w-.062,.070,.134,'#202426');
+ const matrix=face(0,.109,-.264,w-.065,.132,1500,142);
+ const patchBody=scene.slice(patchStart,-1);
+ const pedals=[];
+ for(let i=0;i<6;i++){
+  const cx=(i-2.5)*.284,cz=.098,pw=.230,pd=.385,low=.039,high=.134;
+  const ring=(y,ww,dd,r)=>[[-ww/2+r,-dd/2],[ww/2-r,-dd/2],[ww/2,-dd/2+r],[ww/2,dd/2-r],[ww/2-r,dd/2],[-ww/2+r,dd/2],[-ww/2,dd/2-r],[-ww/2,-dd/2+r]].map(([u,v])=>map(cx+u,y,cz+v,t));
+  const A=ring(low,pw,pd,.016),B=ring(high-.009,pw,pd,.016),C=ring(high,pw-.012,pd-.012,.012),body=[];
+  for(let k=0;k<8;k++){
+   let j=(k+1)%8;poly([A[k],A[j],B[j],B[k]],'#45494b');body.push(scene.at(-1));
+   poly([B[k],B[j],C[j],C[k]],'#565b5c');body.push(scene.at(-1));
+  }
+  poly(C,'#565b5c');body.push(scene.at(-1));
+  const top=face(cx,high+.001,cz,pw-.016,pd-.016,300,480);
+  const knobs=Array.from({length:8},()=>pedalHardware(top)),sw=pedalHardware(top,true);
+  pedals.push({top,body,knobs,sw,hardware:[...knobs,sw].flatMap(h=>h.items)});
+ }
+ pedalFaces[id]={matrix,pedals};finishGear(g);g.lowSpill=true;g.pedalGeometry={tray,feet,units:[{top:matrix,body:patchBody},...pedals]};
+}
+buildPedalBoard('pedalA',-2.04,Math.PI/2);
+buildPedalBoard('pedalB',2.04,-Math.PI/2);
+
 // Rounded upholstery with a soft crown and a slight lean on loose cushions.
 function cushion(t,x,y,z,w,h,d,c,p=.34,lean=0,roll=0){
  const pow=v=>Math.sign(v)*Math.pow(Math.abs(v)<1e-10?0:Math.abs(v),p);
@@ -927,10 +1015,13 @@ function dial(x,y,r){
  hardware.knob(x,y,r)
 }
 for(let s of [-1,1]){
- box(hi,s*.445,.635,0,.043,1.23,.69,'#191a1c');
+ box(hi,s*.445,.635,0,.043,1.23,.73,'#424347');
  for(let z of [-.25,.25])cyl(hi,s*.39,.04,z,.044,.08,'#151616')
 }
-for(let y of [.09,.407,.686,.887,1.067])box(hi,0,y,0,.933,.035,.705,'#202124')
+// Recessed shelves meet the uninterrupted outer side panels.
+box(hi,0,.635,-.345,.847,1.23,.04,'#424347');
+box(hi,0,.09,0,.847,.045,.73,'#424347');
+for(let y of [.407,.686,.887,1.067])box(hi,0,y,-.035,.847,.035,.58,'#424347')
 for(let [y,h,txt] of [[.249,.257,'STEREO CASSETTE DECK'],[.546,.214,'INTEGRATED AMPLIFIER'],[.785,.14,'FM STEREO TUNER']]){
  box(hi,0,y,0,.83,h,.64,'#111214');box(hi,0,y,.322,.824,h-.009,.021,'#202124');
  face('GA AUDIO',-.30,y+h/2-.026,.166,.029);face(txt,.256,y+h/2-.024,.253,.017);
@@ -982,20 +1073,33 @@ for(let y of [.5,.578])box(coffee,.24,y,.15,.08,.015,.017,'#ede1cc')
 box(coffee,.277,.54,.15,.015,.09,.017,'#ede1cc')
 for(const o of scene.slice(mugStart))o.mug=true;
 const walk=[-.54,0,7.91,Math.PI-.24];
-box(walk,0,.49,0,.20,.076,.287,'#152c52');
-box(walk,0,.532,0,.198,.011,.274,'#345481');
-box(walk,0,.541,-.021,.17,.009,.135,'#abb6c0');
-box(walk,0,.547,-.025,.136,.004,.079,'#15161b');
-for(let s of [-1,1])cyl(walk,s*.038,.551,-.024,.016,.005,'#bea690');
-label(walk,'WALKMAN',0,.549,.092,.154,.038,'top','#ffefc6');
-for(let i=0;i<4;i++)box(walk,-.068+i*.042,.505,-.151,.034,.036,.025,i===0?'#ed7136':'#b8b8ba')
-listenZone(walk,5,0,.55,0,.27,.354,true);listenZone(walk,5,0,.5,.148,.26,.1);
+box(walk,0,.49,0,.287,.076,.20,'#152c52');
+box(walk,0,.532,0,.277,.011,.192,'#345481');
+box(walk,0,.541,-.018,.249,.009,.112,'#abb6c0');
+box(walk,0,.547,-.018,.220,.004,.087,'#15161b');
+for(let s of [-1,1]){cyl(walk,s*.052,.551,-.018,.023,.005,'#bea690');cyl(walk,s*.052,.555,-.018,.009,.003,'#25272a')}
+label(walk,'GA AUDIO',0,.549,.054,.232,.023,'top','#ffefc6');
+label(walk,'PERSONAL STEREO',0,.549,.079,.218,.013,'top','#e3dfd6');
+for(let i=0;i<5;i++){
+ const x=-.108+i*.054;
+ box(walk,x,.511,.107,.045,.029,.026,i===0?'#d27848':'#b8b8ba');
+ label(walk,['▶','◀◀','▶▶','■','Ⅱ'][i],x,.511,.121,.038,.019,'front','#242529')
+}
+listenZone(walk,5,0,.55,0,.31,.23,true);listenZone(walk,5,0,.51,.122,.30,.08);
 function cord(t,f,r,col){let a=f(0);for(let i=1;i<=19;i++){let b=f(i/19);strut(t,a,b,r,col);a=b}}
 const phonesStart=scene.length;
-cord(coffee,u=>[-.305+.157*Math.cos(u*3.84-.35),.479,.002+.194*Math.sin(u*3.84-.35)],.012,'#17171b');
-for(let s of [-1,1]){let x=-.305+s*.145;cyl(coffee,x,.483,-.068,.064,.05,'#1a1a1b');cyl(coffee,x,.514,-.068,.061,.03,'#ea7026');cyl(coffee,x,.535,-.068,.028,.012,'#27272a')}
+// Vintage lightweight stereo headphones: the two foam faces point inward along X.
+cord(coffee,u=>[-.305+.158*Math.cos(Math.PI*u),.516+.027*Math.sin(Math.PI*u),-.068+.194*Math.sin(Math.PI*u)],.006,'#929397');
+for(let side of [-1,1]){
+ const x=-.305+side*.151;
+ strut(coffee,[x+side*.010,.516,-.068],[x+side*.009,.524,-.018],.009,'#202124');
+ strut(coffee,[x-side*.007,.516,-.068],[x+side*.014,.516,-.068],.037,'#202124');
+ const start=scene.length;
+ cushion(coffee,x-side*.024,.516,-.068,.046,.125,.125,'#121315',.48);
+ scene.slice(start).forEach(o=>o.fabric=true);
+}
 winter.phones=scene.slice(phonesStart);
-cord(coffee,u=>[-.16+.43*u,.463,-.072-.146*Math.sin(u*Math.PI)],.004,'#101012');
+cord(coffee,u=>[-.144+.414*u,.46+.045*Math.exp(-u*15),-.068-.146*Math.sin(u*Math.PI)],.0035,'#101012');
 listenZone(coffee,5,-.31,.53,0,.42,.45,true);
 winter.phonesHit=listeningZones.at(-1);
 winter.table(coffee);
@@ -1023,10 +1127,10 @@ function drawReference(o){
  let im=o.pic;
  if(o.art){
   let entry=artCache.get(o);
-  if(!entry||entry.look!==look){
+  if(!entry||entry.look!==look||entry.posterRevision!==posterRevision){
    const el=document.createElement('canvas');el.width=512;el.height=640;
    const c=el.getContext('2d');c.textAlign='center';c.textBaseline='middle';printArt(c,o);
-   artCache.set(o,entry={el,look});
+   artCache.set(o,entry={el,look,posterRevision});
   }
   im=entry.el
  }else if(!(im instanceof HTMLCanvasElement)&&(!im?.complete||!im.naturalWidth))return;
@@ -1102,12 +1206,12 @@ gl_FragColor=vec4(c,1.);}}`;
   }
   return high
  }
- const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+ const buffer=gl.createBuffer(),labelBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
  for(const n of [0,1,2])gl.enableVertexAttribArray(n);
  gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,32,12);gl.vertexAttribPointer(2,2,gl.FLOAT,false,32,24);
- const items=scene.filter(o=>!o.hidden&&!o.txt&&!o.canvasOnly),labels=scene.filter(o=>!o.hidden&&o.txt&&!o.canvasOnly).map(o=>{const el=document.createElement('canvas');el.width=o.image?1:o.compact?Math.max(96,Math.min(512,Math.round(90*Math.hypot(...o.p[1].map((v,i)=>v-o.p[0][i]))/Math.hypot(...o.p[2].map((v,i)=>v-o.p[0][i]))))):512;el.height=o.image?1:o.art?640:90;const x=el.getContext('2d');x.font='700 63px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillStyle=o.c;if(o.art)printArt(x,o);else if(o.industrial)industrialTexture(x,512,90,o.txt);else if(o.neon&&typeof Path2D!=='undefined')neonTexture(x,512,90);else {if(o.glow){x.shadowColor=o.c;x.shadowBlur=12;x.font='850 63px system-ui'}x.fillText(o.txt,el.width/2,45,el.width-10);x.shadowBlur=0}const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,el);const [A,B,C]=o.p,D=B.map((v,i)=>v+C[i]-A[i]);return {o,tx,lastText:o.txt,el,x,uploaded:false,data:new Float32Array([[A,0,0],[B,1,0],[C,0,1],[C,0,1],[B,1,0],[D,1,1]].flatMap(([v,u,w])=>[...v,1,1,1,u,w]))}});
+ const items=scene.filter(o=>(!o.hidden||o.pedalControl)&&!o.txt&&!o.canvasOnly),labels=scene.filter(o=>!o.hidden&&o.txt&&!o.canvasOnly).map(o=>{const el=document.createElement('canvas');el.width=o.image?1:o.compact?Math.max(96,Math.min(512,Math.round(90*Math.hypot(...o.p[1].map((v,i)=>v-o.p[0][i]))/Math.hypot(...o.p[2].map((v,i)=>v-o.p[0][i]))))):512;el.height=o.image?1:o.art?640:90;const x=el.getContext('2d');x.font='700 63px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillStyle=o.c;if(o.art)printArt(x,o);else if(o.industrial)industrialTexture(x,512,90,o.txt);else if(o.neon&&typeof Path2D!=='undefined')neonTexture(x,512,90);else {if(o.glow){x.shadowColor=o.c;x.shadowBlur=12;x.font='850 63px system-ui'}x.fillText(o.txt,el.width/2,45,el.width-10);x.shadowBlur=0}const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,el);const [A,B,C]=o.p,D=B.map((v,i)=>v+C[i]-A[i]);return {o,tx,lastText:o.txt,el,x,uploaded:false,data:new Float32Array([[A,0,0],[B,1,0],[C,0,1],[C,0,1],[B,1,0],[D,1,1]].flatMap(([v,u,w])=>[...v,1,1,1,u,w]))}});
  const timber=new Set(['#79482c','#684a39','#8a6547','#60412e','#996844','#81563b','#705a58','#625051']);
- let key='',verts=null;
+ let key='',verts=null;const bindBuffer=b=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,32,12);gl.vertexAttribPointer(2,2,gl.FLOAT,false,32,24)};
  function rgb(s){return (s.startsWith('#')?color(s):s.match(/\d+/g).map(Number)).map(x=>x/255)}
  function draw(){
   const enhanced=studioGraphics.high&&highProgram(),active=enhanced||basic,{prog,u}=active;
@@ -1123,12 +1227,12 @@ gl_FragColor=vec4(c,1.);}}`;
    });
    gl.uniform4fv(u['contacts[0]'],shadow)
   }
-  let k=(enhanced?'high:':'basic:')+lightColors.join()+intensity.join()+':'+geometryRevision;if(k!==key||!verts){key=k;let list=[];for(const o of items){if(!winter.visible(o))continue;if(o.meter||o.motion)o.offset=list.length;let m=enhanced?studioGraphics.material(o):0,c=rgb(enhanced&&m!==4?o.c:shade(o));for(let i=1;i<o.p.length-1;i++){for(const p of [o.p[0],o.p[i],o.p[i+1]])list.push(...p,...c,enhanced?m:o.fabric?1:0,enhanced?0:timber.has(o.c)?1:0)}}verts=new Float32Array(list)}
-  for(const row of meterRows)for(const lamp of row.lamps){const col=color(lamp.c);for(let n=0;n<6;n++)for(let j=0;j<3;j++)verts[lamp.offset+8*n+3+j]=col[j]/255}
-  hardware.vertices(verts);
-  gl.uniform1i(u.lettering,0);gl.bufferData(gl.ARRAY_BUFFER,verts,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,verts.length/8);
-  gl.uniform1i(u.lettering,1);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1i(u.image,0);
-  for(const l of labels){if(enhanced)gl.uniform1f(u.surface,l.o.art?2:l.o.image?1:0);let pts=l.o.p.map(view);if(!faceVisible(pts))continue;gl.bindTexture(gl.TEXTURE_2D,l.tx);if(l.o.image&&(!l.uploaded||l.revision!==l.o.revision)){if(!(l.o.pic instanceof HTMLCanvasElement)&&(!l.o.pic?.complete||!l.o.pic.naturalWidth))continue;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,l.o.pic);l.uploaded=true;l.revision=l.o.revision}if(l.o.art&&l.look!==look){l.look=look;printArt(l.x,l.o);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,l.el)}if(l.o.industrial&&l.signKey!==lightColors[8]+intensity[8]){l.signKey=lightColors[8]+intensity[8];industrialTexture(l.x,512,90);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,l.el)}if(l.lastText!==l.o.txt){l.x.clearRect(0,0,l.el.width,90);l.x.fillText(l.o.txt,l.el.width/2,45,l.el.width-10);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,l.el);l.lastText=l.o.txt}const [A,B,C]=l.o.p,D=B.map((v,i)=>v+C[i]-A[i]);const data=new Float32Array([[A,0,0],[B,1,0],[C,0,1],[C,0,1],[B,1,0],[D,1,1]].flatMap(([v,u,w])=>[...v,1,1,1,u,w?(l.o.to??1):(l.o.from??0)]));gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,6)}
+  bindBuffer(buffer);let rebuilt=false;let k=(enhanced?'high:':'basic:')+lightColors.join()+intensity.join()+':'+geometryRevision;if(k!==key||!verts){key=k;let list=[];for(const o of items){if(o.hidden||!winter.visible(o))continue;if(o.meter||o.motion)o.offset=list.length;let m=enhanced?studioGraphics.material(o):0,c=rgb(enhanced&&m!==4?o.c:shade(o));for(let i=1;i<o.p.length-1;i++){for(const p of [o.p[0],o.p[i],o.p[i+1]])list.push(...p,...c,enhanced?m:o.fabric?1:0,enhanced?0:timber.has(o.c)?1:0)}}verts=new Float32Array(list);rebuilt=true}
+  const ranges=[];for(const row of meterRows)for(const lamp of row.lamps){if(!Number.isFinite(lamp.offset)||lamp.offset+48>verts.length)continue;if(!rebuilt&&lamp.uploadColor===lamp.c)continue;lamp.uploadColor=lamp.c;const col=color(lamp.c);for(let n=0;n<6;n++)for(let j=0;j<3;j++)verts[lamp.offset+8*n+3+j]=col[j]/255;ranges.push([lamp.offset,lamp.offset+48])}
+  hardware.vertices(verts,ranges);
+  gl.uniform1i(u.lettering,0);if(rebuilt)gl.bufferData(gl.ARRAY_BUFFER,verts,gl.DYNAMIC_DRAW);else if(ranges.length){ranges.sort((a,b)=>a[0]-b[0]);let [a,b]=ranges[0];for(const [x,y] of ranges.slice(1)){if(x<=b+128)b=Math.max(b,y);else{gl.bufferSubData(gl.ARRAY_BUFFER,a*4,verts.subarray(a,b));a=x;b=y}}gl.bufferSubData(gl.ARRAY_BUFFER,a*4,verts.subarray(a,b))}gl.drawArrays(gl.TRIANGLES,0,verts.length/8);
+  bindBuffer(labelBuffer);gl.uniform1i(u.lettering,1);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1i(u.image,0);
+  for(const l of labels){if(enhanced)gl.uniform1f(u.surface,l.o.art?2:l.o.image?1:0);let pts=l.o.p.map(view);if(!faceVisible(pts))continue;gl.bindTexture(gl.TEXTURE_2D,l.tx);if(l.o.image&&(!l.uploaded||l.revision!==l.o.revision)){if(!(l.o.pic instanceof HTMLCanvasElement)&&(!l.o.pic?.complete||!l.o.pic.naturalWidth))continue;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,l.o.pic);l.uploaded=true;l.revision=l.o.revision}if(l.o.art&&(l.look!==look||l.posterRevision!==posterRevision)){l.look=look;l.posterRevision=posterRevision;printArt(l.x,l.o);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,l.el)}if(l.o.industrial&&l.signKey!==lightColors[8]+intensity[8]){l.signKey=lightColors[8]+intensity[8];industrialTexture(l.x,512,90);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,l.el)}if(l.lastText!==l.o.txt){l.x.clearRect(0,0,l.el.width,90);l.x.fillText(l.o.txt,l.el.width/2,45,l.el.width-10);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,l.el);l.lastText=l.o.txt}const [A,B,C]=l.o.p,D=B.map((v,i)=>v+C[i]-A[i]);const data=new Float32Array([[A,0,0],[B,1,0],[C,0,1],[C,0,1],[B,1,0],[D,1,1]].flatMap(([v,u,w])=>[...v,1,1,1,u,w?(l.o.to??1):(l.o.from??0)]));gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,6)}
   gl.depthMask(true);gl.disable(gl.BLEND);
  }
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();canvas.remove();gpu=null;studioGraphics.canvasMode('WebGL context lost. Enhanced Canvas fallback available.');dirty=true});
@@ -1147,7 +1251,7 @@ for(let side of [-1,1]){
  for(let z=-1;z<8;z+=.75)glow([side*3.58,4.24,z],7,.92,.19)
  for(let j=0;j<7;j++)glow([side*3.58,1.99+j*.19,-.86],side<0?3:4,.19+j*.105,.51-j*.06)
 }
-if(studioGraphics.high)studioGraphics.canvasShadows(ctx);drawObjects(scene.slice(shellEnd,architectureEnd).filter(o=>!o.art));drawObjects(scene.slice(shellEnd,architectureEnd).filter(o=>o.art));drawObjects(scene.slice(architectureEnd,doorStart));drawObjects(scene.slice(doorStart,doorEnd).filter(o=>!o.layer));for(let l=1;l<=4;l++)drawObjects(scene.slice(doorStart,doorEnd).filter(o=>o.layer===l));for(const g of [...gear].sort((a,b)=>view([b.x,b.h*.5,b.z])[2]-view([a.x,a.h*.5,a.z])[2])){const face=[Math.sin(g.a),0,Math.cos(g.a)],front=(camera[0]-g.x)*face[0]+(camera[2]-g.z)*face[2]>-.15;if(front)drawObjects(g.items.filter(o=>o.stand));drawObjects(g.items.filter(o=>!o.txt&&(!front||!o.layer&&!o.stand)));if(front){for(let l=1;l<=7;l++)drawObjects(g.items.filter(o=>(!o.txt||o.canvasOnly)&&o.layer===l));drawObjects(g.items.filter(o=>o.txt&&!o.canvasOnly))}}}winter.glow();let vignette=ctx.createRadialGradient(W*.5,H*.48,Math.min(W,H)*.25,W*.5,H*.48,Math.max(W,H)*.65);vignette.addColorStop(0,'#0000');vignette.addColorStop(1,'#04040c80');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);if(editMode&&selected)drawSelection(selected)}
+if(studioGraphics.high)studioGraphics.canvasShadows(ctx);drawObjects(scene.slice(shellEnd,architectureEnd).filter(o=>!o.art));drawObjects(scene.slice(shellEnd,architectureEnd).filter(o=>o.art));drawObjects(scene.slice(architectureEnd,doorStart));drawObjects(scene.slice(doorStart,doorEnd).filter(o=>!o.layer));for(let l=1;l<=4;l++)drawObjects(scene.slice(doorStart,doorEnd).filter(o=>o.layer===l));for(const g of [...gear].sort((a,b)=>view([b.x,b.h*.5,b.z])[2]-view([a.x,a.h*.5,a.z])[2])){if(g.pedalGeometry){const {tray,feet,units}=g.pedalGeometry;drawObjects(feet);drawObjects(tray);const depth=u=>u.top.p.reduce((n,p)=>n+view(p)[2],0)/u.top.p.length;for(const u of [...units].sort((a,b)=>depth(b)-depth(a))){drawObjects(u.body);drawObjects([u.top]);if(u.hardware)drawObjects(u.hardware)}continue}const face=[Math.sin(g.a),0,Math.cos(g.a)],front=(camera[0]-g.x)*face[0]+(camera[2]-g.z)*face[2]>-.15;if(front)drawObjects(g.items.filter(o=>o.stand));drawObjects(g.items.filter(o=>!o.txt&&(!front||!o.layer&&!o.stand)));if(front){for(let l=1;l<=7;l++)drawObjects(g.items.filter(o=>(!o.txt||o.canvasOnly)&&o.layer===l));drawObjects(g.items.filter(o=>o.txt&&!o.canvasOnly))}}}winter.glow();let vignette=ctx.createRadialGradient(W*.5,H*.48,Math.min(W,H)*.25,W*.5,H*.48,Math.max(W,H)*.65);vignette.addColorStop(0,'#0000');vignette.addColorStop(1,'#04040c80');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);if(editMode&&selected)drawSelection(selected)}
 function res(){let r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true}
 new ResizeObserver(res).observe(cv);res();
 const meterRows=gear.find(g=>g.id==='mix').leds;
@@ -1210,7 +1314,7 @@ function turnReels(t){
  }
  geometryRevision++;studioGraphics.markAmbient()
 }
-function loop(t){if(window.sfAudio&&(!loop.strip||t-loop.strip>=32)){loop.strip=t;updateStrip()}syncMainView();hardware.tick(t);turnReels(t);tickMeters(t);const dt=Math.min(250,t-(loop.frame||t-16));loop.frame=t;const ease=1-Math.exp(-dt/190);let move=Math.abs(yaw-targetYaw)+Math.abs(pitch-targetPitch)+Math.abs(fov-targetFov)+camera.reduce((sum,v,i)=>sum+Math.abs(v-targetCamera[i]),0);if(move>.0003){yaw+=(targetYaw-yaw)*ease;pitch+=(targetPitch-pitch)*ease;fov+=(targetFov-fov)*ease;for(let i=0;i<3;i++)camera[i]+=(targetCamera[i]-camera[i])*ease;dirty=true}if(sweep&&(!loop.last||t-loop.last>110)){loop.last=t;lightColors=[0,1,2].map((j)=>{let h=t*.006+j*100;return '#'+[0,1,2].map(i=>Math.round(115+100*Math.sin(h*Math.PI/180+i*2.094)).toString(16).padStart(2,'0')).join('')}).concat(lightColors.slice(3));studioGraphics.markAmbient()}studioGraphics.sample(t);if((dirty||studioGraphics.wantsAmbient(t))&&studioGraphics.canDraw(t)){const start=performance.now();render();dirty=false;studioGraphics.drawn(t,performance.now()-start)}if(typeof immersive!=='undefined'&&immersive.active&&(!loop.overlay||t-loop.overlay>=75)){loop.overlay=t;immersive.update()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function loop(t){window.sfPerformance.frame();if(studioGraphics.quality==='audio'&&!editMode){if(window.sfAudio&&(!loop.strip||t-loop.strip>=80)){loop.strip=t;updateStrip();tickMeters(t)}hardware.tick(t);studioGraphics.sample(t);requestAnimationFrame(loop);return;}if(window.sfAudio&&(!loop.strip||t-loop.strip>=32)){loop.strip=t;updateStrip()}syncMainView();hardware.tick(t);turnReels(t);tickMeters(t);const dt=Math.min(250,t-(loop.frame||t-16));loop.frame=t;const ease=1-Math.exp(-dt/190);let move=Math.abs(yaw-targetYaw)+Math.abs(pitch-targetPitch)+Math.abs(fov-targetFov)+camera.reduce((sum,v,i)=>sum+Math.abs(v-targetCamera[i]),0);if(move>.0003){yaw+=(targetYaw-yaw)*ease;pitch+=(targetPitch-pitch)*ease;fov+=(targetFov-fov)*ease;for(let i=0;i<3;i++)camera[i]+=(targetCamera[i]-camera[i])*ease;dirty=true}if(sweep&&(!loop.last||t-loop.last>110)){loop.last=t;lightColors=[0,1,2].map((j)=>{let h=t*.006+j*100;return '#'+[0,1,2].map(i=>Math.round(115+100*Math.sin(h*Math.PI/180+i*2.094)).toString(16).padStart(2,'0')).join('')}).concat(lightColors.slice(3));studioGraphics.markAmbient()}studioGraphics.sample(t);if((dirty||studioGraphics.wantsAmbient(t))&&studioGraphics.canDraw(t)){const start=performance.now();render();dirty=false;studioGraphics.drawn(t,performance.now()-start);window.sfPerformance.draw(performance.now()-start)}if(typeof immersive!=='undefined'&&immersive.active&&(!loop.overlay||t-loop.overlay>=75)){loop.overlay=t;immersive.update()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
 // The main view moves smoothly towards the seated camera as the user turns.
 let mainOrbit=false,orbitZoom=0,orbitPitch=0;
@@ -1235,12 +1339,12 @@ let nav=document.querySelector('#nav');views.forEach((v,i)=>{let b=document.crea
 let currentView='central',currentPanel=null;
 const instNav=document.querySelector('#instrumentNav');
 function setCamera(p){mainOrbit=false;for(let i=0;i<3;i++)targetCamera[i]=p[i];if(!editMode)document.querySelector('#modeLabel').textContent=p===seat?'SEATED VIEW':'DIRECT VIEW'}
-function groupOf(id){return ['synth','sampler'].includes(id)?'left':['microseq','drums'].includes(id)?'right':['mix','drone'].includes(id)?'central':id}
+function groupOf(id){return ['synth','sampler','pedalA'].includes(id)?'left':['microseq','drums','pedalB'].includes(id)?'right':['mix','drone'].includes(id)?'central':id}
 function activeNav(id){document.querySelector('#hint').textContent=id==='left'?'Tap SF Poly 12 to play · MIDI stays active in every view':'Tap Poly 12 or DSM9 to play · Switch views while the music runs';currentView=id;[...nav.children].forEach((b,j)=>b.classList.toggle('active',views[j][1]===id));updateInstrumentNav()}
 function updateInstrumentNav(){
  instNav.replaceChildren();
- if(currentView==='sofa'){for(const [id,title] of [['hifi','Hi-Fi rack'],['coffee',look===6?'Coffee table':'Walkman'],...(look===6?[['bells','Sleigh bells']]:[]),['sofa','Lounge view']]){let b=document.createElement('button');b.textContent=title;b.onclick=()=>id==='sofa'?go(views.findIndex(v=>v[1]==='sofa')):id==='bells'?winter.open():listenClose(id);instNav.append(b)}return}
- const ins=[['synth','Poly 12'],['sampler','Sampler'],['mix','Mixer'],['drone','Drone Machine'],['microseq','microSEQ'],['drums','DSM9'],['hifi','Hi-Fi']];
+ if(currentView==='sofa'){for(const [id,title] of [['hifi','Hi-Fi rack'],['coffee',look===6?'Coffee table':'Personal stereo'],...(look===6?[['bells','Sleigh bells']]:[]),['sofa','Lounge view']]){let b=document.createElement('button');b.textContent=title;b.onclick=()=>id==='sofa'?go(views.findIndex(v=>v[1]==='sofa')):id==='bells'?winter.open():listenClose(id);instNav.append(b)}return}
+ const ins=[['synth','Poly 12'],['sampler','Sampler'],['pedalA','Pedalboard A'],['mix','Mixer'],['drone','Drone Machine'],['microseq','microSEQ'],['drums','DSM9'],['pedalB','Pedalboard B'],['hifi','Hi-Fi']];
  for(const [id,title] of ins){let b=document.createElement('button');b.textContent=title;b.classList.toggle('active',currentPanel===id);b.onclick=()=>id==="hifi"?listenClose(id):focusPanel(id,gear.find(g=>g.id===(id==='drone'?'mix':id)));instNav.append(b)}
  if(currentPanel){let b=document.createElement('button');b.className='panelButton';b.textContent='2D';b.onclick=()=>openPanel(currentPanel);instNav.append(b);let back=document.createElement('button');back.textContent='Back to station';back.onclick=()=>go(views.findIndex(v=>v[1]===groupOf(currentPanel)));instNav.append(back)}
 }
@@ -1253,7 +1357,7 @@ function free(){if(typeof immersive!=='undefined'&&immersive.active)immersive.ex
 cv.addEventListener('pointerdown',e=>{if(editMode&&startEditDrag(e))return;if(!editMode&&startPerformance(e))return;cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=true;prev=[e.clientX,e.clientY];if(pts.size===2){let a=[...pts.values()];pinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
 cv.addEventListener('pointermove',e=>{if(perfDrag&&perfDrag.pointer===e.pointerId){movePerformance(e);return}if(editDrag&&editDrag.pointer===e.pointerId){updateEditDrag(e);return}if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){let a=[...pts.values()],n=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinch)zoom((pinch-n)*.12);pinch=n;return}if(!prev)return;targetYaw=targetYaw-(e.clientX-prev[0])*.005;tiltView((e.clientY-prev[1])*.004);prev=[e.clientX,e.clientY];free()});
 function end(e){if(perfDrag&&perfDrag.pointer===e.pointerId){endPerformance(e);return}if(editDrag&&editDrag.pointer===e.pointerId){editDrag=null;saveLayout();updateEditUI();return}pts.delete(e.pointerId);prev=pts.size?[...pts.values()][0]:null;pinch=0;drag=!!pts.size}cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('wheel',e=>{e.preventDefault();if(!editMode||!planMode)zoom(clamp(e.deltaY*(e.deltaMode===1?12:1),-120,120)*.012)},{passive:false});
-document.querySelector('#minus').onclick=()=>zoom(5);document.querySelector('#plus').onclick=()=>zoom(-5);document.querySelector('#reset').onclick=()=>go(views.findIndex(v=>v[1]==="central"));addEventListener('keydown',e=>{if(e.key==='Escape'){if(!document.querySelector('#panel2d').hidden)closePanel();else go(views.findIndex(v=>v[1]==="central"));return}if(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement||editMode&&planMode||!document.querySelector('#panel2d').hidden)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){targetYaw=targetYaw+(e.key==='ArrowLeft'?-.13:.13);free()}if(e.key==='ArrowUp'||e.key==='ArrowDown'){tiltView(e.key==='ArrowUp'?.09:-.09);free()}});
+document.querySelector('#minus').onclick=()=>zoom(5);document.querySelector('#plus').onclick=()=>zoom(-5);document.querySelector('#reset').onclick=()=>go(views.findIndex(v=>v[1]==="central"));addEventListener('keydown',e=>{if(document.querySelector('#studioPosterDialog')?.open)return;if(e.key==='Escape'){if(!document.querySelector('#panel2d').hidden)closePanel();else go(views.findIndex(v=>v[1]==="central"));return}if(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement||editMode&&planMode||!document.querySelector('#panel2d').hidden)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){targetYaw=targetYaw+(e.key==='ArrowLeft'?-.13:.13);free()}if(e.key==='ArrowUp'||e.key==='ArrowDown'){tiltView(e.key==='ArrowUp'?.09:-.09);free()}});
 const controls=document.querySelector('#lightControls');['Left wash','Right wash','Front accent','Left uplighter','Right uplighter','Lounge lamp','Ceiling spots','LED strips','Sign backlight'].forEach((n,j)=>{let row=document.createElement('label');row.textContent=n;let c=document.createElement('input'),r=document.createElement('input');c.type='color';c.value=lightColors[j];c.setAttribute('aria-label',n+' colour');r.type='range';r.min=0;r.max=100;r.value=intensity[j]*100;r.setAttribute('aria-label',n+' intensity');c.oninput=()=>{lightColors[j]=c.value;dirty=true};r.oninput=()=>{intensity[j]=r.value/100;dirty=true};row.append(c,r);controls.append(row)});const lightingPanel=document.querySelector('#lights'),lightingButton=document.querySelector('#lightBtn');
 lightingButton.onclick=()=>{lightingPanel.hidden=!lightingPanel.hidden};
 document.querySelector('#closeLights').onclick=()=>{lightingPanel.hidden=true;lightingButton.focus()};
@@ -1343,9 +1447,9 @@ function frameEquipment(points,a,p,fovFit,close=false){
  setCamera(pos);targetYaw=a+2*Math.PI*Math.round((yaw-a)/(2*Math.PI));targetPitch=p;targetFov=fovFit;
 }
 function focusStation(id){
- const ids=id==='left'?['synth','sampler']:id==='right'?['microseq','drums']:['mix'];
+ const ids=id==='left'?['synth','sampler','pedalA']:id==='right'?['microseq','drums','pedalB']:['mix'];
  const gs=ids.map(id=>gear.find(g=>g.id===id));
- const points=gs.flatMap(g=>g.items.filter(o=>!o.hidden&&!o.stand&&o.p.every(p=>p[1]>.58)).flatMap(o=>o.p));
+ const points=gs.flatMap(g=>g.items.filter(o=>!o.hidden&&!o.stand&&(g.id.startsWith('pedal')||o.p.every(p=>p[1]>.58))).flatMap(o=>o.p));
  const a=-gs[0].a,p=id==='central'?-.025:(gs[0].tiltDeg-90)*Math.PI/180;
  if(id==='central'){
   // Keep the room composition independent of desk edits.
@@ -1354,7 +1458,7 @@ function focusStation(id){
  currentPanel=null;document.querySelector('#view').textContent=id==='left'?'SF Poly 12 / Sampler':id==='right'?'microSEQ / DSM9':'Drone Machine / Mixer';
  document.querySelector('#modeLabel').textContent='STATION VIEW';activeNav(id)
 }
-function focusPanel(id,g){if(!g)return;
+function focusPanel(id,g){if(!g)return;if(id==='pedalA'||id==='pedalB'){if(typeof immersive!=='undefined')immersive.exit(true);frameEquipment(g.items.filter(o=>!o.hidden).flatMap(o=>o.p),-g.a,-.68,55,false);currentPanel=id;activeNav(groupOf(id));document.querySelector('#view').textContent=panelTitles[id];window.sfPedals.open(id);return}
  window.sfChannelStrip?.focus(id);
  if(typeof immersive!=='undefined')immersive.exit(true);
  const side=['synth','microseq','drums','sampler'].includes(id);
@@ -1372,8 +1476,10 @@ function startPerformance(e){
  if(perfDrag&&e.pointerType==='touch'){const p=perfDrag;clearTimeout(p.timer);perfDrag=null;pts.set(p.pointer,[p.x,p.y]);return false}
  if(pts.size)return false;
  const [x,y]=pointerXY(e);
+ if(!e.ctrlKey&&!e.metaKey){const pedal=window.sfPedals?.controlAt(x,y);if(pedal){perfDrag={kind:'pedalControl',pointer:e.pointerId,x:e.clientX,y:e.clientY,pedal,moved:false};cv.setPointerCapture(e.pointerId);return true}}
+ if(window.studioPosters?.hit(x,y)){studioPosters.open();return true}
  const zone=listenHit(x,y);
- if(zone){if(zone.id===6)winter.open();else if(zone.id==='clock')hardware.openClock(x,zone);else if(zone.id==='media')hardware.load();else if(zone.id==='mediaPlay'||zone.id==='mediaPause')hardware.transport(zone.id==='mediaPlay');else selectFX(zone.id===modeFX&&[1,2,3].includes(zone.id)?0:zone.id);perfDrag={kind:'listening',pointer:e.pointerId,zone,y:e.clientY,value:+hardware.control(zone.id)?.value};cv.setPointerCapture(e.pointerId);return true}
+ if(zone){if(zone.id===6)winter.open();else if(zone.id==='clock')hardware.openClock(x,zone);else if(zone.id==='media')hardware.load();else if(zone.id==='mediaPlay'||zone.id==='mediaPause')hardware.transport(zone.id==='mediaPlay');else selectFX(zone.id);perfDrag={kind:'listening',pointer:e.pointerId,zone,y:e.clientY,value:+hardware.control(zone.id)?.value};cv.setPointerCapture(e.pointerId);return true}
  if(!e.ctrlKey&&!e.metaKey){let ep=view(exitAnchor);if(ep[2]>.1&&Math.hypot(...project(ep).map((v,i)=>v-[x,y][i]))<18){showExit();return true}for(const m of macroSlots){if(referenceRatios[m.panel])continue;let p=m.scribble.p.map(view);if(p.every(v=>v[2]>.1)){let q=p.map(project),d=q[1].map((v,i)=>v+q[2][i]-q[0][i]);if(insideQuad(x,y,[q[0],q[1],d,q[2]])){openAssign(m);return true}}}let pad=hitScope(x,y);if(pad){perfDrag={kind:'scope',pointer:e.pointerId,pad,x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);scopeAt(pad,x,y);return true}}
  const ref=referenceHit(x,y),c=ref?null:controlHit(x,y),hit=ref||unitHit(x,y),id=c?.panel||hit?.panel,g=c?.gear||hit?.g;
  if(e.ctrlKey||e.metaKey){if(id)openPanel(id);return !!id}
@@ -1383,12 +1489,12 @@ function startPerformance(e){
  if(e.pointerType==='touch'&&!c)perfDrag.timer=setTimeout(()=>{if(perfDrag&&!perfDrag.moved){const id=perfDrag.id;perfDrag=null;openPanel(id)}},600);
  return true
 }
-function movePerformance(e){let d=perfDrag;if(d.kind==='listening'){hardware.drag(d,e);return}if(d.kind==='scope'){scopeAt(d.pad,...pointerXY(e));return}let dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>6){d.moved=true;clearTimeout(d.timer)}if(!d.moved)return;
+function movePerformance(e){let d=perfDrag;if(d.kind==='pedalControl'){const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>4)d.moved=true;if(d.moved&&d.pedal.kind==='knob')window.sfPedals.dragControl(d.pedal,dx-dy);return}if(d.kind==='listening'){hardware.drag(d,e);return}if(d.kind==='scope'){scopeAt(d.pad,...pointerXY(e));return}let dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>6){d.moved=true;clearTimeout(d.timer)}if(!d.moved)return;
  if(d.kind==='casing'){let px=d.previousX??d.x,py=d.previousY??d.y;targetYaw-=(e.clientX-px)*.005;tiltView((e.clientY-py)*.004);d.previousX=e.clientX;d.previousY=e.clientY;free();return}
  if(d.c.type!=='button'){window.midiFocus?.select(d.c.panel);setControl(d.c,d.initial+(d.c.type==='fader'?-dy/110:(dx-dy)/180))}
 }
-function endPerformance(e){const d=perfDrag;clearTimeout(d.timer);perfDrag=null;if(d.kind==='listening')return;if(d.kind==='scope'){saveControls();return}if(d.moved)saveControls();if(e.type==='pointercancel')return;if(!d.moved){let now=Date.now();if(!d.c){focusPanel(d.id,d.g);lastTap=null;return}lastTap={id:d.id,time:now,x:e.clientX,y:e.clientY};if(d.c)window.midiFocus?.select(d.c.panel);if(d.c?.type==='button')activateButton(d.c);else if(d.c)showControl(d.c)}}
-function openPanel(id){window.midiFocus?.select(id);if(typeof immersive!=='undefined'&&immersive.active){if(immersive.active===id){immersive.full(id);return}immersive.exit(true)}if(id==="fx")return openLab();if(id==="synth")return openPoly();if(id==="drums")return openDrums();if(id==="sampler")return openSampler();openPanelId=id;panelOverlay.hidden=false;document.querySelector('#panelName').textContent=panelTitles[id];let parent=document.querySelector('#panelControls');parent.replaceChildren();if(referenceRatios[id]){let section=document.createElement('section');section.className='referencePanel';let im=document.createElement('img');im.src='instruments/'+id+'.webp';im.alt=panelTitles[id]+' original control panel';let note=document.createElement('p');note.textContent='Visual reference only — the full instrument engine has not yet been integrated.';section.append(im,note);parent.append(section);return}if(id==='fx')buildScopeEditors(parent);if(id==='drums')buildDrumEditor(parent);if(id==='synth'||id==='microseq')buildSynthEditor(parent,id);let groups=new Map();for(const c of controlList.filter(c=>c.panel===id&&c.drumStep===undefined&&c.patternIndex===undefined)){if(!groups.has(c.strip))groups.set(c.strip,[]);groups.get(c.strip).push(c)}
+function endPerformance(e){const d=perfDrag;clearTimeout(d.timer);perfDrag=null;if(d.kind==='pedalControl'){if(!d.moved&&e.type!=='pointercancel')window.sfPedals.tapControl(d.pedal);return}if(d.kind==='listening')return;if(d.kind==='scope'){saveControls();return}if(d.moved)saveControls();if(e.type==='pointercancel')return;if(!d.moved){let now=Date.now();if(!d.c){if(d.id.startsWith('pedal')&&window.sfPedals?.hit(d.id,...pointerXY(e)))return;if(typeof immersive==='undefined'||immersive.active!==d.id)focusPanel(d.id,d.g);lastTap=null;return}lastTap={id:d.id,time:now,x:e.clientX,y:e.clientY};if(d.c)window.midiFocus?.select(d.c.panel);if(d.c?.type==='button')activateButton(d.c);else if(d.c)showControl(d.c)}}
+function openPanel(id){if(id==='pedalA'||id==='pedalB')return window.sfPedals.open(id);window.midiFocus?.select(id);if(typeof immersive!=='undefined'&&immersive.active){if(immersive.active===id){immersive.full(id);return}immersive.exit(true)}if(id==="fx")return openLab();if(id==="synth")return openPoly();if(id==="drums")return openDrums();if(id==="sampler")return openSampler();if(id==="microseq")return openMikro();openPanelId=id;panelOverlay.hidden=false;document.querySelector('#panelName').textContent=panelTitles[id];let parent=document.querySelector('#panelControls');parent.replaceChildren();if(referenceRatios[id]){let section=document.createElement('section');section.className='referencePanel';let im=document.createElement('img');im.src='instruments/'+id+'.webp';im.alt=panelTitles[id]+' original control panel';let note=document.createElement('p');note.textContent='Visual reference only — the full instrument engine has not yet been integrated.';section.append(im,note);parent.append(section);return}if(id==='fx')buildScopeEditors(parent);if(id==='drums')buildDrumEditor(parent);if(id==='synth'||id==='microseq')buildSynthEditor(parent,id);let groups=new Map();for(const c of controlList.filter(c=>c.panel===id&&c.drumStep===undefined&&c.patternIndex===undefined)){if(!groups.has(c.strip))groups.set(c.strip,[]);groups.get(c.strip).push(c)}
  for(let [name,cs] of groups){let strip=document.createElement('section');strip.className='panelStrip';let h=document.createElement('h3');h.textContent=name;strip.append(h);for(const c of cs){let row=document.createElement('label');row.className='panelParam';row.textContent=c.name;if(c.slot!==undefined){let a=document.createElement('button');a.textContent='Assign macro '+(c.slot+1);a.onclick=()=>openAssign(c);row.append(a)}if(c.type==='button'){let b=document.createElement('button');b.textContent=controlValue(c);b.classList.toggle('on',!!c.value);b.onclick=()=>{activateButton(c);b.textContent=controlValue(c);b.classList.toggle('on',!!c.value)};row.append(b)}else{let r=document.createElement('input'),o=document.createElement('output');r.type='range';r.min=0;r.max=100;r.value=Math.round(c.value*100);r.setAttribute('aria-label',name+' '+c.name);o.textContent=controlValue(c);r.oninput=()=>{setControl(c,r.value/100);o.textContent=controlValue(c)};row.append(r,o)}strip.append(row)}parent.append(strip)}
 }
 function closePanel(){panelOverlay.hidden=true;openPanelId=null;dirty=true}
@@ -1405,45 +1511,70 @@ for(const [el,prop] of [[hs,'heightOffset'],[ts,'tiltDeg']]){el.addEventListener
 document.querySelector('#exportLayout').onclick=()=>{const data={version:7,room:{width:7.6,depth:11.9,height:4.30},seat:seat,layout:snapLayout(),units:'metres, radians, metres height offset, degrees tilt, upper tier height offset, upper tier tilt'};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Sound-Factory-layout-v7.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);editStatus.textContent='Layout exported. Send the JSON file back to me to share your exact arrangement.'}
 // Prototype audition: these are temporary Web Audio voices, not the finished instruments.
 const samplePreviewVoices=new Set();let audio=null,masterBus,sendBus,echo,wet,analyser,drumTimer=null,step=0,wooferFrames=[],scopeLast=0,assigning=null,exited=false;
-const modes=['Clean','Vinyl','Tape A','Tape B','Radio','Walkman'];
+const modes=['Clean','Vinyl','Tape A','Tape B','Radio','Personal stereo'];
 const panelFX=document.getElementById('listen'),tuneFM=document.getElementById('fmDial'),fxOpen=document.getElementById('fxOpen');
-let modeFX=0,chainFX,previewEnd=0;
+const listeningSources=new Set();let chainFX,previewEnd=0;
+const listeningOn=id=>listeningSources.has(id);
+const listeningAudible=id=>listeningOn(id)&&(id!==1||hardware.down);
+const listeningCount=()=>[...listeningSources].filter(listeningAudible).length;
 function buildListening(a){
  const gain=v=>{let n=a.createGain();n.gain.value=v;return n};
- const out=gain(1),dry=gain(1),wetFX=gain(0),d=a.createDelay(.1),lo=a.createBiquadFilter(),hp=a.createBiquadFilter(),drive=gain(1),sat=a.createWaveShaper(),flutter=gain(0),drop=gain(1),dip=gain(0),noise=gain(0),pops=gain(0),whine=gain(0);
- hp.type='highpass';lo.type='lowpass';lo.Q.value=.3;d.delayTime.value=.015;
- sat.curve=Float32Array.from({length:2049},(_,i)=>Math.tanh(i/1024-1));
+ const out=gain(1),dry=gain(1),wetFX=gain(1),units=[];
+ masterBus.connect(dry).connect(out);
  function osc(hz,node){let o=a.createOscillator();o.frequency.value=hz;o.connect(node);o.start();return o}
- const wow=osc(.65,flutter),tone=osc(800,whine);osc(4.7,dip);flutter.connect(d.delayTime);dip.connect(drop.gain);
- for(const [bus,rate] of [[noise,1],[pops,.00075]]){
- let b=a.createBuffer(1,a.sampleRate*5,a.sampleRate),v=b.getChannelData(0);
- for(let i=0;i<v.length;i++)v[i]=Math.random()<rate?Math.random()*2-1:0;
- const source=a.createBufferSource();source.buffer=b;source.loop=true;source.connect(bus);source.start();bus.connect(hp)}
- whine.connect(hp);masterBus.connect(dry);dry.connect(out);masterBus.connect(d);d.connect(drive);drive.connect(sat);sat.connect(hp);hp.connect(lo);lo.connect(drop);drop.connect(wetFX);
- chainFX={out,dry,wetFX,d,lo,hp,drive,flutter,drop,dip,noise,pops,whine,wow,tone};return out
+ for(let id=1;id<modes.length;id++){
+  const input=gain(0),level=gain(0),d=a.createDelay(.1),lo=a.createBiquadFilter(),hp=a.createBiquadFilter(),drive=gain(1),sat=a.createWaveShaper(),flutter=gain(0),drop=gain(1),dip=gain(0),noise=gain(0),pops=gain(0),whine=gain(0);
+  hp.type='highpass';lo.type='lowpass';lo.Q.value=.3;d.delayTime.value=.015;
+  sat.curve=Float32Array.from({length:2049},(_,i)=>Math.tanh(i/1024-1));
+  const wow=osc(.65,flutter),tone=osc(800,whine);osc(4.7,dip);flutter.connect(d.delayTime);dip.connect(drop.gain);
+  const buffer=a.createBuffer(1,a.sampleRate*8,a.sampleRate),v=buffer.getChannelData(0);
+  for(let i=0;i<v.length;i++)v[i]=Math.random()*2-1;
+  const source=a.createBufferSource();source.buffer=buffer;source.loop=true;source.connect(noise);source.start();noise.connect(hp);
+  if(id===1){
+   // A stylus produces short decaying clicks with occasional louder pops,
+   // not isolated one-sample impulses that disappear through the filters.
+   const b=a.createBuffer(1,a.sampleRate*12,a.sampleRate),samples=b.getChannelData(0);
+   for(let j=0;j<390;j++){
+    const start=Math.floor(Math.random()*(samples.length-600)),pop=j<45,amp=(pop?.40:.055)*(0.55+Math.random()*.95)*(Math.random()<.5?-1:1);
+    const decay=(pop?.0019:.00065)*a.sampleRate;
+    for(let i=0;i<Math.min(600,7*decay);i++)samples[start+i]+=amp*Math.exp(-i/decay)*(i===0?1:Math.cos(i*.38)*.7+(Math.random()-.5)*.6);
+   }
+   const click=a.createBufferSource();click.buffer=b;click.loop=true;click.connect(pops);pops.connect(hp);click.start();
+  }
+  masterBus.connect(input).connect(d).connect(drive).connect(sat).connect(hp);whine.connect(hp);hp.connect(lo).connect(drop).connect(level).connect(wetFX);
+  units[id]={input,level,d,lo,hp,drive,flutter,drop,dip,noise,pops,whine,wow,tone};
+ }
+ chainFX={out,dry,wetFX,units};return out
 }
 function refreshFX(){
  const f=chainFX;if(!f)return;
- const [bass,high,wow,speed,hiss,drive,dip]=[[30,16000,0,1,0,1,0],[44,11400,.0004,.56,.0016,1.3,0],[55,8800,.0008,.84,.003,1.7,.01],[120,4250,.0029,1.26,.009,2.1,.18],[270,3200,0,1,.005,1.8,0],[235,2450,.004,1.65,.014,2.7,.29]][modeFX];
- let freq=+tuneFM.value,away=Math.min(1,...[89.4,94.2,98.6,103.1,106.7].map(x=>Math.abs(freq-x)*1.6)),radio=modeFX===4;
+ const count=listeningCount(),freq=+tuneFM.value,away=Math.min(1,...[89.4,94.2,98.6,103.1,106.7].map(x=>Math.abs(freq-x)*1.6));
  const set=(p,v)=>p.setTargetAtTime(v,audio.currentTime,.022);
  set(f.out.gain,+document.getElementById('ampLevel').value/100);
- set(f.wetFX.gain,modeFX?1/drive:0);hardware.adjust();
- set(f.hp.frequency,bass);set(f.lo.frequency,high);set(f.flutter.gain,wow);set(f.wow.frequency,speed);
- set(f.dip.gain,dip);set(f.drop.gain,1-dip);
- set(f.drive.gain,drive*(radio?1-.94*away:1));set(f.noise.gain,(modeFX===1&&!hardware.down?0:hiss)+(radio?.068*away:0));set(f.pops.gain,modeFX===1&&hardware.down?.085:0);
- set(f.tone.frequency,370+away*1450);set(f.whine.gain,radio?.007*Math.sin(away*Math.PI):0);
- document.getElementById('frequency').textContent=freq.toFixed(1)+' MHz'
+ f.units.forEach((unit,id)=>{
+  const [bass,high,wow,speed,hiss,drive,dip]=[[30,16000,0,1,0,1,0],[44,11400,.0004,.56,.0016,1.3,0],[55,8800,.0008,.84,.003,1.7,.01],[120,4250,.0029,1.26,.009,2.1,.18],[270,3200,0,1,.005,1.8,0],[235,2450,.004,1.65,.014,2.7,.29]][id];
+  const on=listeningAudible(id),radio=id===4;
+  set(unit.input.gain,on?1:0);set(unit.level.gain,on?1/(Math.max(1,count)*drive):0);
+  set(unit.hp.frequency,bass);set(unit.lo.frequency,high);set(unit.flutter.gain,wow);set(unit.wow.frequency,speed);
+  set(unit.dip.gain,dip);set(unit.drop.gain,1-dip);
+  set(unit.drive.gain,drive*(radio?1-.94*away:1));
+  set(unit.noise.gain,on?hiss+(radio?.068*away:0):0);set(unit.pops.gain,on&&id===1?.36:0);
+  set(unit.tone.frequency,370+away*1450);set(unit.whine.gain,on&&radio?.007*Math.sin(away*Math.PI):0);
+ });
+ hardware.adjust();document.getElementById('frequency').textContent=freq.toFixed(1)+' MHz'
 }
 function selectFX(i){
- if(['ampLevel','bass16','treble16','tune16'].includes(i)){if(i==='tune16')modeFX=4;i='amp'}
- hardware.cue(i);document.getElementById('sleigh').hidden=true;
- bootAudio();panelFX.hidden=false;if(i!=='amp')modeFX=i;
- fxOpen.textContent='Hi-Fi · '+modes[modeFX];
- document.querySelectorAll('[data-fx]').forEach(el=>{el.classList.toggle('active',+el.dataset.fx===modeFX);el.setAttribute('aria-pressed',+el.dataset.fx===modeFX)});
- document.getElementById('fmRow').hidden=modeFX!==4;refreshFX();updateStrip()
+ if(['ampLevel','bass16','treble16','tune16'].includes(i)){if(i==='tune16')listeningSources.add(4);i='amp'}
+ if(i===0)listeningSources.clear();
+ else if(Number.isInteger(i)&&i>0&&i<modes.length){if(listeningOn(i))listeningSources.delete(i);else listeningSources.add(i)}
+ document.getElementById('sleigh').hidden=true;
+ bootAudio();panelFX.hidden=false;
+ const active=[...listeningSources].map(i=>modes[i]);
+ fxOpen.textContent='Hi-Fi · '+(active.length===0?'Clean':active.length===1?active[0]:active.length+' active');
+ document.querySelectorAll('[data-fx]').forEach(el=>{const id=+el.dataset.fx,on=id===0?!active.length:listeningOn(id);el.classList.toggle('active',on);el.setAttribute('aria-pressed',on)});
+ document.getElementById('fmRow').hidden=!listeningOn(4);refreshFX();updateStrip()
 }
-for(let i=0;i<modes.length;i++){let b=document.createElement('button');b.textContent=modes[i];b.dataset.fx=i;b.onclick=()=>selectFX(i);document.getElementById('sources').append(b)}
+for(let i=0;i<modes.length;i++){let b=document.createElement('button');b.textContent=modes[i];b.dataset.fx=i;b.classList.toggle('active',i===0);b.setAttribute('aria-pressed',i===0);b.onclick=()=>selectFX(i);document.getElementById('sources').append(b)}
 fxOpen.onclick=()=>{if(!panelFX.hidden){panelFX.hidden=true;return}panelFX.hidden=false;document.getElementById('lights').hidden=true};
 document.getElementById('closeFX').onclick=()=>panelFX.hidden=true;
 document.getElementById('ampLevel').oninput=refreshFX;tuneFM.oninput=refreshFX;
@@ -1463,7 +1594,7 @@ function sweepRadio(zone,x){
 function listenClose(id){window.midiFocus?.select(id);panelFX.hidden=true;
  let unit=gear.find(g=>g.id===id);currentPanel=id==='hifi'?'hifi':null;window.sfChannelStrip?.focus(currentPanel);activeNav('sofa');
  frameEquipment(unit.items.flatMap(o=>o.p),id==='coffee'?Math.PI:-unit.a,id==='coffee'?-1.03:-.38,49);
- document.querySelector('#view').textContent=id==='coffee'?(look===6?'Coffee table':'Walkman'):'Hi-Fi'
+ document.querySelector('#view').textContent=id==='coffee'?(look===6?'Coffee table':'Personal stereo'):'Hi-Fi'
 }
 
 let studioOutput,studioEQ,audioGraphReady=false,audioError='';
@@ -1473,7 +1604,7 @@ function resumeStudioAudio(){
 }
 function bootAudio(){if(!audioGraphReady){
  if(audio){try{audio.close().catch(()=>{})}catch{}}
- audio=new (window.AudioContext||window.webkitAudioContext)();
+ audio=new (window.AudioContext||window.webkitAudioContext)({latencyHint:"balanced"});
  audio.addEventListener('statechange',()=>window.refreshStudioAudioStatus?.());
 masterBus=audio.createGain();masterBus.gain.value=.45;sendBus=audio.createGain();echo=audio.createDelay(1.5);echo.delayTime.value=.32;wet=audio.createGain();wet.gain.value=.3;sendBus.connect(echo);echo.connect(wet);analyser=audio.createAnalyser();analyser.fftSize=256;const fxOut=buildListening(audio);refreshFX();studioOutput=audio.createGain();studioEQ=audio.createBiquadFilter();studioEQ.type='highshelf';studioEQ.frequency.value=2200;
 wireDesk(audio,fxOut);studioEQ.connect(studioOutput);meterTap(audio,studioOutput,meterRows[9]);studioOutput.connect(analyser);analyser.connect(audio.destination);audioGraphReady=true;audioError=""}resumeStudioAudio();window.refreshStudioAudioStatus?.();return audio}
@@ -1522,7 +1653,7 @@ function studioTick(t){if(studioMix.mode==='idle')return;if(studioMix.mode==='re
  if(changed.size)dirty=true;
 }
 try{let s=JSON.parse(localStorage.getItem('sf-controls-v6')||'{}');if(Array.isArray(s.drumPatterns)&&s.drumPatterns.length===4){for(let i=0;i<4;i++)if(s.drumPatterns[i]?.length===9)for(let j=0;j<9;j++)if(s.drumPatterns[i][j]?.length===16)drumPatterns[i][j]=s.drumPatterns[i][j].map(Boolean)}drumPattern=Number.isInteger(s.drumPattern)?clamp(s.drumPattern,0,3):0;refreshDrum();Object.assign(synthState.synth,s.state?.synth||{});Object.assign(synthState.microseq,s.state?.microseq||{});for(const [id,slot,n] of s.macros||[]){const c=macroSlots.find(c=>c.panel===id&&c.slot===slot);if(c&&synthParams.includes(n)){c.name=n;c.scribble.txt=n;c.value=synthState[id][n]??.5}}for(const [id,v] of s.values||[]){let c=controlList.find(c=>c.id===id);if(c)c.value=clamp(v,0,1)}for(let i=0;i<xyPads.length;i++)if(s.pads?.[i])Object.assign(xyPads[i],s.pads[i]);gear.forEach(moveGeometry);xyPads.forEach(p=>setXY(p,p.x,p.y));}catch(e){console.warn(e)}
-let wasMoving=false;function scopeTick(t){studioTick(t);if(t-scopeLast>45){scopeLast=t;if(analyser&&audio.state==='running'&&studioGraphics.ambientAllowed()){let a=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(a);let amp=Math.min(1,(a[1]+a[2]+a[3])/400);if(amp>.005||wasMoving){for(const group of wooferParts)for(const o of group){let g=o.gear,offset=amp*.003*Math.sin(t*.07);o.p=o.base.map(v=>worldGear(g,[v[0]+offset*Math.sin(g.originA),v[1],v[2]+offset*Math.cos(g.originA)]))}geometryRevision++;studioGraphics.markAmbient()}wasMoving=amp>.005}for(const p of xyPads){if(!p.playing||p.gesture.length<2)continue;let speed=controlList.find(c=>c.strip==='Gesture scopes'&&c.name==='Speed')?.value??.5,soft=controlList.find(c=>c.strip==='Gesture scopes'&&c.name==='Soften')?.value??.5,period=Math.max(200,p.gesture.at(-1)[2]);let pos=((t-p.start)*(.25+speed*3.5))%period;let j=p.gesture.findIndex(v=>v[2]>=pos);j=Math.max(1,j);let a=p.gesture[j-1],b=p.gesture[j],r=clamp((pos-a[2])/Math.max(1,b[2]-a[2]),0,1);let x=a[0]+(b[0]-a[0])*r,y=a[1]+(b[1]-a[1])*r;setXY(p,p.x+(x-p.x)*(1-soft*.85),p.y+(y-p.y)*(1-soft*.85))}}requestAnimationFrame(scopeTick)}requestAnimationFrame(scopeTick);
+let wasMoving=false;function scopeTick(t){studioTick(t);if(t-scopeLast>45){scopeLast=t;if(analyser&&audio.state==='running'&&studioGraphics.high&&studioGraphics.ambientAllowed()){let a=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(a);let amp=Math.min(1,(a[1]+a[2]+a[3])/400);if(amp>.005||wasMoving){for(const group of wooferParts)for(const o of group){let g=o.gear,offset=amp*.003*Math.sin(t*.07);o.p=o.base.map(v=>worldGear(g,[v[0]+offset*Math.sin(g.originA),v[1],v[2]+offset*Math.cos(g.originA)]))}geometryRevision++;studioGraphics.markAmbient()}wasMoving=amp>.005}for(const p of xyPads){if(!p.playing||p.gesture.length<2)continue;let speed=controlList.find(c=>c.strip==='Gesture scopes'&&c.name==='Speed')?.value??.5,soft=controlList.find(c=>c.strip==='Gesture scopes'&&c.name==='Soften')?.value??.5,period=Math.max(200,p.gesture.at(-1)[2]);let pos=((t-p.start)*(.25+speed*3.5))%period;let j=p.gesture.findIndex(v=>v[2]>=pos);j=Math.max(1,j);let a=p.gesture[j-1],b=p.gesture[j],r=clamp((pos-a[2])/Math.max(1,b[2]-a[2]),0,1);let x=a[0]+(b[0]-a[0])*r,y=a[1]+(b[1]-a[1])*r;setXY(p,p.x+(x-p.x)*(1-soft*.85),p.y+(y-p.y)*(1-soft*.85))}}requestAnimationFrame(scopeTick)}requestAnimationFrame(scopeTick);
 </script><section id="polyRoom" inert><nav><button id="returnPoly">‹ Studio</button><span id="liveState">Loading SF Poly 12…</span><button class="midiLink">MIDI</button><button onclick="closePoly();openDrums()">DS-9</button><button id="polyMixer">Mixer</button><button id="polyStop">Panic</button></nav><iframe id="polyFrame" title="SF Poly 12 synthesizer" allow="autoplay; midi"></iframe></section><dialog id="liveBox"><h2>Live input · Channel 9</h2><p>Use headphones before monitoring to avoid feedback. Choose a stereo interface or a microphone.</p><select id="liveDevice" aria-label="Audio input"><option value="">Default audio input</option></select><p id="liveStatus" role="status">Disconnected</p><button id="liveConnect">Connect</button> <button id="listenLive" disabled>Monitor off</button> <button id="doneLive">Done</button></dialog><dialog id="midiBox" aria-labelledby="inputTitle"><h2 id="inputTitle">Studio MIDI routing</h2>
 <label>Controller<select id="inputDevice"></select></label>
 <label>Receive channel<select id="inputChannel"></select></label>
@@ -1542,4 +1673,10 @@ let wasMoving=false;function scopeTick(t){studioTick(t);if(t-scopeLast>45){scope
 <button id="sampleStop" disabled>Stop all</button>
 <button onclick="closeSampler();openPoly()">Poly 12</button><button onclick="closeSampler();openDrums()">DS-9</button>
 </nav><iframe id="sampleFrame" title="GMC-9000 sampler" allow="autoplay; midi; microphone"></iframe></section>
-<script src="live.js"></script><script>hardware.init()</script><script src="studio-fx.js"></script><script src="immersive.js"></script><script src="midi-focus.js"></script><script src="edge-menus.js"></script><script src="windows.js"></script><script src="channel-strip.js"></script><script type="module" src="sync.js"></script></body></html>
+<section id="mikroRoom" inert><nav>
+<button onclick="closeMikro()">‹ Studio</button><span id="mikroState" role="status">Loading mikroSEQ…</span><small id="mikroSource" style="color:#bebaca">Checking GitHub…</small>
+<button class="midiLink">MIDI</button><button id="mikroSync" aria-pressed="false" disabled>Clock · Internal</button>
+<button onclick="closeMikro();focusPanel('mix',gear.find(g=>g.id==='mix'))">Mixer</button><button id="mikroStop" disabled>Stop</button>
+</nav><iframe id="mikroFrame" title="GRIMISS mikroSEQ synthesizer and sequencer" allow="autoplay; midi"></iframe></section>
+<style>#mikroRoom nav{flex-wrap:wrap}#mikroState{color:#8edfc5}#mikroSync[aria-pressed=true]{background:#265e50}</style>
+<script src="pedalboards.js"></script><script src="live.js"></script><script src="mikroseq-studio.js"></script><script>hardware.init()</script><script src="studio-fx.js"></script><script src="immersive.js"></script><script src="midi-focus.js"></script><script src="edge-menus.js"></script><script src="windows.js"></script><script src="posters.js"></script><script src="channel-strip.js"></script><script>window.sfPerformance.mode(studioGraphics.quality)</script><script type="module" src="sync.js"></script><script type="module" src="mikroseq/sync.js"></script></body></html>

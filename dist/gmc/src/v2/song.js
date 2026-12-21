@@ -412,14 +412,12 @@ export class SongController {
     async pause() {
         if (!this.playing) return;
         if (this.paused) {
-            await engine.context.resume();
-            engine.status = "playing";
+            const dt = await engine.resumeStudioPause(); this.started += dt; this.boundary += dt; this.automationStart += dt;
             this.ui.app.midi.timeline.play();
             this.paused = false;
         } else {
             this.ui.app.midi.timeline.pause();
-            await engine.context.suspend();
-            engine.status = "paused";
+            await engine.pause();
             this.paused = true;
         }
     }

@@ -22,12 +22,13 @@ const hardware=(()=>{
  }
  const api={
  down:false,ownsDrums:false,
- vertices(v){
+ vertices(v,ranges){
   for(const {o} of moving){
-   let k=o.offset;if(k==null)continue;
+   let k=o.offset;if(k==null)continue;const start=k;let changed=false;
    for(let j=1;j<o.p.length-1;j++)for(const p of [o.p[0],o.p[j],o.p[j+1]]){
-    v[k]=p[0];v[k+1]=p[1];v[k+2]=p[2];k+=8
+    if(v[k]!==Math.fround(p[0])||v[k+1]!==Math.fround(p[1])||v[k+2]!==Math.fround(p[2]))changed=true;v[k]=p[0];v[k+1]=p[1];v[k+2]=p[2];k+=8
    }
+   if(changed)ranges?.push([start,k])
   }
  },
  clock(t){
@@ -131,26 +132,39 @@ const hardware=(()=>{
 
  },
  tick(t){
-  if(!player||t-last<40)return;
-  const dt=Math.min(.09,(t-last)/1000);last=t;
-  const oldArm=arm;
-  if(modeFX===1||arm>0){
-   angle+=dt*3.49;arm=clamp(arm+(modeFX===1?dt:-dt)/1.35,0,1);
-   if(api.down!==(arm===1)){api.down=arm===1;refreshFX()}
-  }else if(modeFX===2||modeFX===3)tape[modeFX]+=dt*2.7;
-  else return;
-  if(studioGraphics.ambientAllowed()||oldArm!==arm)update(true)
+  if(!player||t-last<70)return;
+  // Advance every transport against elapsed wall time, even while the GPU
+  // has paused nonessential room animation. Multiple decks can run together.
+  const dt=last?Math.min(.5,(t-last)/1000):0;last=t;
+  const oldArm=arm,vinyl=listeningOn(1),spinning=vinyl||arm>0;
+  if(spinning){
+   angle=(angle+dt*3.49)%(2*Math.PI);
+   arm=clamp(arm+(vinyl?dt:-dt)/1.35,0,1);
+   const down=vinyl&&arm===1;
+   if(api.down!==down){api.down=down;refreshFX()}
+  }
+  let movingNow=spinning;
+  for(const id of [2,3])if(listeningOn(id)){tape[id]+=dt*2.7;movingNow=true}
+  if(!movingNow&&oldArm===arm)return;
+  const rack=gear.find(g=>g.id==='hifi'),p=rack&&view([rack.x,.85,rack.z]);
+  const near=!!p&&p[2]>.1&&p[2]<5&&Math.abs(p[0]/p[2])<1.6;
+  if(studioGraphics.ambientAllowed()||near||oldArm!==arm){
+   update(true);
+   // Mechanical transports are essential visual feedback while the Hi-Fi
+   // is in view. The renderer still throttles the frame rate for audio.
+   if(near||oldArm!==arm)dirty=true;
+  }
  },
  control(id){return el(id==='tune16'?'fmDial':id)},
  drag(d,e){
   if(d.zone.id===4){
+   if(!listeningOn(4))selectFX(4);
    const xs=d.zone.screen.map(p=>p[0]),u=(pointerXY(e)[0]-Math.min(...xs))/(Math.max(...xs)-Math.min(...xs));
    tuneFM.value=88+20*clamp((u-.184)/.406,0,1);refreshFX()
   }else if(['ampLevel','bass16','treble16','tune16'].includes(d.zone.id)){
    const n=api.control(d.zone.id);n.value=d.value+(d.y-e.clientY)*(n.max-n.min)/145;refreshFX()
   }
  },
- cue(i){if(i!==1&&i!=='amp')api.down=false},
  amp(a,node){
   low=a.createBiquadFilter();high=a.createBiquadFilter();
   low.type='lowshelf';low.frequency.value=180;high.type='highshelf';high.frequency.value=4200;
@@ -159,7 +173,7 @@ const hardware=(()=>{
  adjust(){
   if(!player)return;
   for(const [node,id] of [[low,'bass16'],[high,'treble16']])if(node)node.gain.setTargetAtTime(+el(id).value,audio.currentTime,.015);
-  const on=modeFX===4;
+  const on=listeningOn(4);
   dialText.txt=on?Number(tuneFM.value).toFixed(1):'– – –';
   const col=on?'#76fadd':'#284239';
   if(lights[0].c!==col){for(const o of lights)o.c=col;geometryRevision++}
@@ -208,33 +222,37 @@ function initClock(api,digits){
  <fieldset><legend>SYNC • Follow clock</legend>
  <label>DSM9 sequencer<input id="ds" type="checkbox"></label>
  <label>Poly 12 arpeggiator<input id="poly" type="checkbox"></label>
+ <label>mikroSEQ sequencer<input id="mikro" type="checkbox"></label>
  <label>Christmas bells<input id="bells" type="checkbox"></label>
  <label>MIDI out<select id="dest"><option value="">Off</option></select></label>
  </fieldset>
  <small id="state">Connect MIDI to list external clock devices.</small><p id="midiFocusClock" style="color:#f3be9c;font:13px monospace;margin:8px 0">MIDI TARGET · POLY 12</p>
  <footer><button id="link">Connect MIDI</button><button id="setup">MIDI settings</button><button id="run">Start</button></footer>`;
  document.body.append(dialog);
- const q=s=>dialog.querySelector(s), bpm=q('#tempo'),src=q('#source'),dest=q('#dest'),ds=q('#ds'),arp=q('#poly'),bells=q('#bells'),run=q('#run'),state=q('#state');
+ const q=s=>dialog.querySelector(s), bpm=q('#tempo'),src=q('#source'),dest=q('#dest'),ds=q('#ds'),arp=q('#poly'),micro=q('#mikro'),bells=q('#bells'),run=q('#run'),state=q('#state');
  let midi,input,output,running=false,timer,deadline,beats=0,stamp=0,oldSync=false;
  const syncKey='sf-mc01-follow-v1';
- let prefs={drums:true,poly:true};
+ let prefs={drums:true,poly:true,mikro:false};
  try{prefs={...prefs,...JSON.parse(localStorage.getItem(syncKey)||'{}')}}catch{}
- ds.checked=api.ownsDrums=!!prefs.drums;arp.checked=api.ownsPoly=!!prefs.poly;
- function remember(){try{localStorage.setItem(syncKey,JSON.stringify({drums:ds.checked,poly:arp.checked}))}catch{}}
+ ds.checked=api.ownsDrums=!!prefs.drums;arp.checked=api.ownsPoly=!!prefs.poly;micro.checked=api.ownsMikro=!!prefs.mikro;mikroClockUI(api.ownsMikro);
+ function remember(){try{localStorage.setItem(syncKey,JSON.stringify({drums:ds.checked,poly:arp.checked,mikro:micro.checked}))}catch{}}
  api.drumReady=()=>{if(api.ownsDrums){drumApi.sync(true);drumSync.disabled=true;drumSync.setAttribute('aria-pressed','true');drumSync.textContent='Clock · MC-01'}};
  api.polyReady=()=>{if(api.ownsPoly)liveSynth.studioClock(true)};
+ api.mikroReady=()=>{mikroClockUI(api.ownsMikro);if(api.ownsMikro){mikroApi.setTempo(tempo());if(running)mikroClock(250,performance.now(),input?undefined:tempo())}};
  // Instrument play starts a free-running clock, not all other transports.
  api.ensureClock=()=>{if(!running&&!input)start(250,true)};
 
  function display(n){
+  if(api.ownsMikro)mikroApi?.setTempo(n);
   digits.txt=q('output').textContent=String(Math.round(n)).padStart(3,'0');dirty=true;
   if(bells.checked){winter.speed.value=n;winter.speed.oninput()}
  }
  const tempo=()=>+bpm.value;
  let scheduledTempo=tempo(),lastTick=0,lastPump=0,horizon=140;
- function pulse(code,time,targets={drums:api.ownsDrums,poly:api.ownsPoly,out:true}){
+ function pulse(code,time,targets={drums:api.ownsDrums,poly:api.ownsPoly,mikro:api.ownsMikro,out:true}){
   const n=input?undefined:tempo();
   if(targets.drums)drumApi?.midi(code,time,n);
+  if(targets.mikro)mikroClock(code,time,n);
   if(targets.poly)liveSynth?.studioPulse?.({data:[code],timeStamp:time,studioBpm:n});
   if(targets.out&&output?.state==='connected'&&(code!==248||time>=performance.now()-50))output.send([code],Math.max(performance.now(),time));
   if(code===248&&input&&beats++%24===0){
@@ -271,7 +289,7 @@ function initClock(api,digits){
   else if(n===248&&running)pulse(n,e.timeStamp)
  }
  function ready(){
-  ds.disabled=!drumApi;arp.disabled=!liveSynth?.studioPulse;
+  ds.disabled=!drumApi;arp.disabled=!liveSynth?.studioPulse;micro.disabled=!mikroApi;
   bells.disabled=look!==6;
   if(bells.disabled&&bells.checked){winter.stop();bells.checked=false}
  }
@@ -303,6 +321,12 @@ function initClock(api,digits){
   api.ownsPoly=arp.checked;remember();liveSynth.studioClock(arp.checked);
   if(arp.checked&&running)pulse(250,input?performance.now():deadline,{poly:true})
  };
+ api.setMikroSync=enabled=>{
+  if(!mikroApi)return;micro.checked=api.ownsMikro=!!enabled;remember();mikroClockUI(enabled);
+  if(enabled){mikroApi.setTempo(tempo());if(running)mikroClock(250,input?performance.now():Math.max(performance.now(),deadline),input?undefined:tempo())}
+  else mikroClock(252,performance.now());
+ };
+ micro.onchange=()=>api.setMikroSync(micro.checked);
  bells.onchange=()=>{winter.stop();display(tempo());if(bells.checked&&running)winter.play()};
  run.onclick=()=>running?stop():start();
  q('#link').onclick=async()=>{

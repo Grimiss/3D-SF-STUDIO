@@ -10,7 +10,8 @@ function strip(i,source,out){
 function inputBus(i){
  if(inputs[i])return inputs[i];
  const input=inputs[i]=audio.createGain(),dry=audio.createGain(),send=audio.createGain();
- strip(i,input,dry).connect(send);send.connect(sendBus);dry.connect(masterBus);
+ // The stereo send taps the EQ/pan output BEFORE the dry channel fader.
+ strip(i,window.sfPedals.insert(audio,i,input),dry);strips[i].pan.connect(send);send.connect(sendBus);dry.connect(masterBus);
  Object.assign(strips[i],{dry,send});updateStrip();return input
 }
 function wireDesk(a,out){
@@ -34,7 +35,7 @@ function updateStrip(){
  const sourceSolo=meterRows.filter((r,i)=>i<5||i===8).some(r=>r.solo.value);
  const solo=i=>meterRows[i].solo.value;
  const amount=i=>meterRows[i].mute.value?0:meterRows[i].level.value;
- const hi=modeFX?amount(6)*Math.min(1,2*mixParam('HI-FI','Depth')):0;
+ const hi=listeningCount()?amount(6)*Math.min(1,2*mixParam('HI-FI','Depth')):0;
  const sat=amount(7);
  set(studioOutput.gain,m.mute.value?0:2*m.level.value);
  set(studioEQ.gain,(mixParam('MASTER','Tone')-.5)*24);
@@ -52,9 +53,11 @@ function updateStrip(){
  strips.forEach(({level,pan,tone,dry,send},i)=>{
   let v=amount(i)*2;
   if(i<5||i===8){
-   if(sourceSolo&&!solo(i))v=0;
-   set(dry.gain,solo(5)?0:1);set(send.gain,fxLabOn?mixParam(ch[i],'FX Send'):mixParam(ch[i],'FX Send')**2*.8)
-  }else if(i===6){set(strips[6].wetTrim.gain,modeFX?Math.min(1,2*mixParam('HI-FI','Depth')):0);v=amount(6)}
+   const channelOn=!meterRows[i].mute.value&&(!sourceSolo||solo(i));
+   if(!channelOn)v=0;
+   const sendAmount=mixParam(ch[i],'FX Send');
+   set(dry.gain,solo(5)?0:1);set(send.gain,channelOn?(fxLabOn?sendAmount:sendAmount**2*.8):0);
+  }else if(i===6){set(strips[6].wetTrim.gain,listeningCount()?Math.min(1,2*mixParam('HI-FI','Depth')):0);v=amount(6)}
   else if(i===7)v=sat;
   set(level.gain,v);set(pan.pan,2*mixParam(ch[i],'Pan')-1);
   set(tone.gain,(mixParam(ch[i],'Tone')-.5)*24)
@@ -287,6 +290,12 @@ drumSync.onclick=()=>{
 
 const sampleRoom=document.getElementById('sampleRoom'),sampleFrame=document.getElementById('sampleFrame');
 let sampleApi=null,sampleSource=null;
+const samplerModules=new WeakMap();
+function samplerWorklet(url){
+ const ctx=bootAudio();let task=samplerModules.get(ctx);
+ if(!task){task=ctx.audioWorklet.addModule(url).catch(e=>{samplerModules.delete(ctx);throw e});samplerModules.set(ctx,task)}
+ return task;
+}
 function openSampler(){
  if(editMode)return;
  window.midiFocus?.select('sampler');
@@ -298,6 +307,8 @@ function closeSampler(){
 }
 Object.assign(window.sfAudio,{
  leaveSampler:closeSampler,
+ samplerBus:()=>{bootAudio();return inputBus(2)},
+ samplerWorklet,
  samplerLoaded(api){sampleApi=api;document.getElementById('sampleStop').disabled=false},
  samplerFeed(stream){
    const ctx=bootAudio();

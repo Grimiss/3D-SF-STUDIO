@@ -24,7 +24,7 @@
   // Respect existing close/cleanup handlers for dialogs, including close events.
   function enhance(){
    for(const d of doc.querySelectorAll('dialog[open]')){
-    if(d.id==='mc16')continue; // existing dedicated top-right X
+    if(d.id==='mc16'||d.id==='sfPedalDialog')continue; // existing dedicated top-right X
     addClose(d,()=>d.close())
    }
    for(const frame of doc.querySelectorAll('iframe'))if(!frame.dataset.sfWindowsBound){
@@ -61,17 +61,34 @@
   const shade=q(id),card=shade.querySelector('.dialogCard');addClose(card,()=>q(cancel).click());
   shade.addEventListener('click',e=>{if(e.target===shade)q(cancel).click()})
  }
- let priorFloating=[],priorImmersive=null,priorLab=false;
- document.addEventListener('pointerdown',()=>{priorFloating=floating.filter(([id])=>!q(id).hidden).map(([id])=>id);priorImmersive=immersive.active;priorLab=labFull},true);
+ let priorFloating=[],priorImmersive=null,priorLab=false,priorCanvasInside=false,priorPoint=null;
+ document.addEventListener('pointerdown',e=>{
+  priorFloating=floating.filter(([id])=>!q(id).hidden).map(([id])=>id);priorImmersive=immersive.active;priorLab=labFull;priorCanvasInside=false;priorPoint=[e.clientX,e.clientY];
+  // Native 3D surfaces (especially the mixer) are canvas controls, not
+  // iframes. Do not treat their controls or faceplate as an outside click.
+  if(priorImmersive&&e.target===cv){
+   const [x,y]=pointerXY(e),ref=referenceHit(x,y),control=controlHit(x,y),unit=unitHit(x,y);
+   priorCanvasInside=ref?.panel===priorImmersive||control?.panel===priorImmersive;
+   if(!priorCanvasInside&&!ref){
+    if(priorImmersive==='mix'){
+     // The desk's bounding box includes empty space above and beside its sloping face.
+     priorCanvasInside=gear.find(g=>g.id==='mix')?.items.some(o=>{
+      if(o.hidden||o.stand||o.p.length<3)return false;
+      const p=clip(o.p.map(view));return p.length>=3&&insideQuad(x,y,p.map(project));
+     });
+    }else priorCanvasInside=unit?.panel===priorImmersive;
+   }
+  }
+ },true);
  document.addEventListener('click',e=>{
-  for(const [id,close,exempt] of floating){const target=q(id);if(priorFloating.includes(id)&&!target.hidden&&!target.contains(e.target)&&!exempt.some(x=>q(x)?.contains(e.target)))q(close).click()}
+  for(const [id,close,exempt] of floating){const target=q(id);if(priorFloating.includes(id)&&!target.hidden&&!target.contains(e.target)&&!exempt.some(x=>q(x)?.contains(e.target))&&!(id==='listen'&&e.target===cv&&listenHit(...pointerXY(e))))q(close).click()}
  },true);
  document.addEventListener('keydown',e=>{
   if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;
   for(const [id,close] of [...shades,...floating])if(!q(id).hidden){q(close).click();e.preventDefault();e.stopImmediatePropagation();return}
  },true);
  // Full-screen editors have no outside area; X is always provided in the nav.
- for(const [id,close] of [['polyRoom',closePoly],['drumRoom',closeDrums],['sampleRoom',closeSampler]]){
+ for(const [id,close] of [['polyRoom',closePoly],['drumRoom',closeDrums],['sampleRoom',closeSampler],['mikroRoom',closeMikro]]){
   const room=q(id),nav=room.querySelector('nav');nav.append(make(document,close,'Close instrument editor'));
  }
  const closePanelButton=q('closePanel');closePanelButton.textContent='×';closePanelButton.classList.add('sf-window-close');closePanelButton.setAttribute('aria-label','Close instrument panel');
@@ -83,5 +100,5 @@
   if(priorLab&&labFull&&immersive.active!=='fx'&&!labPlane.contains(e.target)&&!fxClose.contains(e.target)&&e.target===cv)closeLab()
  },true);
  // An immersive editor occupies its instrument face, not the entire room.
- document.addEventListener('click',e=>{if(priorImmersive&&immersive.active===priorImmersive&&e.target===cv){q('immersiveReturn').click()}},true);
+ document.addEventListener('click',e=>{if(priorImmersive&&immersive.active===priorImmersive&&e.target===cv&&!priorCanvasInside&&priorPoint&&Math.hypot(e.clientX-priorPoint[0],e.clientY-priorPoint[1])<7){q('immersiveReturn').click()}},true);
 })();

@@ -12,7 +12,9 @@ function integrate(path,code){
     else edit(a,b);
   }
   if(path==='src/audio.ts'){
-    edit('new AudioContext()', 'window.parent.sfAudio.context()');
+    edit('const old=this.context;', 'this.outputGain?.disconnect();this.master?.disconnect();for(const n of this.trackBuses)n.disconnect();Object.values(this.fxInputs||{}).forEach(n=>n.disconnect());');
+    edit('const closing=old && old.state!=="closed" ? old.close().catch(()=>{}) : Promise.resolve();','const closing=Promise.resolve();');
+    edit('new AudioContext()',  'window.parent.sfAudio.context()');
     edit('gain.connect(c.destination)','gain.connect(window.parent.sfAudio.drums())');
   }
   if(path==='src/kit-builder.ts')edit('s.connect(this.engine.context!.destination)','s.connect(window.parent.sfAudio.drums())');
@@ -23,6 +25,9 @@ function integrate(path,code){
   }
   if(path==='src/sequencer.ts'){
     edit('this.tick++;','this.tick++;if(this.external)break;');
+    edit('c.currentTime + 0.12','c.currentTime + 0.22');
+    edit('const t = this.next;','const t = this.next;const late=t<c.currentTime-.035;if(late)window.parent.sfPerformance?.late();');
+    edit('if (state && this.laneEnabled','if (!late && state && this.laneEnabled');
     edit('async play() {',`external=false; pulses=0; transportId=0;
     clock(time, bpm) {
         if (!this.external) return;
@@ -32,7 +37,7 @@ function integrate(path,code){
             const now = this.engine.context.currentTime;
             const delay = Number.isFinite(time) ? (time - window.parent.performance.now()) / 1000 : 0;
             this.next = now + Math.max(.006, delay) + (this.tick % 2 ? 15 * this.swing / this.bpm : 0);
-            if (delay < -.12) { this.tick++; return; }
+            if (delay < -.12) { this.tick++; window.parent.sfPerformance?.late();return; }
             this.schedule();
         }
     }
@@ -42,6 +47,10 @@ function integrate(path,code){
     edit('while (this.next <','while (this.external || this.next <');
     edit('pause() {','pause() {this.transportId++;');
   }
+  if(path==='src/audio/engine.js')edit("    const levels = [p.levelP5, p.levelP6, p.levelJuno];\n    const enabled = [p.enableP5, p.enableP6, p.enableJuno];\n    const total = enabled.reduce((sum,on,i)=>sum+(on>=0.5?levels[i]*levels[i]:0),0);","    const levels = this._sfLevels ||= new Float64Array(3);\n    const enabled = this._sfEnabled ||= new Float64Array(3);\n    levels[0]=p.levelP5;levels[1]=p.levelP6;levels[2]=p.levelJuno;\n    enabled[0]=p.enableP5;enabled[1]=p.enableP6;enabled[2]=p.enableJuno;\n    const total=(enabled[0]>=.5?levels[0]*levels[0]:0)+(enabled[1]>=.5?levels[1]*levels[1]:0)+(enabled[2]>=.5?levels[2]*levels[2]:0);");
+  if(path==='src/audio/worklet.js')edit('% 16 === 0','% 32 === 0');
+  if(path==='src/app.js')edit("  for (const [k, v] of Object.entries(state.params)) {\n    params[k] = v;\n    update(k);\n  }\n  refreshSwitches();","  const show=parent.sfPerformance?.visible('synth')!==false;\n  for (const [k, v] of Object.entries(state.params)) {\n    params[k] = v;\n    if(show)update(k);\n  }\n  if(!show)return;\n  refreshSwitches();");
+  if(path==='src/motion.ts')edit('this.e.applyMotion();const p=this.panel;', "this.e.applyMotion();if(parent.sfPerformance?.visible('drums')===false){requestAnimationFrame(this.tick);return;}const p=this.panel;");
   return code;
 }
 

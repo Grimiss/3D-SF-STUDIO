@@ -277,7 +277,7 @@ export class MidiEditor {
     async perform(pad, velocity = 1, key = `pad:${pad}`, time) {
         await this.callbacks.ready();
         if (engine.context.state === "suspended") await engine.context.resume();
-        if (engine.status === "paused") this.timeline.play();
+        if (engine.status === "paused") { await engine.resumeStudioPause(); this.timeline.play(); }
         if (engine.status !== "playing") engine.status = "playing";
         const at = time ?? engine.context.currentTime;
         this.timeline.noteOn(key, pad, velocity, at);
@@ -295,8 +295,7 @@ export class MidiEditor {
     async play() {
         await this.callbacks.ready();
         if (this.store.state.playbackMode === "MIDI") {
-            if (engine.context.state === "suspended") await engine.context.resume();
-            engine.status = "playing";
+            if (engine.status === "paused") await engine.resumeStudioPause(); if (engine.context.state === "suspended") await engine.context.resume(); engine.status = "playing";
         } else await engine.play();
         this.timeline.play();
     }

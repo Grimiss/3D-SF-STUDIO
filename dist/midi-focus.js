@@ -2,11 +2,11 @@
 // Only channel messages already accepted by the selected studio input reach here.
 (() => {
  const key='sf-midi-focus-v19', names={synth:'Poly 12',drums:'DSM9',sampler:'GMC-9000',mix:'Mixing desk',fx:'FX Lab',master:'Mastering',hifi:'Hi-Fi',drone:'Drone Machine',microseq:'microSEQ'};
- const supported=['synth','drums','sampler','mix','fx','master','hifi'];
+ const supported=['synth','microseq','drums','sampler','mix','fx','master','hifi'];
  let settings={mode:'follow',locked:'synth',channels:Array(16).fill('synth'),maps:{}};
  try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&['follow','lock','fixed'].includes(saved.mode))settings={...settings,...saved}}catch{}
  let focused='synth',learn=null,saveTimer;
- const owners=new Map(),sustains=new Set(),pressed=new Map();
+ const owners=new Map(),sustains=new Set(),mikroSustains=new Set(),pressed=new Map();
  const persist=()=>{try{localStorage.setItem(key,JSON.stringify(settings))}catch{}};
  const targetFor=ch=>settings.mode==='fixed'?(settings.channels[ch]||'synth'):settings.mode==='lock'?settings.locked:focused;
  const status=()=>settings.mode==='fixed'?'Fixed channel routing':(names[targetFor(0)]||'No target')+(settings.mode==='lock'?' · Locked':'')+(!supported.includes(targetFor(0))?' · Visual only':'');
@@ -54,6 +54,7 @@
  }
  const polyParams={cutoff:'Filter cutoff',resonance:'Resonance',envAmount:'Filter envelope',filterA:'Filter attack',filterD:'Filter decay',filterS:'Filter sustain',filterR:'Filter release',ampA:'Amp attack',ampD:'Amp decay',ampS:'Amp sustain',ampR:'Amp release',volume:'Volume',tone:'Tone',mix1:'Oscillator 1',mix2:'Oscillator 2',mixSub:'Sub oscillator',mixNoise:'Noise',lfoRate:'LFO rate',lfoFilter:'LFO filter',delayMix:'Delay mix',reverbMix:'Reverb mix',chorusMix:'Chorus mix'};
  function descriptors(id){
+  if(id==='microseq')return rangeDescriptors(mikroFrame);
   if(id==='synth')return Object.entries(polyParams).map(([id,label])=>({id,label,kind:'range'}));
   if(id==='mix'||id==='master')return controlList.filter(c=>c.panel===id&&!c.detailOnly).map(c=>({id:c.id,label:c.strip+' · '+c.name,kind:c.type==='button'?'button':'range'}));
   if(id==='drums'||id==='sampler'){
@@ -95,6 +96,7 @@
   const step=Number(n.step)||.001;n.value=String(Math.min(hi,lo+Math.round(v*(hi-lo)/step)*step));n.dispatchEvent(new Event('input',{bubbles:true}));n.dispatchEvent(new Event('change',{bubbles:true}));
  }
  function apply(id,control,v,edge,noteKey,time){
+  if(id==='microseq'){if(control.startsWith('range:'))setRange(mikroFrame.contentDocument?.getElementById(control.slice(6)),v);return}
   if(id==='synth'){if(Object.hasOwn(polyParams,control))liveSynth?.set(control,v);return}
   if(id==='mix'||id==='master'){
    const c=controlList.find(c=>c.panel===id&&c.id===control);if(!c)return;
@@ -140,11 +142,14 @@
    const queue=owners.get(token),owner=queue?.shift();if(queue&&!queue.length)owners.delete(token);
    if(!owner)return true;
    if(owner.id==='sampler')sampleApi?.studioRelease?.(owner.key,time);
+   if(owner.id==='microseq'&&!owner.bound)mikroApi?.midi(data,port,time);
    return !owner.native;
   }
   if(type===176&&(n===120||n===123)){resetNotes();return false}
   if(type===176&&n===64){
+   if(v<64&&mikroSustains.delete(source)){mikroApi?.midi(data,port,time);return true}
    if(v<64&&sustains.delete(source))return false;
+   if(id==='microseq'){if(v>=64)mikroSustains.add(source);mikroApi?.midi(data,port,time);return true}
    if(id==='synth'){if(v>=64)sustains.add(source);return false}
    return true
   }
@@ -161,11 +166,12 @@
   const edgeKey=source+':'+id+':'+n,prev=pressed.get(edgeKey)||0,edge=noteOn||v>=64&&prev<64;
   if(type===176)pressed.set(edgeKey,v);
   const native=id==='synth'&&!binding;
-  if(noteOn){const queue=owners.get(token)||[],noteKey=token+':'+time+':'+queue.length;queue.push({id,native,key:noteKey});owners.set(token,queue);if(binding)apply(id,binding,v/127,true,noteKey,time);return !native}
+  if(noteOn){const queue=owners.get(token)||[],noteKey=token+':'+time+':'+queue.length;queue.push({id,native,bound:!!binding,key:noteKey});owners.set(token,queue);if(binding)apply(id,binding,v/127,true,noteKey,time);else if(id==='microseq')mikroApi?.midi(data,port,time);return !native}
   if(binding){apply(id,binding,v/127,edge,token,time);return true}
+  if(id==='microseq'){mikroApi?.midi(data,port,time);return true}
   return !native
  }
- function resetNotes(){for(const q of owners.values())for(const item of q)if(item.id==='sampler')sampleApi?.studioRelease?.(item.key,performance.now());owners.clear();sustains.clear();pressed.clear()}
+ function resetNotes(){for(const q of owners.values())for(const item of q)if(item.id==='sampler')sampleApi?.studioRelease?.(item.key,performance.now());owners.clear();sustains.clear();mikroSustains.clear();mikroApi?.stop();pressed.clear()}
  window.midiFocus={select(id){if(!Object.hasOwn(names,id))return;focused=id;refresh()},route,status,resetNotes,get mode(){return settings.mode}};
  document.querySelector('#polyReset').addEventListener('click',resetNotes);
  refresh();drawProfile();

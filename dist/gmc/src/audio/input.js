@@ -60,7 +60,7 @@ export class AudioInput {
         if (this.recording) return;
         let module = captureModules.get(engine.context);
         if (!module) {
-            module = engine.context.audioWorklet.addModule("./capture.js");
+            module = engine.context.audioWorklet.addModule(new URL("./capture.js", document.baseURI).href);
             captureModules.set(engine.context, module);
         }
         await module;

@@ -38,7 +38,7 @@ export class Sequencer {
             const now = this.engine.context.currentTime;
             const delay = Number.isFinite(time) ? (time - window.parent.performance.now()) / 1000 : 0;
             this.next = now + Math.max(.006, delay) + (this.tick % 2 ? 15 * this.swing / this.bpm : 0);
-            if (delay < -.12) { this.tick++; return; }
+            if (delay < -.12) { this.tick++; window.parent.sfPerformance?.late();return; }
             this.schedule();
         }
     }
@@ -60,8 +60,8 @@ export class Sequencer {
     schedule() {
         const c = this.engine.context;
         if (this.endTimer) return;
-        while(this.external || this.next < c.currentTime + 0.12){
-            const t = this.next;
+        while(this.external || this.next < c.currentTime + 0.22){
+            const t = this.next;const late=t<c.currentTime-.035;if(late)window.parent.sfPerformance?.late();
             this.queued = this.queued.filter((q)=>q.time >= c.currentTime);
             this.queued.push({
                 tick: this.tick,
@@ -87,7 +87,7 @@ export class Sequencer {
             pattern.forEach((l, i)=>{
                 const step = position(this.laneTick(this.tick), l.length);
                 const state = this.fill.step(i, l.steps[step], this.tick);
-                if (state && this.laneEnabled(this.tick, i) && isAudible(i, this.muted, this.solo)) this.engine.trigger(i, state, t, this.voices[i]);
+                if (!late && state && this.laneEnabled(this.tick, i) && isAudible(i, this.muted, this.solo)) this.engine.trigger(i, state, t, this.voices[i]);
                 this.onEvent({
                     type: "trigger",
                     time: t,

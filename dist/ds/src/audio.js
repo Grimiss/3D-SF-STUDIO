@@ -213,7 +213,7 @@ export class Engine {
     }
     async resetAudio() {
         this.silence();
-        this.outputGain?.disconnect();
+        this.outputGain?.disconnect();this.master?.disconnect();for(const n of this.trackBuses)n.disconnect();Object.values(this.fxInputs||{}).forEach(n=>n.disconnect());
         this.context = undefined;
         this.master = undefined;
         this.hat = undefined;
