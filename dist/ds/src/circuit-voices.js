@@ -1,3 +1,4 @@
+const sfCircuitCache=new WeakMap();
 export function circuitVoice(c, out, lane, state, time, v, model) {
     const nine = model === "909", pitch = 2 ** ((v.tune - .5) * 2), decay = 2 ** ((v.decay - .4) * 4), tone = 2 ** ((v.tone - .5) * 2);
     const open = state === 2, tau = [
@@ -12,7 +13,11 @@ export function circuitVoice(c, out, lane, state, time, v, model) {
         1.25
     ][lane] * decay;
     const length = Math.min(12, Math.max(.09, tau * 9 + .06)), sr = c.sampleRate;
-    const buffer = c.createBuffer(1, Math.ceil(length * sr), sr), data = buffer.getChannelData(0);
+    let bank=sfCircuitCache.get(c);if(!bank)sfCircuitCache.set(c,bank=new Map());
+    const key=[model,lane,state,v.tune,v.decay,v.tone].join('|');
+    let buffer=bank.get(key);
+    if(buffer){bank.delete(key);bank.set(key,buffer);}else{
+    buffer = c.createBuffer(1, Math.ceil(length * sr), sr); const data = buffer.getChannelData(0);
     let phase = 0, phase2 = 0, lo = 0, hi = 0, metalLo = 0, metalHi = 0, pcm = 0, pcmClock = 0, seed = Math.random() * 2147483647 | 0;
     const exp = (t, d)=>Math.exp(-t / Math.max(.0001, d));
     const a = (f)=>1 - Math.exp(-2 * Math.PI * Math.min(sr * .44, f) / sr);
@@ -98,6 +103,11 @@ export function circuitVoice(c, out, lane, state, time, v, model) {
         } else y = (.75 * Math.sin(2 * Math.PI * (nine ? 1900 : 2450) * pitch * t) + .17 * Math.sin(2 * Math.PI * 3100 * pitch * t)) * exp(t, tau * .45);
         data[n] = Math.tanh(y * (lane === 0 ? 2.5 : lane === 1 ? 2.1 : lane === 5 || lane === 8 ? 1.35 : 1.8)) / Math.tanh(1.5) * Math.min(1, t / .00035) * Math.min(1, (length - t) / .008);
     }
+        bank.set(key,buffer);
+        let bytes=0;for(const b of bank.values())bytes+=b.length*4;
+        while((bank.size>48||bytes>24*1024*1024)&&bank.size>1){const oldest=bank.keys().next().value;bytes-=bank.get(oldest).length*4;bank.delete(oldest);}
+    }
+    if(!out)return length;
     const source = c.createBufferSource();
     source.buffer = buffer;
     source.connect(out);

@@ -56,8 +56,9 @@ function updateStrip(){
    const channelOn=!meterRows[i].mute.value&&(!sourceSolo||solo(i));
    if(!channelOn)v=0;
    const sendAmount=mixParam(ch[i],'FX Send');
-   set(dry.gain,solo(5)?0:1);set(send.gain,channelOn?(fxLabOn?sendAmount:sendAmount**2*.8):0);
-  }else if(i===6){set(strips[6].wetTrim.gain,listeningCount()?Math.min(1,2*mixParam('HI-FI','Depth')):0);v=amount(6)}
+   set(dry.gain,solo(5)?0:1);set(send.gain,channelOn?(fxLabOn?2*sendAmount:sendAmount**2*.8):0);
+  }else if(i===5){v=fxLabOn?4*amount(5)**2:2*amount(5)}
+  else if(i===6){set(strips[6].wetTrim.gain,listeningCount()?Math.min(1,2*mixParam('HI-FI','Depth')):0);v=amount(6)}
   else if(i===7)v=sat;
   set(level.gain,v);set(pan.pan,2*mixParam(ch[i],'Pan')-1);
   set(tone.gain,(mixParam(ch[i],'Tone')-.5)*24)
@@ -266,7 +267,7 @@ function openDrums(){
  if(editMode)return;
  window.midiFocus?.select('drums');
  drumRoom.classList.add('open');drumRoom.inert=false;
- drumFrame.contentWindow.focus();bootAudio()
+ drumFrame.contentWindow.focus();bootAudio();drumApi?.prepare?.().catch(e=>console.warn('DSM9 preparation',e))
 }
 function closeDrums(){
  drumRoom.classList.remove('open');drumRoom.inert=true;drumFrame.blur();dirty=true

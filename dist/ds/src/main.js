@@ -1056,6 +1056,7 @@ controls();
 mountHardwareViewport(root);
 let lastBeat = 0, pulses = 0, pendingClock = [], starting = false, epoch = 0;
 window.parent.sfAudio.drumLoaded({
+    prepare: ()=>engine.unlock(),
     pad: (id)=>{const p=Array.from(document.querySelectorAll(".trigger-pad")).find(p=>Number(p.dataset.pad)===id);if(p)return hitPad(p);},
     stop: ()=>$("stop").click(),
     sync (enabled) {

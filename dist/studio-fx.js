@@ -224,7 +224,9 @@ async function loadLab(){
  const insert='fx-inserts-stage1.js';
  files[insert]=files[insert]
   .replace('r.dry.gain.value=1-mix;r.wet.gain.value=mix','r.dry.gain.value=0;r.wet.gain.value=mix')
-  .replace('[[r.dry,1-m],[r.wet,m]]','[[r.dry,0],[r.wet,m]]');
+  .replace('[[r.dry,1-m],[r.wet,m]]','[[r.dry,0],[r.wet,m]]')
+  .replace('const next=t.slots.map(s=>{','const firstWet=t.slots.findIndex(s=>s.algorithm&&s.enabled);const next=t.slots.map((s,j)=>{')
+  .replace('f.processor.set(!!t.mode&&s.enabled,s.parameters);','f.processor.set(!!t.mode&&s.enabled,s.parameters,j===firstWet);');
  // Disconnect legacy wet processing once the modern DSP has crossfaded in.
  // On processor failure reconnect the original input and output routes.
  const phase='fxlab-phase1.js';
@@ -239,20 +241,21 @@ async function loadLab(){
  files[phase]=park(files[phase],'legacy','modern','voices.map(v=>v.d)','smooth(legacy.gain,0,ctx,.06);','smooth(modern.gain,0,ctx,.06);');
  names.slice(0,6).forEach(inject);
  const library=f.SFFXLibrary,createEffect=library.create;
- // Wet-only DSP for each active stage; disabled stages pass the previous
- // processed signal along the serial rack without adding a parallel dry copy.
+ // First enabled stage is wet-only. Later stages blend the already-wet input
+ // with their effect, avoiding cascading MIX attenuation or reintroducing dry audio.
  library.create=(ctx,key,aux,host)=>{
   if(aux)return createEffect(ctx,key,true,host);
   const input=ctx.createGain(),output=ctx.createGain(),bypass=ctx.createGain(),wetStage=ctx.createGain();
   input.connect(bypass).connect(output);wetStage.connect(output);
-  bypass.gain.value=1;wetStage.gain.value=0;let proc=null,timer,signature='';
+  bypass.gain.value=1;wetStage.gain.value=0;let proc=null,timer,signature='',firstWet=true;
   const release=()=>{if(!proc)return;const old=proc;proc=null;try{input.disconnect(old.input)}catch{}try{old.output.disconnect(wetStage)}catch{}try{old.dispose()}catch(e){console.warn('Rack DSP disposal',e)}};
-  return {input,output,get status(){return proc?.status;},readMeter:()=>proc?.readMeter?.(),set(on,p){
-   const sig=JSON.stringify([on,p]);if(sig===signature)return;signature=sig;clearTimeout(timer);
+  return {input,output,get status(){return proc?.status;},readMeter:()=>proc?.readMeter?.(),set(on,p,first=firstWet){
+   firstWet=first;const sig=JSON.stringify([on,p,firstWet]);if(sig===signature)return;signature=sig;clearTimeout(timer);
    if(on&&!proc){try{proc=createEffect(ctx,key,true,host);input.connect(proc.input);proc.output.connect(wetStage)}catch(e){console.warn('Rack DSP creation',e);release();signature=''}}
-   if(proc)try{proc.set(on,p)}catch(e){console.warn('Rack DSP settings',e);release();signature=''}
+   if(proc)try{proc.set(on,{...p,MIX:100})}catch(e){console.warn('Rack DSP settings',e);release();signature=''}
    const now=ctx.currentTime,active=on&&!!proc;
-   bypass.gain.setTargetAtTime(active?0:1,now,.012);wetStage.gain.setTargetAtTime(active?1:0,now,.012);
+   const mix=Math.max(0,Math.min(1,Number(p.MIX??100)/100));
+   bypass.gain.setTargetAtTime(active?(firstWet?0:1-mix):1,now,.012);wetStage.gain.setTargetAtTime(active?mix:0,now,.012);
    if(!on&&proc){const old=proc;timer=setTimeout(()=>{if(old===proc)release()},350)}
   },dispose(){clearTimeout(timer);release();for(const n of [input,output,bypass,wetStage])n.disconnect();}};
  };

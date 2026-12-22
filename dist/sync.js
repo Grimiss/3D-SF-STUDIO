@@ -17,6 +17,15 @@ function integrate(path,code){
     edit('new AudioContext()',  'window.parent.sfAudio.context()');
     edit('gain.connect(c.destination)','gain.connect(window.parent.sfAudio.drums())');
   }
+  if(path==='src/circuit-voices.ts'){
+    code='const sfCircuitCache=new WeakMap();\n'+code;
+    edit('const buffer=c.createBuffer(1,Math.ceil(length*sr),sr), data=buffer.getChannelData(0);',`let bank=sfCircuitCache.get(c);if(!bank)sfCircuitCache.set(c,bank=new Map());
+    const key=[model,lane,state,v.tune,v.decay,v.tone].join('|');let buffer=bank.get(key);
+    if(buffer){bank.delete(key);bank.set(key,buffer);}else{buffer=c.createBuffer(1,Math.ceil(length*sr),sr);const data=buffer.getChannelData(0);`);
+    edit('const source=c.createBufferSource();source.buffer=buffer;',`bank.set(key,buffer);let bytes=0;for(const b of bank.values())bytes+=b.length*4;
+    while((bank.size>48||bytes>24*1024*1024)&&bank.size>1){const oldest=bank.keys().next().value;bytes-=bank.get(oldest).length*4;bank.delete(oldest);}}
+    if(!out)return length;const source=c.createBufferSource();source.buffer=buffer;`);
+  }
   if(path==='src/kit-builder.ts')edit('s.connect(this.engine.context!.destination)','s.connect(window.parent.sfAudio.drums())');
   if(path==='src/main.ts'){
     edit('import "./style.css";','');
