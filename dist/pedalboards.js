@@ -125,9 +125,10 @@
   else if(kind==='morph'){for(let j=0;j<8;j++){c.globalAlpha=.25+j*.09;curve(u=>{const a=u*Math.PI*2,r=39+13*Math.cos(a*5+j*.23);return[140+r*1.2*Math.cos(a+j*.045),66+r*Math.sin(a+j*.045)]})}}
   c.restore()
  }
+ const columns=n=>n<=3?n:Math.ceil(n/2);
  const paramLayout=s=>{
-  const params=Object.entries(normalized(s)),rows=Math.ceil(params.length/4),perRow=rows===1?Math.max(1,params.length):4,gap=276/perRow;
-  return params.map(([k,v],i)=>{const row=Math.floor(i/perRow),col=i%perRow,count=Math.min(perRow,params.length-row*perRow);return{k,v,x:150+(col-(count-1)/2)*gap,y:65+row*72}})
+  const params=Object.entries(normalized(s)),perRow=columns(params.length),gap=276/perRow;
+  return params.map(([k,v],i)=>{const row=Math.floor(i/perRow),col=i%perRow,count=Math.min(perRow,params.length-row*perRow);return{k,v,x:150+(col-(count-1)/2)*gap,y:67+row*87}})
  };
  const sub=(a,b)=>a.map((v,i)=>v-b[i]),len=a=>Math.hypot(...a),unit=a=>a.map(v=>v/len(a));
  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -163,26 +164,29 @@
   const W=300,H=480;c.clearRect(0,0,W,H);const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,tint(bg,1.12));g.addColorStop(.45,bg);g.addColorStop(1,tint(bg,.86));rounded(c,0,0,W,H,13,g);
   c.strokeStyle='#ffffff30';c.lineWidth=1.3;c.beginPath();c.roundRect(2,2,W-4,H-4,12);c.stroke();
   text(c,'GA AUDIO',W*.48,24,16,ink);text(c,'SF III',272,24,15,ink,'right');
-  const rows=Math.ceil(params.length/4);
+  const rows=params.length>3?2:1;
   for(const {k,v,x,y} of paramLayout(s)){
-   const label=shortLabel(k);text(c,label,x,y+34,label.length>10?10:12,ink);
-   if(typeof v==='string')text(c,v,x,y+47,9,ink)
+   const label=shortLabel(k);text(c,label,x,y+39,label.length>10?10:12,ink);
+   if(typeof v==='string')text(c,v,x,y+50,9,ink)
   }
-  const ya=rows>1?188:137;c.save();c.translate(10,ya);motif(c,kind,art,280,Math.min(145,345-ya));c.restore();
+  const ya=rows>1?210:137;c.save();c.translate(10,ya);motif(c,kind,art,280,Math.min(145,345-ya));c.restore();
   text(c,name,150,365,name.length>17?26:32,ink,'center','700');
   text(c,'BYPASS / ENGAGE',150,455,14,ink);
   face.revision++;
  }
+ // Project the same enclosure centres and widths onto the patch texture.
+ const patchScale=1500/(2.06-.065),routeWidth=.230*patchScale;
+ const routeCenter=j=>750+(.135+(j-2.5)*.284)*patchScale;
  function paint(b){
   const board=pedalFaces[ids[b]],face=board.matrix,c=face.pic.getContext('2d'),W=1500,H=142;
   rounded(c,0,0,W,H,7,'#171a1c');c.strokeStyle='#494e50';c.lineWidth=2;c.strokeRect(2,2,W-4,H-4);
   text(c,'PEDALBOARD '+(b?'B':'A'),16,23,19,'#e1dfd4','left');text(c,'PATCH BAY',16,43,12,'#8e9c97','left');
-  rounded(c,15,57,195,66,5,'#32383a');text(c,'CONFIGURE',112,82,17,'#e6e5db');text(c,'BOARD',112,103,17,'#e6e5db');
-  text(c,b?'MIKRO':'POLY',248,57,15,'#c8d6ce');text(c,b?'DSM9':'SAMP',248,107,15,'#c8d6ce');const gap=198,xx=284;
+  rounded(c,10,57,123,66,5,'#32383a');text(c,'CONFIGURE',71,82,15,'#e6e5db');text(c,'BOARD',71,103,15,'#e6e5db');
+  text(c,b?'MIKRO':'POLY',171,57,14,'#c8d6ce');text(c,b?'DSM9':'SAMP',171,107,14,'#c8d6ce');
   state[b].forEach((s,j)=>{
-   const x=xx+j*gap,textX=x+76;
+   const textX=routeCenter(j),x=textX-routeWidth/2;
    text(c,'FX '+(j+1),textX,20,16,'#d7dad3');for(let k=0;k<2;k++){
-    const r=s.routes[k];rounded(c,x,30+k*50,152,42,4,r==='OFF'?'#272c2d':'#315540');text(c,r,textX,57+k*50,22,r==='OFF'?'#a1aaa5':'#bcffce')
+    const r=s.routes[k];rounded(c,x,30+k*50,routeWidth,42,4,r==='OFF'?'#272c2d':'#315540');text(c,r,textX,57+k*50,22,r==='OFF'?'#a1aaa5':'#bcffce')
    }
    const unit=board.pedals[j],bg=design(s.algorithm)[1];
    unit.body.forEach((o,i)=>o.c=tint(bg,i%2?1.12:.69));paintFace(unit.top,s);updateHardware(unit,s)
@@ -195,11 +199,6 @@
  #sfPedalDialog::backdrop{background:#060809a0}#sfPedalDialog h2{margin:0;font:800 21px system-ui;letter-spacing:.07em}#sfPedalDialog button,#sfPedalDialog select,#sfPedalDialog input{font:inherit;color:inherit}#sfPedalDialog button,#sfPedalDialog select{background:#222628;border:1px solid #606665;border-radius:5px;padding:8px;min-height:34px}
  #sfPedalDialog button{cursor:pointer}#sfPedalDialog button:focus-visible,#sfPedalDialog [role=slider]:focus-visible{outline:2px solid #f1d8a4;outline-offset:3px}
  #sfPedalDialog .pbHeader,#sfPedalDialog .pbPresets{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#sfPedalDialog .pbHeader>div{flex:1}#sfPedalDialog .pbSub{font-size:13px;color:#b9c3c1;margin-top:3px}
- #sfPedalDialog .pbPatch{background:#151819;border:1px solid #434748;border-radius:6px;padding:8px;margin:12px 0}
- #sfPedalDialog .pbPatchHead{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;letter-spacing:.07em}
- #sfPedalDialog .pbMatrix{display:grid;grid-template-columns:minmax(92px,1.3fr) repeat(6,minmax(45px,1fr));gap:5px;align-items:center;padding-top:7px;overflow-x:auto}
- #sfPedalDialog .pbMatrix strong:not(:first-child){text-align:center}#sfPedalDialog .pbMatrix button{font-weight:700;font-size:11px;padding:5px 2px;min-width:0}#sfPedalDialog .pbMatrix button.on{background:#254f39;border-color:#629f76;color:#bcffcd}
- #sfPedalDialog .pbConfig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 0 0}#sfPedalDialog .pbConfig label{font-size:12px;display:grid;gap:4px}#sfPedalDialog .pbConfig select{min-width:0;width:100%}
  #sfPedalDialog .pbGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px;grid-auto-rows:1fr;padding:16px 9px 22px;background:#1a1d1e;border:1px solid #404546;border-radius:5px;box-shadow:inset 0 2px 6px #0009}
  #sfPedalDialog .pbPedal{position:relative;background:linear-gradient(145deg,var(--light),var(--pedal) 42%,var(--dark));color:var(--ink);border:1px solid var(--light);border-radius:8px;box-shadow:0 7px 0 var(--side),0 9px 3px #000b,2px 12px 9px #0008,inset 0 0 1px #fff7;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:9px 6px 12px;min-height:290px}
  #sfPedalDialog .pbBrand{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:700;letter-spacing:.02em;opacity:.95}
@@ -217,31 +216,73 @@
  #sfPedalDialog .pbBypass{font-size:9px;font-weight:700;letter-spacing:.02em}
  #sfPedalDialog .pbPresets{margin-top:12px}#sfPedalDialog .pbPresets input{min-width:100px;max-width:180px;background:#16191a;border:1px solid #666;padding:8px;border-radius:4px}#sfPedalDialog .pbStatus{font-size:12px;color:#c5cfca}
  @media(max-width:1100px){#sfPedalDialog .pbGrid{grid-template-columns:repeat(3,minmax(0,1fr))}#sfPedalDialog .pbPedal{min-height:275px}#sfPedalDialog .pbDial{width:34px}#sfPedalDialog .pbArt{max-height:95px}}
- @media(max-width:620px){#sfPedalDialog .pbGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:8px 5px 17px}#sfPedalDialog{padding:9px}.pbMatrix{grid-template-columns:77px repeat(6,minmax(35px,1fr))!important;font-size:10px}#sfPedalDialog .pbConfig{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:620px){#sfPedalDialog .pbGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:8px 5px 17px}#sfPedalDialog{padding:9px}}
+ #sfPedalDialog .pbSlot{display:flex;flex-direction:column;gap:6px;min-width:0}
+ #sfPedalDialog .pbSlot>label{display:grid;gap:4px;font-size:11px;min-width:0}
+ #sfPedalDialog .pbSlot>label select{box-sizing:border-box;width:100%;min-width:0;font-size:12px;padding:7px 2px}
+ #sfPedalDialog .pbRoute{display:flex;align-items:center;justify-content:space-between;font-size:11px;gap:2px}
+ #sfPedalDialog .pbRoute button{width:53%;padding:6px 0;font-size:11px;font-weight:bold}
+ #sfPedalDialog .pbRoute button.on{background:#315540;color:#bcffce}
+ #sfPedalDialog .pbPedal{flex:1;touch-action:none;cursor:grab;user-select:none;}
+ #sfPedalDialog .pbDial{box-sizing:border-box;width:min(46px,98%);background:#000;box-shadow:none}
+ #sfPedalDialog .pbDial:after{background:linear-gradient(white,white) center top/3px 42% no-repeat}
+ #sfPedalDialog .pbSlot.target .pbPedal{outline:3px solid #bcffce;outline-offset:3px}
+ #sfPedalDialog .moving{z-index:3;opacity:.82;pointer-events:none}
+ @media(max-width:920px){#sfPedalDialog .pbGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+ @media(min-width:921px){#sfPedalDialog .pbGrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+ @media(max-width:540px){#sfPedalDialog .pbGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
  `;document.head.append(css);
- let configuring=false;
+
  function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
  function btn(text,fn){const n=el('button','',text);n.type='button';n.onclick=fn;return n}
  function select(values,value,fn){const n=el('select');for(const v of values){const o=el('option','',v);o.value=v;n.append(o)}n.value=value;n.onchange=()=>fn(n.value);return n}
+ function enableMove(pedal,grid,b,j){
+  let drag;
+  pedal.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0||e.target.closest('button,select,input,[role=slider]'))return;
+   pedal.setPointerCapture(e.pointerId);
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+  };
+  pedal.onpointermove=e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+   if(!drag.active&&Math.hypot(dx,dy)<6)return;
+   drag.active=true;pedal.classList.add('moving');
+   pedal.style.transform='translate('+dx+'px,'+dy+'px)';
+   drag.target?.classList.remove('target');
+   drag.target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.pbSlot');
+   drag.target?.classList.add('target');
+  };
+  pedal.onpointerup=pedal.onpointercancel=pedal.onlostpointercapture=e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   const to=Array.from(grid.children).indexOf(drag.target);
+   drag.target?.classList.remove('target');drag=null;
+   pedal.classList.remove('moving');pedal.style.transform='';
+   if(e.type!=='pointerup'||to<0||to===j)return;
+   const [moved]=state[b].splice(j,1);state[b].splice(to,0,moved);
+   change(b);render(b);
+  };
+ }
  function render(b){
   dialog.replaceChildren();const header=el('div','pbHeader'),h=el('div');
   h.append(el('h2','', 'PEDALBOARD '+(b?'B':'A')),el('div','pbSub',names[b].join(' / ')+' · Stereo inserts before the mixing desk'));
-  header.append(h,btn('All bypass',()=>{state[b].forEach(s=>s.enabled=false);change(b);render(b)}),btn('Close ×',()=>dialog.close()));dialog.append(header);
-  const patch=el('section','pbPatch'),ph=el('div','pbPatchHead');const conf=btn(configuring?'Done':'Configure Board',()=>{configuring=!configuring;render(b)});conf.setAttribute('aria-expanded',String(configuring));ph.append(el('strong','','VIRTUAL PATCH BAY'),conf);patch.append(ph);
-  const matrix=el('div','pbMatrix');matrix.append(el('strong','','INSTRUMENT'));for(let j=0;j<COUNT;j++)matrix.append(el('strong','','FX '+(j+1)));
-  for(let k=0;k<2;k++){matrix.append(el('span','',names[b][k]));for(let j=0;j<COUNT;j++){
-   const s=state[b][j],n=btn(s.routes[k],()=>{s.routes[k]=modeOptions[(modeOptions.indexOf(s.routes[k])+1)%4];change(b);n.textContent=s.routes[k];n.setAttribute('aria-label',names[b][k]+' FX '+(j+1)+' routing: '+s.routes[k]);n.classList.toggle('on',s.routes[k]!=='OFF')});n.title=names[b][k]+' · OFF / L / R / STEREO';n.setAttribute('aria-label',names[b][k]+' FX '+(j+1)+' routing: '+s.routes[k]);n.classList.toggle('on',s.routes[k]!=='OFF');matrix.append(n)
-  }}patch.append(matrix);
-  if(configuring){const config=el('div','pbConfig');state[b].forEach((s,j)=>{const label=el('label','','FX '+(j+1)),picker=select(library?Object.keys(library.C):fallbackKeys,s.algorithm,v=>{s.algorithm=v;s.parameters=library?library.norm(v,{MIX:50}):{MIX:50};change(b);render(b)});picker.setAttribute('aria-label','FX '+(j+1)+' effect');for(const opt of picker.options)opt.textContent=design(opt.value)[0];label.append(picker);config.append(label)});patch.append(config)}
-  dialog.append(patch);
+  header.append(h,btn('All bypass',()=>{state[b].forEach(s=>s.enabled=false);change(b);render(b)}),btn('Done',()=>dialog.close()));dialog.append(header);
+
+  header.querySelector('.pbSub').textContent+=' · Drag a pedal body to move it';
   const grid=el('div','pbGrid');
   state[b].forEach((s,j)=>{
+   const slot=el('div','pbSlot');grid.append(slot);
+   for(let k=0;k<2;k++){
+   const n=btn(s.routes[k],()=>{s.routes[k]=modeOptions[(modeOptions.indexOf(s.routes[k])+1)%4];change(b);n.textContent=s.routes[k];n.setAttribute('aria-label',names[b][k]+' FX '+(j+1)+' routing: '+s.routes[k]);n.classList.toggle('on',s.routes[k]!=='OFF')});n.title=names[b][k]+' · OFF / L / R / STEREO';n.setAttribute('aria-label',names[b][k]+' FX '+(j+1)+' routing: '+s.routes[k]);n.classList.toggle('on',s.routes[k]!=='OFF');const route=el('div','pbRoute');route.append(el('span','',names[b][k]),n);slot.append(route)
+   }
+   {const label=el('label','','FX '+(j+1)),picker=select(library?Object.keys(library.C):fallbackKeys,s.algorithm,v=>{s.algorithm=v;s.parameters=library?library.norm(v,{MIX:50}):{MIX:50};change(b);render(b)});picker.setAttribute('aria-label','FX '+(j+1)+' effect');for(const opt of picker.options)opt.textContent=design(opt.value)[0];label.append(picker);slot.append(label)}
    const [name,bg,ink,art,kind]=design(s.algorithm),pedal=el('section','pbPedal');
    for(const [k,v] of Object.entries({pedal:bg,light:tint(bg,1.15),dark:tint(bg,.88),side:tint(bg,.61),ink,art,led:ledColour(s)}))pedal.style.setProperty('--'+k,v);
    const brand=el('div','pbBrand');brand.append(el('span','','GA AUDIO'),el('span','','SF III'));pedal.append(brand);
-   const params=el('div','pbParams'),p=normalized(s);const entries=Object.entries(p);params.style.gridTemplateColumns='repeat('+Math.min(4,entries.length)+',minmax(0,1fr))';
-   for(const [k,v] of entries){
+   const params=el('div','pbParams'),p=normalized(s);const entries=Object.entries(p);params.style.gridTemplateColumns='repeat('+2*columns(entries.length)+',minmax(0,1fr))';
+   for(const [i,[k,v]] of entries.entries()){
     const label=el('div','pbParam');
+    label.style.gridColumn=(entries.length>3&&entries.length%2&&i===columns(entries.length)?'2 / ':'')+'span 2';
     if(typeof v==='number'){
      const out=el('output','',Math.round(v)+'%'),dial=el('div','pbDial'),step=k==='FREEZE'?100:1;dial.tabIndex=0;dial.setAttribute('role','slider');dial.setAttribute('aria-label','FX '+(j+1)+' '+k);dial.setAttribute('aria-valuemin','0');dial.setAttribute('aria-valuemax','100');
      const show=value=>{dial.style.setProperty('--angle',(-135+value*2.7)+'deg');dial.setAttribute('aria-valuenow',Math.round(value));out.textContent=Math.round(value)+'%'};
@@ -256,13 +297,13 @@
    }
    const artCanvas=el('canvas','pbArt');artCanvas.width=280;artCanvas.height=132;motif(artCanvas.getContext('2d'),kind,art,280,132);artCanvas.setAttribute('aria-hidden','true');
    const row=el('div','pbSwitchRow'+(s.enabled?' on':'')),sw=btn(s.enabled?'ON':'OFF',()=>{s.enabled=!s.enabled;change(b);sw.textContent=s.enabled?'ON':'OFF';sw.setAttribute('aria-pressed',String(s.enabled));row.classList.toggle('on',s.enabled)});sw.className='pbSwitch';sw.setAttribute('aria-label','FX '+(j+1)+' footswitch');sw.setAttribute('aria-pressed',String(s.enabled));row.append(sw);
-   pedal.append(params,artCanvas,el('div','pbName',name),row,el('div','pbBypass','BYPASS / ENGAGE'));grid.append(pedal);
+   pedal.append(params,artCanvas,el('div','pbName',name),row,el('div','pbBypass','BYPASS / ENGAGE'));slot.append(pedal);enableMove(pedal,grid,b,j);
   });dialog.append(grid);
   const bar=el('div','pbPresets'),name=el('input');name.placeholder='Preset name';name.maxLength=50;name.setAttribute('aria-label','Pedalboard preset name');const pick=select(['Select preset',...Object.keys(presets[b])],'Select preset',()=>{});
   bar.append(name,btn('Save preset',()=>{const key=name.value.trim();if(!key||key==='Select preset')return;Object.defineProperty(presets[b],key,{value:clone(state[b]),writable:true,enumerable:true,configurable:true});persist();render(b)}),pick,btn('Recall',()=>{if(Object.hasOwn(presets[b],pick.value)){state[b]=upgrade(b,clone(presets[b][pick.value]));change(b);render(b)}}));dialog.append(bar,el('p','pbStatus',ready?(loadError||'FX Lab DSP ready · OFF leaves the instrument dry; L/R process only that side.'):'FX Lab DSP loading · instruments remain dry.'));
  }
  dialog.addEventListener('close',()=>{openBoard=-1;dirty=true;cv.focus()});
- function open(id,config=false){const b=ids.indexOf(id);if(b<0)return;bootAudio();openBoard=b;configuring=config;render(b);if(!dialog.open)dialog.showModal()}
+ function open(id){const b=ids.indexOf(id);if(b<0)return;bootAudio();openBoard=b;render(b);if(!dialog.open)dialog.showModal()}
  ids.forEach((_,b)=>paint(b));
  function faceUV(face,x,y){
   const [a,u0,v0]=face.p,sub=(p,q)=>p.map((n,i)=>n-q[i]),dot=(p,q)=>p.reduce((t,n,i)=>t+n*q[i],0),cross=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]];
@@ -271,24 +312,24 @@
   const px=dot(p,u)/dot(u,u),py=dot(p,v)/dot(v,v);return px>=0&&px<=1&&py>=0&&py<=1?[px,py]:null
  }
  function hit(id,x,y){
-  const b=ids.indexOf(id);if(b<0||referenceHit(x,y)?.panel!==id)return false;
+  const b=ids.indexOf(id);if(currentPanel!==id||b<0||referenceHit(x,y)?.panel!==id)return false;
   const board=pedalFaces[id],uv=faceUV(board.matrix,x,y);
-  if(uv){const px=uv[0]*1500,py=uv[1]*142;if(px>=15&&px<=210&&py>=57&&py<=123){open(id,true);return true}
-   for(let j=0;j<COUNT;j++)for(let k=0;k<2;k++)if(px>=284+j*198&&px<=436+j*198&&py>=30+k*50&&py<=72+k*50){const s=state[b][j];s.routes[k]=modeOptions[(modeOptions.indexOf(s.routes[k])+1)%4];bootAudio();change(b);return true}
+  if(uv){const px=uv[0]*1500,py=uv[1]*142;if(px>=10&&px<=133&&py>=57&&py<=123){open(id);return true}
+   for(let j=0;j<COUNT;j++)for(let k=0;k<2;k++)if(Math.abs(px-routeCenter(j))<=routeWidth/2&&py>=30+k*50&&py<=72+k*50){const s=state[b][j];s.routes[k]=modeOptions[(modeOptions.indexOf(s.routes[k])+1)%4];bootAudio();change(b);return true}
   }
   for(let j=0;j<COUNT;j++){const v=faceUV(board.pedals[j].top,x,y);if(v&&Math.hypot(v[0]*300-150,v[1]*480-409)<35){state[b][j].enabled=!state[b][j].enabled;bootAudio();change(b);return true}}
   return false
  }
  function controlAt(x,y){
-  const ref=referenceHit(x,y),b=ids.indexOf(ref?.panel);if(b<0)return null;
+  const ref=referenceHit(x,y),b=ids.indexOf(ref?.panel);if(b<0||currentPanel!==ids[b])return null;
   let best=null,depth=Infinity;const board=pedalFaces[ids[b]];
   for(let j=0;j<COUNT;j++){
    const p=board.pedals[j],s=state[b][j];
    for(const h of [...p.knobs,p.sw]){
     if(h.hidden)continue;
-    const [A,B,C]=h.top.p,U=sub(B,A),V=sub(C,A),n=unit(cross(unit(V),unit(U))),height=h.kind==='switch'?.025:.021;
+    const [A,B,C]=h.top.p,U=sub(B,A),V=sub(C,A),n=unit(cross(unit(V),unit(U))),height=h.kind==='switch'?.025:.035;
     const center=A.map((v,i)=>v+U[i]*h.px/300+V[i]*h.py/480+n[i]*height),P=view(center);if(P[2]<.055)continue;
-    const q=project(P),radius=Math.max(5,Math.min(27,focal*(h.kind==='switch'?.024:.0175)/P[2]));
+    const q=project(P),radius=Math.max(5,Math.min(27,focal*(h.kind==='switch'?.024:.022)/P[2]));
     if(Math.hypot(x-q[0],y-q[1])<=radius&&P[2]<depth){depth=P[2];best={b,j,kind:h.kind,key:h.key,initial:h.value,choices:h.choices}}
    }
   }return best
