@@ -132,7 +132,7 @@ window.sfTape=(()=>{
   return opening
  }
  window.addEventListener('load',()=>{projectWall();init().catch(e=>console.warn('Tape recall',e))},{once:true});
- return {routes,clock,update,projectWall,channels:()=>interfaceCount,context:bootAudio,
+ return {routes,clock,update,projectWall,openClock:()=>hardware.openClock(),channels:()=>interfaceCount,context:bootAudio,
   async open(){bootAudio();room.hidden=false;room.style.transform="";room.classList.remove("wallDeck");sfChannelStrip.focus('drone');try{await init()}catch(e){alert('Tape recall failed: '+e.message)}},
   ready(api){deck=api;speedChange();wait()},
   output(){if(!output){output=audio.createGain();output.connect(inputBus(0));guard()}return output},
