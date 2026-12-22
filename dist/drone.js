@@ -2,10 +2,33 @@
 window.sfTape=(()=>{
  const frame=document.createElement('iframe'),room=document.createElement('section');
  room.hidden=true;room.id='tapeRoom';room.style='position:fixed;inset:44px var(--sf-strip-width) 15px 8px;z-index:5;background:#191c1e';
- room.innerHTML='<button style="height:34px">‹ Back to Studio</button> <span style="color:#ddd;font:14px system-ui">DM-1649 · Tape Projects include audio and routing</span>';
+ room.innerHTML='<button style="height:34px">‹ Back to Studio</button> <span style="color:#ddd;font:14px system-ui">DM-1649 · Four-track tape machine</span>';
  frame.title='Drone Machine';frame.style='border:none;width:100%;height:calc(100% - 34px)';
  room.append(frame);document.body.append(room);
- room.querySelector('button').onclick=()=>{room.hidden=true;sfChannelStrip.focus(null)};
+ room.querySelector('button').onclick=()=>{room.hidden=true;sfChannelStrip.focus(null);projectWall()};
+ const style=document.createElement('style');
+ style.textContent=`
+ #tapeRoom.wallDeck[hidden]{display:block!important;position:fixed!important;inset:0 auto auto 0!important;width:1880px;height:930px;transform-origin:0 0;pointer-events:none;z-index:1!important;overflow:hidden}
+ #tapeRoom.wallDeck>:not(iframe){display:none}
+ #tapeRoom.wallDeck iframe{height:100%!important;display:block}
+ #tapeRoom:not([hidden]){z-index:9999!important}
+ `;
+ document.head.append(style);
+ // Use the same three 3D corners and perspective divide as the Studio wall.
+ function projectWall(){
+  if(!room.hidden)return;
+  const [a,b,c]=wallDrone.p.map(view);
+  const show=!editMode&&studioGraphics.quality!=='audio'&&Math.min(a[2],b[2],c[2])>.06&&camera[2]>wallDrone.p[0][2];
+  room.classList.toggle('wallDeck',show);
+  if(!show)return;
+  const rect=cv.getBoundingClientRect(),x=rect.left+W/2,y=rect.top+H/2;
+  const f=Math.min(W,H*1.68)/(2*Math.tan(fov*Math.PI/360));
+  function column(p,base,k){
+   const z=(p[2]-base[2])/k;
+   return [(p[0]-base[0])*f/k+x*z,-(p[1]-base[1])*f/k+y*z,0,z]
+  }
+  room.style.transform='matrix3d('+[...column(b,a,1880),...column(c,a,930),0,0,1,0,...column(a,[0,0,0],1)].join(',')+')'
+ }
  const q=s=>document.querySelector('#mc16 #'+s);
  const follow=q('dmFollow'),frs=q('dmFrs'),speed=q('dmSpeed');
  const routes=[1,2,3,4].map(id=>({id,fx:true,fader:false,mix:[id]}));
@@ -29,9 +52,10 @@ window.sfTape=(()=>{
   bootAudio();
   const r=routes[i],ids=r.id===9?r.mix:[r.id];
   if(!ids.length||ids.some(x=>![1,2,3,4,5,6,7,8].includes(x)))throw Error('Choose a valid recording source.');
-  if(r.id===8&&!sourceLive)throw Error('Connect a sound card using Studio Live first.');
-  const key=JSON.stringify(r)+(r.id===8?String(listening):""),old=chains.get(i);
-  if(old?.key===key&&old.live===sourceLive)return old.sum;
+  const ports=r.ports||[0];
+  if(r.id===8&&(!interfaceSplit||!Array.isArray(ports)||ports.length<1||ports.length>2||ports.some(n=>!Number.isInteger(n)||n<0||n>=interfaceCount)))throw Error('Select an available input in Audio settings.');
+  const key=JSON.stringify(r),old=chains.get(i);
+  if(old?.key===key&&(r.id!==8||old.live===sourceLive))return old.sum;
   clear(i);
   const sum=audio.createGain(),edges=[],faders=[];
   sum.gain.value=1/ids.length;
@@ -39,7 +63,12 @@ window.sfTape=(()=>{
   function link(a,b){a.connect(b);edges.push([a,b])}
   for(const id of ids){
    if(id<=4||id===8)inputBus(id);
-   const raw=id===7?masterBus:id===5?sendBus:id===6?chainFX.wetFX:id===8?sourceLive:inputs[id];
+   let raw=id===7?masterBus:id===5?sendBus:id===6?chainFX.wetFX:id===8?sourceLive:inputs[id];
+   if(id===8){
+    raw=audio.createChannelMerger(2);
+    for(let side=0;side<2;side++)interfaceSplit.connect(raw,ports[side]??ports[0],side);
+    edges.push([interfaceSplit,raw])
+   }
    let node=raw;
    if(r.fx){
     if(id===8){
@@ -102,8 +131,9 @@ window.sfTape=(()=>{
   }
   return opening
  }
- return {routes,clock,update,context:bootAudio,
-  async open(){bootAudio();room.hidden=false;sfChannelStrip.focus('drone');try{await init()}catch(e){alert('Tape recall failed: '+e.message)}},
+ window.addEventListener('load',()=>{projectWall();init().catch(e=>console.warn('Tape recall',e))},{once:true});
+ return {routes,clock,update,projectWall,channels:()=>interfaceCount,context:bootAudio,
+  async open(){bootAudio();room.hidden=false;room.style.transform="";room.classList.remove("wallDeck");sfChannelStrip.focus('drone');try{await init()}catch(e){alert('Tape recall failed: '+e.message)}},
   ready(api){deck=api;speedChange();wait()},
   output(){if(!output){output=audio.createGain();output.connect(inputBus(0));guard()}return output},
   tap,prepare(ids){ids.forEach(tap)},

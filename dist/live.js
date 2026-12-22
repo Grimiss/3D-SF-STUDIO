@@ -223,9 +223,10 @@ window.sfAudio.received=([code,n,v])=>{
  if((code&240)===144&&v)activity.textContent='Channel '+(1+(code&15))+' · Note '+n+' · Velocity '+v;
 };
 const liveBox=document.querySelector('#liveBox'),pick=document.querySelector('#liveDevice'),liveInfo=document.querySelector('#liveStatus'),linkLive=document.querySelector('#liveConnect'),monitor=document.querySelector('#listenLive'),inputLive=document.querySelector('#inputLive');
+let interfaceCount=0, interfaceSplit=null;
 let stream=null,sourceLive=null,listening=false;
 async function listInputs(){
- const selected=pick.value;
+ const selected=pick.value||localStorage.getItem('sf-interface')||'';
  try{
   const devices=await navigator.mediaDevices.enumerateDevices();
   pick.replaceChildren(new Option('Default audio input',''));
@@ -234,25 +235,31 @@ async function listInputs(){
  }catch{}
 }
 function showLive(){
- inputLive.textContent=listening?'Live · On':stream?'Live · Muted':'Live in';
+ inputLive.textContent='Audio settings';
+ document.querySelector('#interfaceInputs').textContent=stream?
+ 'Available to tapes · '+Array.from({length:interfaceCount},(_,i)=>'IN '+(i+1)).join('  ')+(interfaceCount<4?' · The browser reports '+interfaceCount+' channel(s). Other hardware inputs may be unavailable.':''):'Connect to check available channels.';
  linkLive.textContent=stream?'Disconnect':'Connect';monitor.disabled=!stream;monitor.textContent=listening?'Monitor on':'Monitor off';
  liveInfo.textContent=stream?(stream.getAudioTracks()[0]?.label||'Connected')+(listening?' · Monitoring':' · Monitoring muted'):'Disconnected'
 }
 function stopLive(){
- sourceLive?.disconnect();stream?.getTracks().forEach(t=>t.stop());
+ interfaceSplit?.disconnect();interfaceSplit=null;interfaceCount=0;sourceLive?.disconnect();stream?.getTracks().forEach(t=>t.stop());
  stream=sourceLive=null;listening=false;showLive()
 }
 inputLive.onclick=()=>{showLive();liveBox.showModal();listInputs()};
 liveBox.addEventListener('keydown',e=>e.stopPropagation());
 document.querySelector('#doneLive').onclick=()=>liveBox.close();
-pick.onchange=stopLive;
+pick.onchange=()=>{localStorage.setItem('sf-interface',pick.value);stopLive()};
 linkLive.onclick=async()=>{
  if(stream)return stopLive();
  linkLive.disabled=true;pick.disabled=true;
  try{
   const a=bootAudio();
-  stream=await navigator.mediaDevices.getUserMedia({audio:{...(pick.value?{deviceId:{exact:pick.value}}:{}),channelCount:{ideal:2},echoCancellation:false,autoGainControl:false,noiseSuppression:false}});
-  sourceLive=a.createMediaStreamSource(stream);stream.getAudioTracks()[0].onended=stopLive;
+  stream=await navigator.mediaDevices.getUserMedia({audio:{...(pick.value?{deviceId:{exact:pick.value}}:{}),channelCount:{ideal:32},echoCancellation:false,autoGainControl:false,noiseSuppression:false}});
+  const track=stream.getAudioTracks()[0];
+  interfaceCount=Math.min(32,track.getSettings().channelCount||1);
+  sourceLive=a.createMediaStreamSource(stream);
+  interfaceSplit=a.createChannelSplitter(interfaceCount);sourceLive.connect(interfaceSplit);
+  localStorage.setItem('sf-interface',track.getSettings().deviceId||pick.value);stream.getAudioTracks()[0].onended=stopLive;
   showLive();await listInputs()
  }catch(err){stopLive();liveInfo.textContent='Cannot open input. '+err.message}
  finally{linkLive.disabled=false;pick.disabled=false}
