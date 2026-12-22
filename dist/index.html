@@ -924,16 +924,15 @@ function pedalHardware(top,isSwitch=false){
   sleeve(.0177,.0177,.005,.008,'#545a55');annulus(.0177,.012,.008,'#8e938d');
   sleeve(.012,.012,.008,.019,'#767b76');sleeve(.016,.016,.018,.023,silver);sleeve(.016,.0138,.023,.027,silver);disc(.0138,.027,silver);
  }else{
-  sleeve(.017,.017,.001,.004,'#292e2b');annulus(.017,.0155,.004,'#4d524e');
-  sleeve(.0155,.0155,.004,.018,i=>i%2?'#555c57':'#363d39');
-  sleeve(.0155,.0136,.018,.022,silver);disc(.0136,.022,silver);
-  // Real rotating high-contrast pointer on the very top of the knob.
-  add([[-.0015,-.004,.0223],[.0015,-.004,.0223],[.0015,-.0125,.0223],[-.0015,-.0125,.0223]],'#292e2b','pointer');
+  sleeve(.021,.021,.001,.005,'#181818');annulus(.021,.020,.005,'#101010');
+  sleeve(.020,.020,.005,.032,i=>i%2?'#151515':'#090909');
+  sleeve(.020,.018,.032,.035,'#111111');disc(.018,.035,'#000000');
+  add([[-.0019,-.004,.0354],[.0019,-.004,.0354],[.0019,-.017,.0354],[-.0019,-.017,.0354]],'#ffffff','pointer');
  }
  return {parts,items:parts.map(p=>p.o),top,hidden:false,px:150,py:409,kind:isSwitch?'switch':'knob'};
 }
 function buildPedalBoard(id,x,a){
- const z=4.78,t=[x,.145,z,a,.29],w=1.79,d=.69;
+ const z=4.78,t=[x,.145,z,a,.29],w=2.06,d=.69;
  const g=startGear(id,panelTitles[id],x,z,a,w+.04,d+.045,.66);
  const face=(cx,y,cz,fw,fd,pw,ph)=>{
   label(t,' ',cx,y,cz,fw,fd,'top');const o=scene.at(-1),pic=document.createElement('canvas');
@@ -957,7 +956,7 @@ function buildPedalBoard(id,x,a){
  const patchBody=scene.slice(patchStart,-1);
  const pedals=[];
  for(let i=0;i<6;i++){
-  const cx=(i-2.5)*.284,cz=.098,pw=.230,pd=.385,low=.039,high=.134;
+  const cx=.135+(i-2.5)*.284,cz=.098,pw=.230,pd=.385,low=.039,high=.134;
   const ring=(y,ww,dd,r)=>[[-ww/2+r,-dd/2],[ww/2-r,-dd/2],[ww/2,-dd/2+r],[ww/2,dd/2-r],[ww/2-r,dd/2],[-ww/2+r,dd/2],[-ww/2,dd/2-r],[-ww/2,-dd/2+r]].map(([u,v])=>map(cx+u,y,cz+v,t));
   const A=ring(low,pw,pd,.016),B=ring(high-.009,pw,pd,.016),C=ring(high,pw-.012,pd-.012,.012),body=[];
   for(let k=0;k<8;k++){
@@ -1346,7 +1345,7 @@ function updateInstrumentNav(){
  if(currentView==='sofa'){for(const [id,title] of [['hifi','Hi-Fi rack'],['coffee',look===6?'Coffee table':'Personal stereo'],...(look===6?[['bells','Sleigh bells']]:[]),['sofa','Lounge view']]){let b=document.createElement('button');b.textContent=title;b.onclick=()=>id==='sofa'?go(views.findIndex(v=>v[1]==='sofa')):id==='bells'?winter.open():listenClose(id);instNav.append(b)}return}
  const ins=[['synth','Poly 12'],['sampler','Sampler'],['pedalA','Pedalboard A'],['mix','Mixer'],['drone','Drone Machine'],['microseq','microSEQ'],['drums','DSM9'],['pedalB','Pedalboard B'],['hifi','Hi-Fi']];
  for(const [id,title] of ins){let b=document.createElement('button');b.textContent=title;b.classList.toggle('active',currentPanel===id);b.onclick=()=>id==="hifi"?listenClose(id):focusPanel(id,gear.find(g=>g.id===(id==='drone'?'mix':id)));instNav.append(b)}
- if(currentPanel){let b=document.createElement('button');b.className='panelButton';b.textContent='2D';b.onclick=()=>openPanel(currentPanel);instNav.append(b);let back=document.createElement('button');back.textContent='Back to station';back.onclick=()=>go(views.findIndex(v=>v[1]===groupOf(currentPanel)));instNav.append(back)}
+ if(currentPanel){if(!currentPanel.startsWith('pedal')){let b=document.createElement('button');b.className='panelButton';b.textContent='2D';b.onclick=()=>openPanel(currentPanel);instNav.append(b);}let back=document.createElement('button');back.textContent='Back to station';back.onclick=()=>go(views.findIndex(v=>v[1]===groupOf(currentPanel)));instNav.append(back)}
 }
 function go(i){if(typeof immersive!=='undefined')immersive.exit(true);let v=views[i];if(!v)return;let id=v[1];currentPanel=null;if(['fx','master'].includes(id))window.midiFocus?.select(id);
  if(id==='left'||id==='right'||id==='central'){focusStation(id);return}
@@ -1458,7 +1457,7 @@ function focusStation(id){
  currentPanel=null;document.querySelector('#view').textContent=id==='left'?'SF Poly 12 / Sampler':id==='right'?'microSEQ / DSM9':'Drone Machine / Mixer';
  document.querySelector('#modeLabel').textContent='STATION VIEW';activeNav(id)
 }
-function focusPanel(id,g){if(id==='drone')return sfTape.open();if(!g)return;if(id==='pedalA'||id==='pedalB'){if(typeof immersive!=='undefined')immersive.exit(true);frameEquipment(g.items.filter(o=>!o.hidden).flatMap(o=>o.p),-g.a,-.68,55,false);currentPanel=id;activeNav(groupOf(id));document.querySelector('#view').textContent=panelTitles[id];window.sfPedals.open(id);return}
+function focusPanel(id,g){if(id==='drone')return sfTape.open();if(!g)return;if(id==='pedalA'||id==='pedalB'){if(typeof immersive!=='undefined')immersive.exit(true);frameEquipment(g.items.filter(o=>!o.hidden).flatMap(o=>o.p),-g.a,-.68,55,false);currentPanel=id;activeNav(groupOf(id));document.querySelector('#view').textContent=panelTitles[id];return}
  window.sfChannelStrip?.focus(id);
  if(typeof immersive!=='undefined')immersive.exit(true);
  const side=['synth','microseq','drums','sampler'].includes(id);
@@ -1485,7 +1484,7 @@ function startPerformance(e){
  if(!id)return false;
  // Control gestures take precedence over camera; a casing touch can still swivel after movement.
  perfDrag={pointer:e.pointerId,x:e.clientX,y:e.clientY,c,g,id,initial:c?.value,kind:c?'control':'casing',moved:false,timer:null,pointerType:e.pointerType};cv.setPointerCapture(e.pointerId);
- if(e.pointerType==='touch'&&!c)perfDrag.timer=setTimeout(()=>{if(perfDrag&&!perfDrag.moved){const id=perfDrag.id;perfDrag=null;openPanel(id)}},600);
+ if(e.pointerType==='touch'&&!c&&!id.startsWith('pedal'))perfDrag.timer=setTimeout(()=>{if(perfDrag&&!perfDrag.moved){const id=perfDrag.id;perfDrag=null;openPanel(id)}},600);
  return true
 }
 function movePerformance(e){let d=perfDrag;if(d.kind==='pedalControl'){const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>4)d.moved=true;if(d.moved&&d.pedal.kind==='knob')window.sfPedals.dragControl(d.pedal,dx-dy);return}if(d.kind==='listening'){hardware.drag(d,e);return}if(d.kind==='scope'){scopeAt(d.pad,...pointerXY(e));return}let dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)>6){d.moved=true;clearTimeout(d.timer)}if(!d.moved)return;
@@ -1493,7 +1492,7 @@ function movePerformance(e){let d=perfDrag;if(d.kind==='pedalControl'){const dx=
  if(d.c.type!=='button'){window.midiFocus?.select(d.c.panel);setControl(d.c,d.initial+(d.c.type==='fader'?-dy/110:(dx-dy)/180))}
 }
 function endPerformance(e){const d=perfDrag;clearTimeout(d.timer);perfDrag=null;if(d.kind==='pedalControl'){if(!d.moved&&e.type!=='pointercancel')window.sfPedals.tapControl(d.pedal);return}if(d.kind==='listening')return;if(d.kind==='scope'){saveControls();return}if(d.moved)saveControls();if(e.type==='pointercancel')return;if(!d.moved){let now=Date.now();if(!d.c){if(d.id.startsWith('pedal')&&window.sfPedals?.hit(d.id,...pointerXY(e)))return;if(typeof immersive==='undefined'||immersive.active!==d.id)focusPanel(d.id,d.g);lastTap=null;return}lastTap={id:d.id,time:now,x:e.clientX,y:e.clientY};if(d.c)window.midiFocus?.select(d.c.panel);if(d.c?.type==='button')activateButton(d.c);else if(d.c)showControl(d.c)}}
-function openPanel(id){if(id==='drone')return sfTape.open();if(id==='pedalA'||id==='pedalB')return window.sfPedals.open(id);window.midiFocus?.select(id);if(typeof immersive!=='undefined'&&immersive.active){if(immersive.active===id){immersive.full(id);return}immersive.exit(true)}if(id==="fx")return openLab();if(id==="synth")return openPoly();if(id==="drums")return openDrums();if(id==="sampler")return openSampler();if(id==="microseq")return openMikro();openPanelId=id;panelOverlay.hidden=false;document.querySelector('#panelName').textContent=panelTitles[id];let parent=document.querySelector('#panelControls');parent.replaceChildren();if(referenceRatios[id]){let section=document.createElement('section');section.className='referencePanel';let im=document.createElement('img');im.src='instruments/'+id+'.webp';im.alt=panelTitles[id]+' original control panel';let note=document.createElement('p');note.textContent='Visual reference only — the full instrument engine has not yet been integrated.';section.append(im,note);parent.append(section);return}if(id==='fx')buildScopeEditors(parent);if(id==='drums')buildDrumEditor(parent);if(id==='synth'||id==='microseq')buildSynthEditor(parent,id);let groups=new Map();for(const c of controlList.filter(c=>c.panel===id&&c.drumStep===undefined&&c.patternIndex===undefined)){if(!groups.has(c.strip))groups.set(c.strip,[]);groups.get(c.strip).push(c)}
+function openPanel(id){if(id==='drone')return sfTape.open();if(id==='pedalA'||id==='pedalB')return focusPanel(id,gear.find(g=>g.id===id));window.midiFocus?.select(id);if(typeof immersive!=='undefined'&&immersive.active){if(immersive.active===id){immersive.full(id);return}immersive.exit(true)}if(id==="fx")return openLab();if(id==="synth")return openPoly();if(id==="drums")return openDrums();if(id==="sampler")return openSampler();if(id==="microseq")return openMikro();openPanelId=id;panelOverlay.hidden=false;document.querySelector('#panelName').textContent=panelTitles[id];let parent=document.querySelector('#panelControls');parent.replaceChildren();if(referenceRatios[id]){let section=document.createElement('section');section.className='referencePanel';let im=document.createElement('img');im.src='instruments/'+id+'.webp';im.alt=panelTitles[id]+' original control panel';let note=document.createElement('p');note.textContent='Visual reference only — the full instrument engine has not yet been integrated.';section.append(im,note);parent.append(section);return}if(id==='fx')buildScopeEditors(parent);if(id==='drums')buildDrumEditor(parent);if(id==='synth'||id==='microseq')buildSynthEditor(parent,id);let groups=new Map();for(const c of controlList.filter(c=>c.panel===id&&c.drumStep===undefined&&c.patternIndex===undefined)){if(!groups.has(c.strip))groups.set(c.strip,[]);groups.get(c.strip).push(c)}
  for(let [name,cs] of groups){let strip=document.createElement('section');strip.className='panelStrip';let h=document.createElement('h3');h.textContent=name;strip.append(h);for(const c of cs){let row=document.createElement('label');row.className='panelParam';row.textContent=c.name;if(c.slot!==undefined){let a=document.createElement('button');a.textContent='Assign macro '+(c.slot+1);a.onclick=()=>openAssign(c);row.append(a)}if(c.type==='button'){let b=document.createElement('button');b.textContent=controlValue(c);b.classList.toggle('on',!!c.value);b.onclick=()=>{activateButton(c);b.textContent=controlValue(c);b.classList.toggle('on',!!c.value)};row.append(b)}else{let r=document.createElement('input'),o=document.createElement('output');r.type='range';r.min=0;r.max=100;r.value=Math.round(c.value*100);r.setAttribute('aria-label',name+' '+c.name);o.textContent=controlValue(c);r.oninput=()=>{setControl(c,r.value/100);o.textContent=controlValue(c)};row.append(r,o)}strip.append(row)}parent.append(strip)}
 }
 function closePanel(){panelOverlay.hidden=true;openPanelId=null;dirty=true}
