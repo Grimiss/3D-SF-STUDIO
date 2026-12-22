@@ -223,6 +223,9 @@ function initClock(api,digits){
  <label>DSM9 sequencer<input id="ds" type="checkbox"></label>
  <label>Poly 12 arpeggiator<input id="poly" type="checkbox"></label>
  <label>mikroSEQ sequencer<input id="mikro" type="checkbox"></label>
+ <label>Drone Machine · Follow clock<input type="checkbox" id="dmFollow"></label>
+ <label>Drone FRS<select id="dmFrs"><option>FOCUS</option><option>RELAX</option><option>SLEEP</option></select></label>
+ <label>Speed override<input id="dmSpeed" type="range" min="-12.5" max="12.5" step=".1" value="0"><span id="dmValue">0%</span></label>
  <label>Christmas bells<input id="bells" type="checkbox"></label>
  <label>MIDI out<select id="dest"><option value="">Off</option></select></label>
  </fieldset>
@@ -251,6 +254,7 @@ function initClock(api,digits){
  let scheduledTempo=tempo(),lastTick=0,lastPump=0,horizon=140;
  function pulse(code,time,targets={drums:api.ownsDrums,poly:api.ownsPoly,mikro:api.ownsMikro,out:true}){
   const n=input?undefined:tempo();
+  if(targets.out)window.sfTape?.clock(code,time,n);
   if(targets.drums)drumApi?.midi(code,time,n);
   if(targets.mikro)mikroClock(code,time,n);
   if(targets.poly)liveSynth?.studioPulse?.({data:[code],timeStamp:time,studioBpm:n});

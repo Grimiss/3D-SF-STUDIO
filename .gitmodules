@@ -1,0 +1,3 @@
+[submodule "dist/drone"]
+    path = dist/drone
+    url = https://github.com/Grimiss/SF-Drone-Machine-NEW.git

@@ -74,7 +74,7 @@
  function focus(id){if(!Object.hasOwn(mapping,id)){lastId=null;visibility(false);return}dismissed=false;lastId=id;if(index!==mapping[id])draw(mapping[id]);visibility(true)}
  window.sfChannelStrip={focus};
  function tick(){
-  const fullId=mikroRoom.classList.contains('open')&&!mikroRoom.classList.contains('immersiveSurface')?'microseq':shell.classList.contains('open')&&!shell.classList.contains('immersiveSurface')?'synth':drumRoom.classList.contains('open')&&!drumRoom.classList.contains('immersiveSurface')?'drums':sampleRoom.classList.contains('open')&&!sampleRoom.classList.contains('immersiveSurface')?'sampler':labFull&&immersive.active!=='fx'?'fx':!panelOverlay.hidden?openPanelId:null;
+  const fullId=document.querySelector('#tapeRoom')?.hidden===false?'drone':mikroRoom.classList.contains('open')&&!mikroRoom.classList.contains('immersiveSurface')?'microseq':shell.classList.contains('open')&&!shell.classList.contains('immersiveSurface')?'synth':drumRoom.classList.contains('open')&&!drumRoom.classList.contains('immersiveSurface')?'drums':sampleRoom.classList.contains('open')&&!sampleRoom.classList.contains('immersiveSurface')?'sampler':labFull&&immersive.active!=='fx'?'fx':!panelOverlay.hidden?openPanelId:null;
   const id=fullId||immersive.active||currentPanel||(!panelFX.hidden?'hifi':null);
   if(id!==lastId){lastId=id;dismissed=false}
   if(!editMode&&Object.hasOwn(mapping,id)&&!dismissed){if(index!==mapping[id])draw(mapping[id]);visibility(true,!!fullId);for(const f of bind)f();const row=meterRows[index];meter.forEach((leds,side)=>leds.forEach((led,j)=>led.classList.toggle('on',20*Math.log10(Math.max(1e-6,row.envelope?.[side]||0))>=[-48,-36,-27,-20,-14,-8,-4,-.5][j])))}

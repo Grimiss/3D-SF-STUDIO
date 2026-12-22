@@ -63,6 +63,7 @@ function updateStrip(){
   set(level.gain,v);set(pan.pan,2*mixParam(ch[i],'Pan')-1);
   set(tone.gain,(mixParam(ch[i],'Tone')-.5)*24)
  })
+ window.sfTape?.update();
 }
 function connectPoly(source){source.connect(inputBus(1))}
 function polyMessage(msg){
@@ -256,7 +257,7 @@ linkLive.onclick=async()=>{
  }catch(err){stopLive();liveInfo.textContent='Cannot open input. '+err.message}
  finally{linkLive.disabled=false;pick.disabled=false}
 };
-monitor.onclick=()=>{if(!sourceLive)return;if(listening)sourceLive.disconnect();else sourceLive.connect(inputBus(8));listening=!listening;showLive()};
+monitor.onclick=()=>{if(!sourceLive)return;if(listening)sourceLive.disconnect(inputBus(8));else sourceLive.connect(inputBus(8));listening=!listening;showLive()};
 document.querySelector('#saveExit').addEventListener('click',stopLive);
 window.addEventListener('pagehide',stopLive);
 
