@@ -32,7 +32,7 @@ export function routeEngine(code,worklet){
  replace(/await (?:this\.context|\(this\.context[^)]*\))\?\.close\(\);/,'/* shared Studio context remains open */');
  replace(/await this\.context\.audioWorklet\.addModule\([^;]+\);/,'await parent.sfAudio.samplerWorklet('+worklet+');');
  replace(/new AudioWorkletNode\(c,\s*"gmc-crusher"\)/,'new parent.AudioWorkletNode(c, "gmc-crusher")');
- replace(/this\.output\.connect\(c\.destination\);|const feed\s*=\s*c\.createMediaStreamDestination\(\);\s*this\.output\.connect\(feed\);\s*parent\.sfAudio\.samplerFeed\(feed\.stream\);/,'this.output.connect(parent.sfAudio.samplerBus());');
+ replace(/this\.output\.connect\(c\.destination\);|const feed\s*=\s*c\.createMediaStreamDestination\(\);\s*this\.output\.connect\(feed\);\s*parent\.sfAudio\.samplerFeed\(feed\.stream\);/,code.includes('pedalSendDestination')?'if(parent.sfAudio.samplerDryBus && parent.sfAudio.samplerPedalBus){this.output.connect(parent.sfAudio.samplerDryBus());this.pedalSendDestination=parent.sfAudio.samplerPedalBus();}else{this.output.connect(parent.sfAudio.samplerBus());}':'this.output.connect(parent.sfAudio.samplerBus());');
  replace(/if\s*\(this\.status\s*===\s*"paused"\)\s*\{\s*await this\.context\.resume\(\);\s*this\.status\s*=\s*"playing";\s*return;\s*\}/,'if (this.status === "paused") { await this.resumeStudioPause(); return; }');
  replace(/async pause\(\)\s*\{\s*if\s*\(this\.status\s*!==\s*"playing"\)\s*return;\s*await this\.context\.suspend\(\);\s*this\.status\s*=\s*"paused";\s*\}/,`pausedAt = 0;
     async pause() {

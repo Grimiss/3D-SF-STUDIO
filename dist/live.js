@@ -11,7 +11,13 @@ function inputBus(i){
  if(inputs[i])return inputs[i];
  const input=inputs[i]=audio.createGain(),dry=audio.createGain(),send=audio.createGain();
  // The stereo send taps the EQ/pan output BEFORE the dry channel fader.
- strip(i,window.sfPedals.insert(audio,i,input),dry);strips[i].pan.connect(send);send.connect(sendBus);dry.connect(masterBus);
+ const processed=window.sfPedals.insert(audio,i,input);
+ // Sampler retains its legacy board input and gets a second direct feed into
+ // the same mixer channel, after the pedalboard, for per-pad send controls.
+ const source=i===2?audio.createGain():processed;
+ if(i===2)processed.connect(source);
+ strip(i,source,dry);strips[i].pan.connect(send);send.connect(sendBus);dry.connect(masterBus);
+ if(i===2)strips[i].samplerDry=source;
  Object.assign(strips[i],{dry,send});updateStrip();return input
 }
 function wireDesk(a,out){
@@ -309,6 +315,8 @@ function closeSampler(){
 Object.assign(window.sfAudio,{
  leaveSampler:closeSampler,
  samplerBus:()=>{bootAudio();return inputBus(2)},
+ samplerDryBus:()=>{bootAudio();inputBus(2);return strips[2].samplerDry},
+ samplerPedalBus:()=>{bootAudio();return inputBus(2)},
  samplerWorklet,
  samplerLoaded(api){sampleApi=api;document.getElementById('sampleStop').disabled=false},
  samplerFeed(stream){
